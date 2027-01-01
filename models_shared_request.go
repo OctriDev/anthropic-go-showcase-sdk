@@ -5,20 +5,13 @@ package sdk
 
 import "encoding/json"
 
-// RequestCharLocationCitation Typed representation of the `RequestCharLocationCitation` API schema.
 type RequestCharLocationCitation struct {
-	// CitedText Required `string` value serialized in the `cited_text` wire field.
-	CitedText string `json:"cited_text"`
-	// DocumentIndex Required `integer` value serialized in the `document_index` wire field.
-	DocumentIndex int64 `json:"document_index"`
-	// DocumentTitle Required API value serialized in the `document_title` wire field.
-	DocumentTitle *string `json:"document_title"`
-	// EndCharIndex Required `integer` value serialized in the `end_char_index` wire field.
-	EndCharIndex int64 `json:"end_char_index"`
-	// StartCharIndex Required `integer` value serialized in the `start_char_index` wire field.
-	StartCharIndex int64 `json:"start_char_index"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	CitedText      string  `json:"cited_text"`
+	DocumentIndex  int64   `json:"document_index"`
+	DocumentTitle  *string `json:"document_title"`
+	EndCharIndex   int64   `json:"end_char_index"`
+	StartCharIndex int64   `json:"start_char_index"`
+	Type           string  `json:"type"`
 }
 
 func (value *RequestCharLocationCitation) UnmarshalJSON(data []byte) error {
@@ -60,9 +53,7 @@ func NewRequestCharLocationCitation(fields RequestCharLocationCitation) (*Reques
 	return ConstructModel(fields)
 }
 
-// RequestCitationsConfig Typed representation of the `RequestCitationsConfig` API schema.
 type RequestCitationsConfig struct {
-	// Enabled Optional `boolean` value serialized in the `enabled` wire field.
 	Enabled *bool `json:"enabled,omitempty"`
 }
 
@@ -78,10 +69,8 @@ func NewRequestCitationsConfig(fields RequestCitationsConfig) (*RequestCitations
 type RequestContainerUploadBlock struct {
 	// CacheControl Create a cache control breakpoint at this content block.
 	CacheControl *CacheControlEphemeral `json:"cache_control,omitempty"`
-	// FileId Required `string` value serialized in the `file_id` wire field.
-	FileId string `json:"file_id"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	FileId       string                 `json:"file_id"`
+	Type         string                 `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }
@@ -122,7 +111,6 @@ func NewRequestContainerUploadBlock(fields RequestContainerUploadBlock) (*Reques
 	return ConstructModel(fields)
 }
 
-// RequestContentBlockLocationCitation Typed representation of the `RequestContentBlockLocationCitation` API schema.
 type RequestContentBlockLocationCitation struct {
 	// CitedText The full text of the cited block range, concatenated.
 	//
@@ -130,19 +118,16 @@ type RequestContentBlockLocationCitation struct {
 	// text block is the minimal citable unit; this field is never a substring of a single block. Not
 	// counted toward output tokens, and not counted toward input tokens when sent back in subsequent
 	// turns.
-	CitedText string `json:"cited_text"`
-	// DocumentIndex Required `integer` value serialized in the `document_index` wire field.
-	DocumentIndex int64 `json:"document_index"`
-	// DocumentTitle Required API value serialized in the `document_title` wire field.
+	CitedText     string  `json:"cited_text"`
+	DocumentIndex int64   `json:"document_index"`
 	DocumentTitle *string `json:"document_title"`
 	// EndBlockIndex Exclusive 0-based end index of the cited block range in the source's `content` array.
 	//
 	// Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
 	EndBlockIndex int64 `json:"end_block_index"`
 	// StartBlockIndex 0-based index of the first cited block in the source's `content` array.
-	StartBlockIndex int64 `json:"start_block_index"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	StartBlockIndex int64  `json:"start_block_index"`
+	Type            string `json:"type"`
 }
 
 func (value *RequestContentBlockLocationCitation) UnmarshalJSON(data []byte) error {
@@ -186,7 +171,6 @@ func NewRequestContentBlockLocationCitation(
 	return ConstructModel(fields)
 }
 
-// RequestCounts Typed representation of the `RequestCounts` API schema.
 type RequestCounts struct {
 	// Canceled Number of requests in the Message Batch that have been canceled.
 	//
@@ -243,16 +227,11 @@ func NewRequestCounts(fields RequestCounts) (*RequestCounts, error) {
 
 // RequestEncryptedCodeExecutionResultBlock Code execution result with encrypted stdout for PFC + web_search results.
 type RequestEncryptedCodeExecutionResultBlock struct {
-	// Content Required array value serialized in the `content` wire field.
-	Content []RequestCodeExecutionOutputBlock `json:"content"`
-	// EncryptedStdout Required `string` value serialized in the `encrypted_stdout` wire field.
-	EncryptedStdout string `json:"encrypted_stdout"`
-	// ReturnCode Required `integer` value serialized in the `return_code` wire field.
-	ReturnCode int64 `json:"return_code"`
-	// Stderr Required `string` value serialized in the `stderr` wire field.
-	Stderr string `json:"stderr"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Content         []RequestCodeExecutionOutputBlock `json:"content"`
+	EncryptedStdout string                            `json:"encrypted_stdout"`
+	ReturnCode      int64                             `json:"return_code"`
+	Stderr          string                            `json:"stderr"`
+	Type            string                            `json:"type"`
 }
 
 func (value *RequestEncryptedCodeExecutionResultBlock) UnmarshalJSON(data []byte) error {
@@ -290,20 +269,13 @@ func NewRequestEncryptedCodeExecutionResultBlock(
 	return ConstructModel(fields)
 }
 
-// RequestPageLocationCitation Typed representation of the `RequestPageLocationCitation` API schema.
 type RequestPageLocationCitation struct {
-	// CitedText Required `string` value serialized in the `cited_text` wire field.
-	CitedText string `json:"cited_text"`
-	// DocumentIndex Required `integer` value serialized in the `document_index` wire field.
-	DocumentIndex int64 `json:"document_index"`
-	// DocumentTitle Required API value serialized in the `document_title` wire field.
-	DocumentTitle *string `json:"document_title"`
-	// EndPageNumber Required `integer` value serialized in the `end_page_number` wire field.
-	EndPageNumber int64 `json:"end_page_number"`
-	// StartPageNumber Required `integer` value serialized in the `start_page_number` wire field.
-	StartPageNumber int64 `json:"start_page_number"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	CitedText       string  `json:"cited_text"`
+	DocumentIndex   int64   `json:"document_index"`
+	DocumentTitle   *string `json:"document_title"`
+	EndPageNumber   int64   `json:"end_page_number"`
+	StartPageNumber int64   `json:"start_page_number"`
+	Type            string  `json:"type"`
 }
 
 func (value *RequestPageLocationCitation) UnmarshalJSON(data []byte) error {
@@ -345,11 +317,9 @@ func NewRequestPageLocationCitation(fields RequestPageLocationCitation) (*Reques
 	return ConstructModel(fields)
 }
 
-// RequestRedactedThinkingBlock Typed representation of the `RequestRedactedThinkingBlock` API schema.
 type RequestRedactedThinkingBlock struct {
 	// Data The `data` value of this redacted thinking block, exactly as returned by the API in a previous response. Opaque and encrypted; pass it back unchanged.
 	Data string `json:"data"`
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 }
 
@@ -380,7 +350,6 @@ func NewRequestRedactedThinkingBlock(fields RequestRedactedThinkingBlock) (*Requ
 	return ConstructModel(fields)
 }
 
-// RequestThinkingBlock Typed representation of the `RequestThinkingBlock` API schema.
 type RequestThinkingBlock struct {
 	// Signature The `signature` value of this thinking block, exactly as returned by the API in a previous response. Used to verify that the block was generated by Claude.
 	//
@@ -388,8 +357,7 @@ type RequestThinkingBlock struct {
 	Signature string `json:"signature"`
 	// Thinking The `thinking` text of this block as returned by the API.
 	Thinking string `json:"thinking"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type     string `json:"type"`
 }
 
 func (value *RequestThinkingBlock) UnmarshalJSON(data []byte) error {

@@ -5,20 +5,15 @@ package sdk
 
 import "encoding/json"
 
-// BetaRequestToolResultBlock Typed representation of the `BetaRequestToolResultBlock` API schema.
 type BetaRequestToolResultBlock struct {
 	// CacheControl Create a cache control breakpoint at this content block.
-	CacheControl *BetaCacheControlEphemeral `json:"cache_control,omitempty"`
-	// Content Optional API value serialized in the `content` wire field.
-	Content *BetaRequestToolResultBlockContent `json:"content,omitempty"`
-	// IsError Optional `boolean` value serialized in the `is_error` wire field.
-	IsError *bool `json:"is_error,omitempty"`
-	// ToolUseId Required `string` value serialized in the `tool_use_id` wire field.
-	ToolUseId string `json:"tool_use_id"`
+	CacheControl *BetaCacheControlEphemeral         `json:"cache_control,omitempty"`
+	Content      *BetaRequestToolResultBlockContent `json:"content,omitempty"`
+	IsError      *bool                              `json:"is_error,omitempty"`
+	ToolUseId    string                             `json:"tool_use_id"`
 	// ToolsetName For a toolset member tool_result, the toolset family of the paired tool_use.
 	ToolsetName *string `json:"toolset_name,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type        string  `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }
@@ -62,7 +57,6 @@ func NewBetaRequestToolResultBlock(fields BetaRequestToolResultBlock) (*BetaRequ
 	return ConstructModel(fields)
 }
 
-// BetaRequestToolResultBlockContent represents a union type.
 type BetaRequestToolResultBlockContent struct {
 	String                                      *string
 	ListOfBetaRequestToolResultBlockContentItem *[]BetaRequestToolResultBlockContentItem

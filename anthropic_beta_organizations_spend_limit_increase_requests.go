@@ -41,8 +41,6 @@ func (sdk *BetaOrganizationsSpendLimitIncreaseRequestsNamespace) Retrieve(
 // Parameters:
 //
 //	spendLimitIncreaseRequestId: ID of the spend limit increase request.
-//	suppressNotification: Optional `boolean` value serialized in the
-//	`suppress_notification` wire field.
 func (sdk *BetaOrganizationsSpendLimitIncreaseRequestsNamespace) Deny(
 	ctx context.Context,
 	params DenyBetaOrganizationsSpendLimitIncreaseRequestsParams,
@@ -65,9 +63,6 @@ func (sdk *BetaOrganizationsSpendLimitIncreaseRequestsNamespace) Deny(
 //	spendLimitIncreaseRequestId: ID of the spend limit increase request.
 //	amount: New per-user spend limit as a non-negative integer decimal string
 //	(minor units).
-//	period: Optional API value serialized in the `period` wire field.
-//	suppressNotification: Optional `boolean` value serialized in the
-//	`suppress_notification` wire field.
 func (sdk *BetaOrganizationsSpendLimitIncreaseRequestsNamespace) Approve(
 	ctx context.Context,
 	params ApproveBetaOrganizationsSpendLimitIncreaseRequestsParams,

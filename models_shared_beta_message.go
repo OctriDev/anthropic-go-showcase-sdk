@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaMessage Typed representation of the `BetaMessage` API schema.
 type BetaMessage struct {
 	// Id Unique object identifier.
 	//
@@ -159,7 +158,6 @@ func (value *BetaMessage) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// BetaMessageBatch Typed representation of the `BetaMessageBatch` API schema.
 type BetaMessageBatch struct {
 	// ArchivedAt RFC 3339 datetime string representing the time at which the Message Batch was archived and its results became unavailable.
 	ArchivedAt *string `json:"archived_at"`

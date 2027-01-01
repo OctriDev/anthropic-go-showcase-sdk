@@ -7,25 +7,19 @@ import "encoding/json"
 
 // BetaManagedAgentsSession A Managed Agents `session`.
 type BetaManagedAgentsSession struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSessionTypeEnum `json:"type"`
-	// Id Required `string` value serialized in the `id` wire field.
-	Id string `json:"id"`
+	Id   string                           `json:"id"`
 	// Status SessionStatus enum
 	Status BetaManagedAgentsSessionStatus `json:"status"`
 	// CreatedAt A timestamp in RFC 3339 format
 	CreatedAt string `json:"created_at"`
 	// UpdatedAt A timestamp in RFC 3339 format
-	UpdatedAt string `json:"updated_at"`
-	// EnvironmentId Required `string` value serialized in the `environment_id` wire field.
-	EnvironmentId string `json:"environment_id"`
-	// Title Required `string` value serialized in the `title` wire field.
-	Title *string `json:"title"`
-	// Metadata Required object value serialized in the `metadata` wire field.
-	Metadata map[string]string `json:"metadata"`
+	UpdatedAt     string            `json:"updated_at"`
+	EnvironmentId string            `json:"environment_id"`
+	Title         *string           `json:"title"`
+	Metadata      map[string]string `json:"metadata"`
 	// Agent Resolved `agent` definition for a `session`. Snapshot of the `agent` at `session` creation time.
-	Agent BetaManagedAgentsSessionAgent `json:"agent"`
-	// Resources Required array value serialized in the `resources` wire field.
+	Agent     BetaManagedAgentsSessionAgent      `json:"agent"`
 	Resources []BetaManagedAgentsSessionResource `json:"resources"`
 	// VaultIds Vault IDs attached to the session at creation. Empty when no vaults were supplied.
 	VaultIds []string `json:"vault_ids"`
@@ -110,9 +104,15 @@ func (value *BetaManagedAgentsSession) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// BetaManagedAgentsSessionTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSessionTypeEnum string
 
 const (
 	BetaManagedAgentsSessionTypeEnumSession BetaManagedAgentsSessionTypeEnum = "session"
 )
+
+func (value BetaManagedAgentsSessionTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSessionTypeEnumSession,
+	)
+}

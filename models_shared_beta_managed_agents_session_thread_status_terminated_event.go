@@ -12,7 +12,6 @@ import (
 // accept no further input. Emitted on the thread's own stream and cross-posted to the primary
 // stream for child threads.
 type BetaManagedAgentsSessionThreadStatusTerminatedEvent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSessionThreadStatusTerminatedEventTypeEnum `json:"type"`
 	// Id Unique identifier for this event.
 	Id string `json:"id"`
@@ -62,12 +61,18 @@ func NewBetaManagedAgentsSessionThreadStatusTerminatedEvent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSessionThreadStatusTerminatedEventTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSessionThreadStatusTerminatedEventTypeEnum string
 
 const (
 	BetaManagedAgentsSessionThreadStatusTerminatedEventTypeEnumSessionThreadStatusTerminated BetaManagedAgentsSessionThreadStatusTerminatedEventTypeEnum = "session.thread_status_terminated"
 )
+
+func (value BetaManagedAgentsSessionThreadStatusTerminatedEventTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSessionThreadStatusTerminatedEventTypeEnumSessionThreadStatusTerminated,
+	)
+}
 
 func (value *BetaManagedAgentsSessionThreadStatusTerminatedEventTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

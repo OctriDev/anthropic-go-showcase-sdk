@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsCredentialAuth represents a union type.
 type BetaManagedAgentsCredentialAuth struct {
 	BetaManagedAgentsMcpOauthAuthResponse            *BetaManagedAgentsMcpOauthAuthResponse
 	BetaManagedAgentsStaticBearerAuthResponse        *BetaManagedAgentsStaticBearerAuthResponse
@@ -17,7 +16,6 @@ type BetaManagedAgentsCredentialAuth struct {
 
 func (u *BetaManagedAgentsCredentialAuth) UnmarshalJSON(data []byte) error {
 	*u = BetaManagedAgentsCredentialAuth{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -43,48 +41,21 @@ func (u *BetaManagedAgentsCredentialAuth) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaManagedAgentsMcpOauthAuthResponse](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsMcpOauthAuthResponse = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsStaticBearerAuthResponse](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsStaticBearerAuthResponse = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsEnvironmentVariableAuthResponse](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsEnvironmentVariableAuthResponse = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaManagedAgentsMcpOauthAuthResponse); closest.offer(member) {
+		*u = BetaManagedAgentsCredentialAuth{BetaManagedAgentsMcpOauthAuthResponse: member}
 	}
-	if member, err := decodeMember[BetaManagedAgentsMcpOauthAuthResponse](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsMcpOauthAuthResponse = member
+	if member := new(BetaManagedAgentsStaticBearerAuthResponse); closest.offer(member) {
+		*u = BetaManagedAgentsCredentialAuth{BetaManagedAgentsStaticBearerAuthResponse: member}
+	}
+	if member := new(BetaManagedAgentsEnvironmentVariableAuthResponse); closest.offer(member) {
+		*u = BetaManagedAgentsCredentialAuth{BetaManagedAgentsEnvironmentVariableAuthResponse: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaManagedAgentsStaticBearerAuthResponse](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsStaticBearerAuthResponse = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsEnvironmentVariableAuthResponse](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsEnvironmentVariableAuthResponse = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

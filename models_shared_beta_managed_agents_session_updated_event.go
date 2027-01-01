@@ -12,7 +12,6 @@ import (
 // field. Carries only the fields that changed; absent fields were not part of the update. The new
 // configuration applies from the next turn.
 type BetaManagedAgentsSessionUpdatedEvent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSessionUpdatedEventTypeEnum `json:"type"`
 	// Id Unique identifier for this event.
 	Id string `json:"id"`
@@ -62,12 +61,18 @@ func NewBetaManagedAgentsSessionUpdatedEvent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSessionUpdatedEventTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSessionUpdatedEventTypeEnum string
 
 const (
 	BetaManagedAgentsSessionUpdatedEventTypeEnumSessionUpdated BetaManagedAgentsSessionUpdatedEventTypeEnum = "session.updated"
 )
+
+func (value BetaManagedAgentsSessionUpdatedEventTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSessionUpdatedEventTypeEnumSessionUpdated,
+	)
+}
 
 func (value *BetaManagedAgentsSessionUpdatedEventTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

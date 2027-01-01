@@ -14,7 +14,6 @@ import (
 // against the fresh state. If the precondition fails but the stored state already exactly matches
 // the requested `content` and `path`, the server returns 200 instead of 409.
 type BetaManagedAgentsContentSha256Precondition struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsContentSha256PreconditionTypeEnum `json:"type"`
 	// ContentSha256 Expected `content_sha256` of the stored memory (64 lowercase hexadecimal
 	// characters). Typically the `content_sha256` returned by a prior read or list call. Because the
@@ -55,12 +54,18 @@ func NewBetaManagedAgentsContentSha256Precondition(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsContentSha256PreconditionTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsContentSha256PreconditionTypeEnum string
 
 const (
 	BetaManagedAgentsContentSha256PreconditionTypeEnumContentSha256 BetaManagedAgentsContentSha256PreconditionTypeEnum = "content_sha256"
 )
+
+func (value BetaManagedAgentsContentSha256PreconditionTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsContentSha256PreconditionTypeEnumContentSha256,
+	)
+}
 
 func (value *BetaManagedAgentsContentSha256PreconditionTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string
@@ -85,7 +90,6 @@ func (value *BetaManagedAgentsContentSha256PreconditionTypeEnum) UnmarshalJSON(d
 // retained (each version is kept for at least the version retention period after it was written,
 // unless the store itself is deleted).
 type BetaManagedAgentsDeletedMemory struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsDeletedMemoryTypeEnum `json:"type"`
 	// Id ID of the deleted memory (a `mem_...` value).
 	Id string `json:"id"`
@@ -138,14 +142,19 @@ func (value *BetaManagedAgentsDeletedMemory) bindResource(state *resourceState) 
 	value.resource = state
 }
 
-// BetaManagedAgentsDeletedMemoryTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsDeletedMemoryTypeEnum string
 
 const (
 	BetaManagedAgentsDeletedMemoryTypeEnumMemoryDeleted BetaManagedAgentsDeletedMemoryTypeEnum = "memory_deleted"
 )
 
-// BetaManagedAgentsPrecondition represents a union type.
+func (value BetaManagedAgentsDeletedMemoryTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsDeletedMemoryTypeEnumMemoryDeleted,
+	)
+}
+
 type BetaManagedAgentsPrecondition struct {
 	BetaManagedAgentsContentSha256Precondition *BetaManagedAgentsContentSha256Precondition
 

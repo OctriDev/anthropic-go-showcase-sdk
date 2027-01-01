@@ -12,26 +12,17 @@ import (
 // Snapshot of the agent at thread creation time. The multiagent roster is not repeated here; read
 // it from `Session.agent`.
 type BetaManagedAgentsSessionThreadAgent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
-	Type BetaManagedAgentsSessionThreadAgentTypeEnum `json:"type"`
-	// Id Required `string` value serialized in the `id` wire field.
-	Id string `json:"id"`
-	// Version Required `int32`-formatted value serialized in the `version` wire field.
-	Version int64 `json:"version"`
-	// Name Required `string` value serialized in the `name` wire field.
-	Name string `json:"name"`
-	// Description Required `string` value serialized in the `description` wire field.
-	Description *string `json:"description"`
+	Type        BetaManagedAgentsSessionThreadAgentTypeEnum `json:"type"`
+	Id          string                                      `json:"id"`
+	Version     int64                                       `json:"version"`
+	Name        string                                      `json:"name"`
+	Description *string                                     `json:"description"`
 	// Model Model identifier and configuration.
-	Model BetaManagedAgentsModelConfig `json:"model"`
-	// System Required `string` value serialized in the `system` wire field.
-	System *string `json:"system"`
-	// Tools Required array value serialized in the `tools` wire field.
-	Tools []BetaManagedAgentsAgentTool `json:"tools"`
-	// McpServers Required array value serialized in the `mcp_servers` wire field.
+	Model      BetaManagedAgentsModelConfig `json:"model"`
+	System     *string                      `json:"system"`
+	Tools      []BetaManagedAgentsAgentTool `json:"tools"`
 	McpServers []BetaManagedAgentsMCPServer `json:"mcp_servers"`
-	// Skills Required array value serialized in the `skills` wire field.
-	Skills []BetaManagedAgentsSkill `json:"skills"`
+	Skills     []BetaManagedAgentsSkill     `json:"skills"`
 }
 
 func (value *BetaManagedAgentsSessionThreadAgent) UnmarshalJSON(data []byte) error {
@@ -72,12 +63,18 @@ func NewBetaManagedAgentsSessionThreadAgent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSessionThreadAgentTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSessionThreadAgentTypeEnum string
 
 const (
 	BetaManagedAgentsSessionThreadAgentTypeEnumAgent BetaManagedAgentsSessionThreadAgentTypeEnum = "agent"
 )
+
+func (value BetaManagedAgentsSessionThreadAgentTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSessionThreadAgentTypeEnumAgent,
+	)
+}
 
 func (value *BetaManagedAgentsSessionThreadAgentTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

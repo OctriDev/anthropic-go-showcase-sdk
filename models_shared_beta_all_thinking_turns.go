@@ -5,9 +5,7 @@ package sdk
 
 import "encoding/json"
 
-// BetaAllThinkingTurns Typed representation of the `BetaAllThinkingTurns` API schema.
 type BetaAllThinkingTurns struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 }
 

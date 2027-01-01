@@ -5,12 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// BillingError Typed representation of the `BillingError` API schema.
 type BillingError struct {
-	// Message Required `string` value serialized in the `message` wire field.
 	Message string `json:"message"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type    string `json:"type"`
 }
 
 func (value *BillingError) UnmarshalJSON(data []byte) error {

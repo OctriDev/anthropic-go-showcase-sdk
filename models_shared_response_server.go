@@ -5,18 +5,12 @@ package sdk
 
 import "encoding/json"
 
-// ResponseServerToolUseBlock Typed representation of the `ResponseServerToolUseBlock` API schema.
 type ResponseServerToolUseBlock struct {
-	// Caller Required API value serialized in the `caller` wire field.
-	Caller ResponseServerToolUseBlockCaller `json:"caller"`
-	// Id Required `string` value serialized in the `id` wire field.
-	Id string `json:"id"`
-	// Input Required object value serialized in the `input` wire field.
-	Input map[string]any `json:"input"`
-	// Name Required enumerated value serialized in the `name` wire field.
-	Name ResponseServerToolUseBlockNameEnum `json:"name"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Caller ResponseServerToolUseBlockCaller   `json:"caller"`
+	Id     string                             `json:"id"`
+	Input  map[string]any                     `json:"input"`
+	Name   ResponseServerToolUseBlockNameEnum `json:"name"`
+	Type   string                             `json:"type"`
 }
 
 func (value *ResponseServerToolUseBlock) UnmarshalJSON(data []byte) error {
@@ -49,7 +43,6 @@ func NewResponseServerToolUseBlock(fields ResponseServerToolUseBlock) (*Response
 	return ConstructModel(fields)
 }
 
-// ResponseServerToolUseBlockNameEnum Required enumerated value serialized in the `name` wire field.
 type ResponseServerToolUseBlockNameEnum string
 
 const (
@@ -62,7 +55,6 @@ const (
 	ResponseServerToolUseBlockNameEnumToolSearchToolBm25      ResponseServerToolUseBlockNameEnum = "tool_search_tool_bm25"
 )
 
-// ResponseServerToolUseBlockCaller represents a union type.
 type ResponseServerToolUseBlockCaller struct {
 	DirectCaller             *DirectCaller
 	ServerToolCaller         *ServerToolCaller
@@ -74,7 +66,6 @@ type ResponseServerToolUseBlockCaller struct {
 
 func (u *ResponseServerToolUseBlockCaller) UnmarshalJSON(data []byte) error {
 	*u = ResponseServerToolUseBlockCaller{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -100,41 +91,21 @@ func (u *ResponseServerToolUseBlockCaller) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[DirectCaller](data); err == nil && keepsEveryKey(raw, *member) {
-			u.DirectCaller = member
-			return nil
-		}
-		if member, err := decodeMember[ServerToolCaller](data); err == nil && keepsEveryKey(raw, *member) {
-			u.ServerToolCaller = member
-			return nil
-		}
-		if member, err := decodeMember[ServerToolCaller20260120](data); err == nil && keepsEveryKey(raw, *member) {
-			u.ServerToolCaller20260120 = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(DirectCaller); closest.offer(member) {
+		*u = ResponseServerToolUseBlockCaller{DirectCaller: member}
 	}
-	if member, err := decodeMember[DirectCaller](data); err == nil && hasContent(member) {
-		u.DirectCaller = member
+	if member := new(ServerToolCaller); closest.offer(member) {
+		*u = ResponseServerToolUseBlockCaller{ServerToolCaller: member}
+	}
+	if member := new(ServerToolCaller20260120); closest.offer(member) {
+		*u = ResponseServerToolUseBlockCaller{ServerToolCaller20260120: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[ServerToolCaller](data); err == nil && hasContent(member) {
-		u.ServerToolCaller = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[ServerToolCaller20260120](data); err == nil && hasContent(member) {
-		u.ServerToolCaller20260120 = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

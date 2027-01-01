@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsSessionThreadAgentEntry represents a union type.
 type BetaManagedAgentsSessionThreadAgentEntry struct {
 	BetaManagedAgentsSessionThreadAgent *BetaManagedAgentsSessionThreadAgent
 	BetaManagedAgentsAdvisor            *BetaManagedAgentsAdvisor
@@ -16,7 +15,6 @@ type BetaManagedAgentsSessionThreadAgentEntry struct {
 
 func (u *BetaManagedAgentsSessionThreadAgentEntry) UnmarshalJSON(data []byte) error {
 	*u = BetaManagedAgentsSessionThreadAgentEntry{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -38,32 +36,18 @@ func (u *BetaManagedAgentsSessionThreadAgentEntry) UnmarshalJSON(data []byte) er
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaManagedAgentsSessionThreadAgent](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsSessionThreadAgent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsAdvisor](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsAdvisor = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaManagedAgentsSessionThreadAgent); closest.offer(member) {
+		*u = BetaManagedAgentsSessionThreadAgentEntry{BetaManagedAgentsSessionThreadAgent: member}
 	}
-	if member, err := decodeMember[BetaManagedAgentsSessionThreadAgent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsSessionThreadAgent = member
+	if member := new(BetaManagedAgentsAdvisor); closest.offer(member) {
+		*u = BetaManagedAgentsSessionThreadAgentEntry{BetaManagedAgentsAdvisor: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaManagedAgentsAdvisor](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsAdvisor = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

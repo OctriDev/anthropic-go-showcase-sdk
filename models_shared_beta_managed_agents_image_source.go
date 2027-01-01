@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsImageSource represents a union type.
 type BetaManagedAgentsImageSource struct {
 	BetaManagedAgentsBase64ImageSource *BetaManagedAgentsBase64ImageSource
 	BetaManagedAgentsURLImageSource    *BetaManagedAgentsURLImageSource
@@ -17,7 +16,6 @@ type BetaManagedAgentsImageSource struct {
 
 func (u *BetaManagedAgentsImageSource) UnmarshalJSON(data []byte) error {
 	*u = BetaManagedAgentsImageSource{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -43,44 +41,21 @@ func (u *BetaManagedAgentsImageSource) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaManagedAgentsBase64ImageSource](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsBase64ImageSource = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsURLImageSource](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsURLImageSource = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsFileImageSource](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsFileImageSource = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaManagedAgentsBase64ImageSource); closest.offer(member) {
+		*u = BetaManagedAgentsImageSource{BetaManagedAgentsBase64ImageSource: member}
 	}
-	if member, err := decodeMember[BetaManagedAgentsBase64ImageSource](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsBase64ImageSource = member
+	if member := new(BetaManagedAgentsURLImageSource); closest.offer(member) {
+		*u = BetaManagedAgentsImageSource{BetaManagedAgentsURLImageSource: member}
+	}
+	if member := new(BetaManagedAgentsFileImageSource); closest.offer(member) {
+		*u = BetaManagedAgentsImageSource{BetaManagedAgentsFileImageSource: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaManagedAgentsURLImageSource](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsURLImageSource = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsFileImageSource](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsFileImageSource = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

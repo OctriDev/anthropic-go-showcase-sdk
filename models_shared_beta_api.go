@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaApiKey Typed representation of the `BetaApiKey` API schema.
 type BetaApiKey struct {
 	// CreatedAt RFC 3339 datetime string indicating when the API Key was created.
 	CreatedAt string `json:"created_at"`
@@ -100,7 +99,6 @@ const (
 	BetaApiKeyStatusEnumInactive BetaApiKeyStatusEnum = "inactive"
 )
 
-// BetaApiKeyOrganizationScope Typed representation of the `BetaApiKeyOrganizationScope` API schema.
 type BetaApiKeyOrganizationScope struct {
 	// Type Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key can have this scope.
 	Type string `json:"type"`
@@ -133,7 +131,6 @@ func NewBetaApiKeyOrganizationScope(fields BetaApiKeyOrganizationScope) (*BetaAp
 	return ConstructModel(fields)
 }
 
-// BetaApiKeyServiceAccountActor Typed representation of the `BetaApiKeyServiceAccountActor` API schema.
 type BetaApiKeyServiceAccountActor struct {
 	// ServiceAccountId ID of the Service Account the API key acts as.
 	ServiceAccountId string `json:"service_account_id"`
@@ -168,7 +165,6 @@ func NewBetaApiKeyServiceAccountActor(fields BetaApiKeyServiceAccountActor) (*Be
 	return ConstructModel(fields)
 }
 
-// BetaApiKeyUserActor Typed representation of the `BetaApiKeyUserActor` API schema.
 type BetaApiKeyUserActor struct {
 	// Type Principal type. Always `"user_actor"` for a User.
 	Type string `json:"type"`
@@ -203,7 +199,6 @@ func NewBetaApiKeyUserActor(fields BetaApiKeyUserActor) (*BetaApiKeyUserActor, e
 	return ConstructModel(fields)
 }
 
-// BetaApiKeyWorkspaceScope Typed representation of the `BetaApiKeyWorkspaceScope` API schema.
 type BetaApiKeyWorkspaceScope struct {
 	// Type Scope type. Always `"workspace"`: the API key belongs to one Workspace.
 	Type string `json:"type"`
@@ -239,7 +234,6 @@ func NewBetaApiKeyWorkspaceScope(fields BetaApiKeyWorkspaceScope) (*BetaApiKeyWo
 	return ConstructModel(fields)
 }
 
-// BetaApiKeyPrincipal represents a union type.
 type BetaApiKeyPrincipal struct {
 	BetaApiKeyUserActor           *BetaApiKeyUserActor
 	BetaApiKeyServiceAccountActor *BetaApiKeyServiceAccountActor
@@ -250,7 +244,6 @@ type BetaApiKeyPrincipal struct {
 
 func (u *BetaApiKeyPrincipal) UnmarshalJSON(data []byte) error {
 	*u = BetaApiKeyPrincipal{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -272,31 +265,18 @@ func (u *BetaApiKeyPrincipal) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaApiKeyUserActor](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaApiKeyUserActor = member
-			return nil
-		}
-		if member, err := decodeMember[BetaApiKeyServiceAccountActor](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaApiKeyServiceAccountActor = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaApiKeyUserActor); closest.offer(member) {
+		*u = BetaApiKeyPrincipal{BetaApiKeyUserActor: member}
 	}
-	if member, err := decodeMember[BetaApiKeyUserActor](data); err == nil && hasContent(member) {
-		u.BetaApiKeyUserActor = member
+	if member := new(BetaApiKeyServiceAccountActor); closest.offer(member) {
+		*u = BetaApiKeyPrincipal{BetaApiKeyServiceAccountActor: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaApiKeyServiceAccountActor](data); err == nil && hasContent(member) {
-		u.BetaApiKeyServiceAccountActor = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil
@@ -325,7 +305,6 @@ func UnmarshalBetaApiKeyPrincipal(v any) BetaApiKeyPrincipal {
 	return result
 }
 
-// BetaApiKeyScope represents a union type.
 type BetaApiKeyScope struct {
 	BetaApiKeyOrganizationScope *BetaApiKeyOrganizationScope
 	BetaApiKeyWorkspaceScope    *BetaApiKeyWorkspaceScope
@@ -336,7 +315,6 @@ type BetaApiKeyScope struct {
 
 func (u *BetaApiKeyScope) UnmarshalJSON(data []byte) error {
 	*u = BetaApiKeyScope{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -358,31 +336,18 @@ func (u *BetaApiKeyScope) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaApiKeyOrganizationScope](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaApiKeyOrganizationScope = member
-			return nil
-		}
-		if member, err := decodeMember[BetaApiKeyWorkspaceScope](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaApiKeyWorkspaceScope = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaApiKeyOrganizationScope); closest.offer(member) {
+		*u = BetaApiKeyScope{BetaApiKeyOrganizationScope: member}
 	}
-	if member, err := decodeMember[BetaApiKeyOrganizationScope](data); err == nil && hasContent(member) {
-		u.BetaApiKeyOrganizationScope = member
+	if member := new(BetaApiKeyWorkspaceScope); closest.offer(member) {
+		*u = BetaApiKeyScope{BetaApiKeyWorkspaceScope: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaApiKeyWorkspaceScope](data); err == nil && hasContent(member) {
-		u.BetaApiKeyWorkspaceScope = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

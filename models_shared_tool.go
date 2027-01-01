@@ -5,9 +5,7 @@ package sdk
 
 import "encoding/json"
 
-// Tool Typed representation of the `Tool` API schema.
 type Tool struct {
-	// Type Optional API value serialized in the `type` wire field.
 	Type *string `json:"type,omitempty"`
 	// Description Description of what this tool does.
 	//
@@ -32,12 +30,10 @@ type Tool struct {
 	// rather than buffering the full JSON output. When false, streaming is disabled for this tool even
 	// if the fine-grained-tool-streaming beta is active. When null (default), uses the default behavior
 	// based on beta headers.
-	EagerInputStreaming *bool `json:"eager_input_streaming,omitempty"`
-	// AllowedCallers Optional array value serialized in the `allowed_callers` wire field.
-	AllowedCallers []AllowedCaller `json:"allowed_callers,omitempty"`
+	EagerInputStreaming *bool           `json:"eager_input_streaming,omitempty"`
+	AllowedCallers      []AllowedCaller `json:"allowed_callers,omitempty"`
 	// DeferLoading If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
-	DeferLoading *bool `json:"defer_loading,omitempty"`
-	// InputExamples Optional array value serialized in the `input_examples` wire field.
+	DeferLoading  *bool                  `json:"defer_loading,omitempty"`
 	InputExamples []map[string]JsonValue `json:"input_examples,omitempty"`
 	// NullFields names the fields to send as null, such as "Type".
 	NullFields []string `json:"-"`
@@ -94,9 +90,8 @@ type ToolChoiceAny struct {
 	// DisableParallelToolUse Whether to disable parallel tool use.
 	//
 	// Defaults to `false`. If set to `true`, the model will output exactly one tool use.
-	DisableParallelToolUse *bool `json:"disable_parallel_tool_use,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	DisableParallelToolUse *bool  `json:"disable_parallel_tool_use,omitempty"`
+	Type                   string `json:"type"`
 }
 
 func (value *ToolChoiceAny) UnmarshalJSON(data []byte) error {
@@ -131,9 +126,8 @@ type ToolChoiceAuto struct {
 	// DisableParallelToolUse Whether to disable parallel tool use.
 	//
 	// Defaults to `false`. If set to `true`, the model will output at most one tool use.
-	DisableParallelToolUse *bool `json:"disable_parallel_tool_use,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	DisableParallelToolUse *bool  `json:"disable_parallel_tool_use,omitempty"`
+	Type                   string `json:"type"`
 }
 
 func (value *ToolChoiceAuto) UnmarshalJSON(data []byte) error {
@@ -165,7 +159,6 @@ func NewToolChoiceAuto(fields ToolChoiceAuto) (*ToolChoiceAuto, error) {
 
 // ToolChoiceNone The model will not be allowed to use tools.
 type ToolChoiceNone struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 }
 
@@ -204,7 +197,6 @@ type ToolChoiceTool struct {
 	DisableParallelToolUse *bool `json:"disable_parallel_tool_use,omitempty"`
 	// Name The name of the tool to use.
 	Name string `json:"name"`
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 }
 
@@ -235,9 +227,7 @@ func NewToolChoiceTool(fields ToolChoiceTool) (*ToolChoiceTool, error) {
 	return ConstructModel(fields)
 }
 
-// ToolSearchToolBM2520251119 Typed representation of the `ToolSearchToolBM25_20251119` API schema.
 type ToolSearchToolBM2520251119 struct {
-	// AllowedCallers Optional array value serialized in the `allowed_callers` wire field.
 	AllowedCallers []AllowedCaller `json:"allowed_callers,omitempty"`
 	// CacheControl Create a cache control breakpoint at this content block.
 	CacheControl *CacheControlEphemeral `json:"cache_control,omitempty"`
@@ -248,9 +238,8 @@ type ToolSearchToolBM2520251119 struct {
 	// This is how the tool will be called by the model and in `tool_use` blocks.
 	Name string `json:"name"`
 	// Strict When true, guarantees schema validation on tool names and inputs
-	Strict *bool `json:"strict,omitempty"`
-	// Type Required enumerated value serialized in the `type` wire field.
-	Type ToolSearchToolBM2520251119TypeEnum `json:"type"`
+	Strict *bool                              `json:"strict,omitempty"`
+	Type   ToolSearchToolBM2520251119TypeEnum `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }
@@ -291,7 +280,6 @@ func NewToolSearchToolBM2520251119(fields ToolSearchToolBM2520251119) (*ToolSear
 	return ConstructModel(fields)
 }
 
-// ToolSearchToolBM2520251119TypeEnum Required enumerated value serialized in the `type` wire field.
 type ToolSearchToolBM2520251119TypeEnum string
 
 const (
@@ -299,9 +287,7 @@ const (
 	ToolSearchToolBM2520251119TypeEnumToolSearchToolBm25         ToolSearchToolBM2520251119TypeEnum = "tool_search_tool_bm25"
 )
 
-// ToolSearchToolRegex20251119 Typed representation of the `ToolSearchToolRegex_20251119` API schema.
 type ToolSearchToolRegex20251119 struct {
-	// AllowedCallers Optional array value serialized in the `allowed_callers` wire field.
 	AllowedCallers []AllowedCaller `json:"allowed_callers,omitempty"`
 	// CacheControl Create a cache control breakpoint at this content block.
 	CacheControl *CacheControlEphemeral `json:"cache_control,omitempty"`
@@ -312,9 +298,8 @@ type ToolSearchToolRegex20251119 struct {
 	// This is how the tool will be called by the model and in `tool_use` blocks.
 	Name string `json:"name"`
 	// Strict When true, guarantees schema validation on tool names and inputs
-	Strict *bool `json:"strict,omitempty"`
-	// Type Required enumerated value serialized in the `type` wire field.
-	Type ToolSearchToolRegex20251119TypeEnum `json:"type"`
+	Strict *bool                               `json:"strict,omitempty"`
+	Type   ToolSearchToolRegex20251119TypeEnum `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }
@@ -355,7 +340,6 @@ func NewToolSearchToolRegex20251119(fields ToolSearchToolRegex20251119) (*ToolSe
 	return ConstructModel(fields)
 }
 
-// ToolSearchToolRegex20251119TypeEnum Required enumerated value serialized in the `type` wire field.
 type ToolSearchToolRegex20251119TypeEnum string
 
 const (
@@ -363,7 +347,6 @@ const (
 	ToolSearchToolRegex20251119TypeEnumToolSearchToolRegex         ToolSearchToolRegex20251119TypeEnum = "tool_search_tool_regex"
 )
 
-// ToolSearchToolResultErrorCode Typed representation of the `ToolSearchToolResultErrorCode` API schema.
 type ToolSearchToolResultErrorCode string
 
 const (
@@ -373,7 +356,6 @@ const (
 	ToolSearchToolResultErrorCodeExecutionTimeExceeded ToolSearchToolResultErrorCode = "execution_time_exceeded"
 )
 
-// ToolChoice represents a union type.
 type ToolChoice struct {
 	ToolChoiceAuto *ToolChoiceAuto
 	ToolChoiceAny  *ToolChoiceAny
@@ -386,7 +368,6 @@ type ToolChoice struct {
 
 func (u *ToolChoice) UnmarshalJSON(data []byte) error {
 	*u = ToolChoice{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -416,51 +397,24 @@ func (u *ToolChoice) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[ToolChoiceAuto](data); err == nil && keepsEveryKey(raw, *member) {
-			u.ToolChoiceAuto = member
-			return nil
-		}
-		if member, err := decodeMember[ToolChoiceAny](data); err == nil && keepsEveryKey(raw, *member) {
-			u.ToolChoiceAny = member
-			return nil
-		}
-		if member, err := decodeMember[ToolChoiceTool](data); err == nil && keepsEveryKey(raw, *member) {
-			u.ToolChoiceTool = member
-			return nil
-		}
-		if member, err := decodeMember[ToolChoiceNone](data); err == nil && keepsEveryKey(raw, *member) {
-			u.ToolChoiceNone = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(ToolChoiceAuto); closest.offer(member) {
+		*u = ToolChoice{ToolChoiceAuto: member}
 	}
-	if member, err := decodeMember[ToolChoiceAuto](data); err == nil && hasContent(member) {
-		u.ToolChoiceAuto = member
+	if member := new(ToolChoiceAny); closest.offer(member) {
+		*u = ToolChoice{ToolChoiceAny: member}
+	}
+	if member := new(ToolChoiceTool); closest.offer(member) {
+		*u = ToolChoice{ToolChoiceTool: member}
+	}
+	if member := new(ToolChoiceNone); closest.offer(member) {
+		*u = ToolChoice{ToolChoiceNone: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[ToolChoiceAny](data); err == nil && hasContent(member) {
-		u.ToolChoiceAny = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[ToolChoiceTool](data); err == nil && hasContent(member) {
-		u.ToolChoiceTool = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[ToolChoiceNone](data); err == nil && hasContent(member) {
-		u.ToolChoiceNone = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

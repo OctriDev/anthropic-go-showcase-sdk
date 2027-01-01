@@ -8,16 +8,11 @@ import (
 	"fmt"
 )
 
-// BetaManagedAgentsMemoryPathConflictError Typed representation of the `BetaManagedAgentsMemoryPathConflictError` API schema.
 type BetaManagedAgentsMemoryPathConflictError struct {
-	// Type Required enumerated value serialized in the `type` wire field.
-	Type BetaManagedAgentsMemoryPathConflictErrorTypeEnum `json:"type"`
-	// Message Optional `string` value serialized in the `message` wire field.
-	Message *string `json:"message,omitempty"`
-	// ConflictingPath Optional `string` value serialized in the `conflicting_path` wire field.
-	ConflictingPath *string `json:"conflicting_path,omitempty"`
-	// ConflictingMemoryId Optional `string` value serialized in the `conflicting_memory_id` wire field.
-	ConflictingMemoryId *string `json:"conflicting_memory_id,omitempty"`
+	Type                BetaManagedAgentsMemoryPathConflictErrorTypeEnum `json:"type"`
+	Message             *string                                          `json:"message,omitempty"`
+	ConflictingPath     *string                                          `json:"conflicting_path,omitempty"`
+	ConflictingMemoryId *string                                          `json:"conflicting_memory_id,omitempty"`
 }
 
 func (value *BetaManagedAgentsMemoryPathConflictError) UnmarshalJSON(data []byte) error {
@@ -52,12 +47,18 @@ func NewBetaManagedAgentsMemoryPathConflictError(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsMemoryPathConflictErrorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsMemoryPathConflictErrorTypeEnum string
 
 const (
 	BetaManagedAgentsMemoryPathConflictErrorTypeEnumMemoryPathConflictError BetaManagedAgentsMemoryPathConflictErrorTypeEnum = "memory_path_conflict_error"
 )
+
+func (value BetaManagedAgentsMemoryPathConflictErrorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsMemoryPathConflictErrorTypeEnumMemoryPathConflictError,
+	)
+}
 
 func (value *BetaManagedAgentsMemoryPathConflictErrorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

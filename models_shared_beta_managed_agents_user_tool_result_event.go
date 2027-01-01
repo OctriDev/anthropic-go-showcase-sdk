@@ -12,7 +12,6 @@ import (
 // agent-toolset tool execution. Only valid on `self_hosted` environments, where sandbox-routed
 // tools are executed by the client rather than the server.
 type BetaManagedAgentsUserToolResultEvent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsUserToolResultEventTypeEnum `json:"type"`
 	// Id Unique identifier for this event.
 	Id string `json:"id"`
@@ -63,12 +62,18 @@ func NewBetaManagedAgentsUserToolResultEvent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsUserToolResultEventTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsUserToolResultEventTypeEnum string
 
 const (
 	BetaManagedAgentsUserToolResultEventTypeEnumUserToolResult BetaManagedAgentsUserToolResultEventTypeEnum = "user.tool_result"
 )
+
+func (value BetaManagedAgentsUserToolResultEventTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsUserToolResultEventTypeEnumUserToolResult,
+	)
+}
 
 func (value *BetaManagedAgentsUserToolResultEventTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsTextRubric Rubric content provided inline as text.
 type BetaManagedAgentsTextRubric struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsTextRubricTypeEnum `json:"type"`
 	// Content Rubric content. Plain text or markdown — the grader treats it as freeform text.
 	Content string `json:"content"`
@@ -46,12 +45,18 @@ func NewBetaManagedAgentsTextRubric(fields BetaManagedAgentsTextRubric) (*BetaMa
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsTextRubricTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsTextRubricTypeEnum string
 
 const (
 	BetaManagedAgentsTextRubricTypeEnumText BetaManagedAgentsTextRubricTypeEnum = "text"
 )
+
+func (value BetaManagedAgentsTextRubricTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsTextRubricTypeEnumText,
+	)
+}
 
 func (value *BetaManagedAgentsTextRubricTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

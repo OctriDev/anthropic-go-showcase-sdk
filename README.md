@@ -62,7 +62,7 @@ High-level operation methods return the typed response body directly. The low-le
 
 ## Examples
 
-They use the `client` of the quickstart. A bare name such as `messages` stands for a value of your own.
+They use the `client` of the quickstart.
 
 ### Read a list
 
@@ -77,7 +77,7 @@ err := client.Files.ListPaginated(ctx, sdk.ListFilesParams{}, func(item *sdk.Fil
 
 ### Read a stream
 
-`Next` waits for the next event. `Err` tells a stream that ended from one that broke off.
+`Next` waits for the next event. `Err` tells a stream that ended from one that broke off. `model`, `messages` stand for values of your own.
 
 ```go
 stream, err := client.Messages.CreateStream(ctx, sdk.CreateMessagesStreamParams{Model: model, Messages: messages, MaxTokens: 1024})
@@ -96,11 +96,11 @@ return stream.Err()
 An `UploadFile` holds the content, the name and the type of a file.
 
 ```go
-data, err := os.ReadFile("report.pdf")
+data, err := os.ReadFile("file.bin")
 if err != nil {
 	return err
 }
-file := sdk.UploadFile{Data: data, Filename: "report.pdf", ContentType: "application/pdf"}
+file := sdk.UploadFile{Data: data, Filename: "file.bin", ContentType: "application/octet-stream"}
 _, err = client.Files.Upload(ctx, sdk.UploadFilesParams{File: file})
 ```
 
@@ -157,7 +157,7 @@ _, err := client.Beta.Environments.Update(ctx, sdk.UpdateBetaEnvironmentsParams{
 
 ```go
 var raw *sdk.SdkRawResponse
-_, err := client.Messages.Create(ctx, sdk.CreateMessagesParams{Model: model, Messages: messages, MaxTokens: 1024}, sdk.WithResponseInto(&raw))
+_, err := client.Models.List(ctx, sdk.ListModelsParams{}, sdk.WithResponseInto(&raw))
 if err != nil {
 	return err
 }

@@ -3,7 +3,6 @@
 
 package sdk
 
-// BetaInferenceGeo Typed representation of the `BetaInferenceGeo` API schema.
 type BetaInferenceGeo string
 
 const (
@@ -11,7 +10,6 @@ const (
 	BetaInferenceGeoUs     BetaInferenceGeo = "us"
 )
 
-// BetaInferenceGeoFilter Typed representation of the `BetaInferenceGeoFilter` API schema.
 type BetaInferenceGeoFilter string
 
 const (

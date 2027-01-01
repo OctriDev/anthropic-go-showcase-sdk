@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsSessionEndTurn The agent completed its turn naturally and is ready for the next user message.
 type BetaManagedAgentsSessionEndTurn struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSessionEndTurnTypeEnum `json:"type"`
 }
 
@@ -46,12 +45,18 @@ func NewBetaManagedAgentsSessionEndTurn(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSessionEndTurnTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSessionEndTurnTypeEnum string
 
 const (
 	BetaManagedAgentsSessionEndTurnTypeEnumEndTurn BetaManagedAgentsSessionEndTurnTypeEnum = "end_turn"
 )
+
+func (value BetaManagedAgentsSessionEndTurnTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSessionEndTurnTypeEnumEndTurn,
+	)
+}
 
 func (value *BetaManagedAgentsSessionEndTurnTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

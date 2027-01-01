@@ -8,16 +8,12 @@ import (
 	"fmt"
 )
 
-// BetaManagedAgentsMCPToolset Typed representation of the `BetaManagedAgentsMCPToolset` API schema.
 type BetaManagedAgentsMCPToolset struct {
-	// Type Required enumerated value serialized in the `type` wire field.
-	Type BetaManagedAgentsMCPToolsetTypeEnum `json:"type"`
-	// McpServerName Required `string` value serialized in the `mcp_server_name` wire field.
-	McpServerName string `json:"mcp_server_name"`
+	Type          BetaManagedAgentsMCPToolsetTypeEnum `json:"type"`
+	McpServerName string                              `json:"mcp_server_name"`
 	// DefaultConfig Resolved default configuration for all tools from an MCP server.
 	DefaultConfig BetaManagedAgentsMCPToolsetDefaultConfig `json:"default_config"`
-	// Configs Required array value serialized in the `configs` wire field.
-	Configs []BetaManagedAgentsMCPToolConfig `json:"configs"`
+	Configs       []BetaManagedAgentsMCPToolConfig         `json:"configs"`
 }
 
 func (value *BetaManagedAgentsMCPToolset) UnmarshalJSON(data []byte) error {
@@ -53,12 +49,18 @@ func NewBetaManagedAgentsMCPToolset(fields BetaManagedAgentsMCPToolset) (*BetaMa
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsMCPToolsetTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsMCPToolsetTypeEnum string
 
 const (
 	BetaManagedAgentsMCPToolsetTypeEnumMcpToolset BetaManagedAgentsMCPToolsetTypeEnum = "mcp_toolset"
 )
+
+func (value BetaManagedAgentsMCPToolsetTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsMCPToolsetTypeEnumMcpToolset,
+	)
+}
 
 func (value *BetaManagedAgentsMCPToolsetTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

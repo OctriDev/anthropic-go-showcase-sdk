@@ -5,20 +5,14 @@ package sdk
 
 import "encoding/json"
 
-// BetaRequestDocumentBlock Typed representation of the `BetaRequestDocumentBlock` API schema.
 type BetaRequestDocumentBlock struct {
 	// CacheControl Create a cache control breakpoint at this content block.
-	CacheControl *BetaCacheControlEphemeral `json:"cache_control,omitempty"`
-	// Citations Optional API value serialized in the `citations` wire field.
-	Citations *BetaRequestCitationsConfig `json:"citations,omitempty"`
-	// Context Optional API value serialized in the `context` wire field.
-	Context *string `json:"context,omitempty"`
-	// Source Required API value serialized in the `source` wire field.
-	Source BetaRequestDocumentBlockSource `json:"source"`
-	// Title Optional API value serialized in the `title` wire field.
-	Title *string `json:"title,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	CacheControl *BetaCacheControlEphemeral     `json:"cache_control,omitempty"`
+	Citations    *BetaRequestCitationsConfig    `json:"citations,omitempty"`
+	Context      *string                        `json:"context,omitempty"`
+	Source       BetaRequestDocumentBlockSource `json:"source"`
+	Title        *string                        `json:"title,omitempty"`
+	Type         string                         `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }
@@ -64,7 +58,6 @@ func NewBetaRequestDocumentBlock(fields BetaRequestDocumentBlock) (*BetaRequestD
 	return ConstructModel(fields)
 }
 
-// BetaRequestDocumentBlockSource represents a union type.
 type BetaRequestDocumentBlockSource struct {
 	BetaBase64PDFSource    *BetaBase64PDFSource
 	BetaPlainTextSource    *BetaPlainTextSource
@@ -78,7 +71,6 @@ type BetaRequestDocumentBlockSource struct {
 
 func (u *BetaRequestDocumentBlockSource) UnmarshalJSON(data []byte) error {
 	*u = BetaRequestDocumentBlockSource{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -112,61 +104,27 @@ func (u *BetaRequestDocumentBlockSource) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaBase64PDFSource](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaBase64PDFSource = member
-			return nil
-		}
-		if member, err := decodeMember[BetaPlainTextSource](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaPlainTextSource = member
-			return nil
-		}
-		if member, err := decodeMember[BetaContentBlockSource](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaContentBlockSource = member
-			return nil
-		}
-		if member, err := decodeMember[BetaURLPDFSource](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaURLPDFSource = member
-			return nil
-		}
-		if member, err := decodeMember[BetaFileDocumentSource](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaFileDocumentSource = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaBase64PDFSource); closest.offer(member) {
+		*u = BetaRequestDocumentBlockSource{BetaBase64PDFSource: member}
 	}
-	if member, err := decodeMember[BetaBase64PDFSource](data); err == nil && hasContent(member) {
-		u.BetaBase64PDFSource = member
+	if member := new(BetaPlainTextSource); closest.offer(member) {
+		*u = BetaRequestDocumentBlockSource{BetaPlainTextSource: member}
+	}
+	if member := new(BetaContentBlockSource); closest.offer(member) {
+		*u = BetaRequestDocumentBlockSource{BetaContentBlockSource: member}
+	}
+	if member := new(BetaURLPDFSource); closest.offer(member) {
+		*u = BetaRequestDocumentBlockSource{BetaURLPDFSource: member}
+	}
+	if member := new(BetaFileDocumentSource); closest.offer(member) {
+		*u = BetaRequestDocumentBlockSource{BetaFileDocumentSource: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaPlainTextSource](data); err == nil && hasContent(member) {
-		u.BetaPlainTextSource = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaContentBlockSource](data); err == nil && hasContent(member) {
-		u.BetaContentBlockSource = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaURLPDFSource](data); err == nil && hasContent(member) {
-		u.BetaURLPDFSource = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaFileDocumentSource](data); err == nil && hasContent(member) {
-		u.BetaFileDocumentSource = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

@@ -5,12 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// MessageDeltaEvent Typed representation of the `MessageDeltaEvent` API schema.
 type MessageDeltaEvent struct {
-	// Delta Required object value serialized in the `delta` wire field.
 	Delta MessageDelta `json:"delta"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type  string       `json:"type"`
 	// Usage Billing and rate-limit usage.
 	//
 	// Anthropic's API bills and rate-limits by token counts, as tokens represent the underlying cost to our systems.

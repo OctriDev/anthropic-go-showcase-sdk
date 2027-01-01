@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsActor represents a union type.
 type BetaManagedAgentsActor struct {
 	BetaManagedAgentsSessionActor        *BetaManagedAgentsSessionActor
 	BetaManagedAgentsApiActor            *BetaManagedAgentsApiActor
@@ -18,7 +17,6 @@ type BetaManagedAgentsActor struct {
 
 func (u *BetaManagedAgentsActor) UnmarshalJSON(data []byte) error {
 	*u = BetaManagedAgentsActor{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -48,52 +46,24 @@ func (u *BetaManagedAgentsActor) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaManagedAgentsSessionActor](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsSessionActor = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsApiActor](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsApiActor = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsUserActor](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsUserActor = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsServiceAccountActor](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsServiceAccountActor = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaManagedAgentsSessionActor); closest.offer(member) {
+		*u = BetaManagedAgentsActor{BetaManagedAgentsSessionActor: member}
 	}
-	if member, err := decodeMember[BetaManagedAgentsSessionActor](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsSessionActor = member
+	if member := new(BetaManagedAgentsApiActor); closest.offer(member) {
+		*u = BetaManagedAgentsActor{BetaManagedAgentsApiActor: member}
+	}
+	if member := new(BetaManagedAgentsUserActor); closest.offer(member) {
+		*u = BetaManagedAgentsActor{BetaManagedAgentsUserActor: member}
+	}
+	if member := new(BetaManagedAgentsServiceAccountActor); closest.offer(member) {
+		*u = BetaManagedAgentsActor{BetaManagedAgentsServiceAccountActor: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaManagedAgentsApiActor](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsApiActor = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsUserActor](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsUserActor = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsServiceAccountActor](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsServiceAccountActor = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

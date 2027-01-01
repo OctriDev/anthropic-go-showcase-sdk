@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsUnknownDeploymentPausedReasonError An unrecognized error auto-paused the deployment. A fallback variant; matches a run whose `error.type` is `unknown_error`.
 type BetaManagedAgentsUnknownDeploymentPausedReasonError struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsUnknownDeploymentPausedReasonErrorTypeEnum `json:"type"`
 }
 
@@ -46,12 +45,18 @@ func NewBetaManagedAgentsUnknownDeploymentPausedReasonError(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsUnknownDeploymentPausedReasonErrorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsUnknownDeploymentPausedReasonErrorTypeEnum string
 
 const (
 	BetaManagedAgentsUnknownDeploymentPausedReasonErrorTypeEnumUnknownError BetaManagedAgentsUnknownDeploymentPausedReasonErrorTypeEnum = "unknown_error"
 )
+
+func (value BetaManagedAgentsUnknownDeploymentPausedReasonErrorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsUnknownDeploymentPausedReasonErrorTypeEnumUnknownError,
+	)
+}
 
 func (value *BetaManagedAgentsUnknownDeploymentPausedReasonErrorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

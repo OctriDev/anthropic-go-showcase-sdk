@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsSystemContentBlock represents a union type.
 type BetaManagedAgentsSystemContentBlock struct {
 	BetaManagedAgentsTextBlock *BetaManagedAgentsTextBlock
 

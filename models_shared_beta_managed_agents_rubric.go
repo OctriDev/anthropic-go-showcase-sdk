@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsRubric represents a union type.
 type BetaManagedAgentsRubric struct {
 	BetaManagedAgentsFileRubric *BetaManagedAgentsFileRubric
 	BetaManagedAgentsTextRubric *BetaManagedAgentsTextRubric
@@ -16,7 +15,6 @@ type BetaManagedAgentsRubric struct {
 
 func (u *BetaManagedAgentsRubric) UnmarshalJSON(data []byte) error {
 	*u = BetaManagedAgentsRubric{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -38,31 +36,18 @@ func (u *BetaManagedAgentsRubric) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaManagedAgentsFileRubric](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsFileRubric = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsTextRubric](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsTextRubric = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaManagedAgentsFileRubric); closest.offer(member) {
+		*u = BetaManagedAgentsRubric{BetaManagedAgentsFileRubric: member}
 	}
-	if member, err := decodeMember[BetaManagedAgentsFileRubric](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsFileRubric = member
+	if member := new(BetaManagedAgentsTextRubric); closest.offer(member) {
+		*u = BetaManagedAgentsRubric{BetaManagedAgentsTextRubric: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaManagedAgentsTextRubric](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsTextRubric = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

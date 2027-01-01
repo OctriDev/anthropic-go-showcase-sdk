@@ -12,7 +12,6 @@ import (
 // session's Environment network policy permits egress to. The Environment's network policy is the
 // only boundary on where the secret can reach.
 type BetaManagedAgentsUnrestrictedCredentialNetworkingParams struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsUnrestrictedCredentialNetworkingParamsTypeEnum `json:"type"`
 }
 
@@ -48,12 +47,18 @@ func NewBetaManagedAgentsUnrestrictedCredentialNetworkingParams(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsUnrestrictedCredentialNetworkingParamsTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsUnrestrictedCredentialNetworkingParamsTypeEnum string
 
 const (
 	BetaManagedAgentsUnrestrictedCredentialNetworkingParamsTypeEnumUnrestricted BetaManagedAgentsUnrestrictedCredentialNetworkingParamsTypeEnum = "unrestricted"
 )
+
+func (value BetaManagedAgentsUnrestrictedCredentialNetworkingParamsTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsUnrestrictedCredentialNetworkingParamsTypeEnumUnrestricted,
+	)
+}
 
 func (value *BetaManagedAgentsUnrestrictedCredentialNetworkingParamsTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

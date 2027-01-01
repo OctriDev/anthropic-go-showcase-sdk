@@ -7,26 +7,17 @@ import "encoding/json"
 
 // BetaManagedAgentsSessionAgent Resolved `agent` definition for a `session`. Snapshot of the `agent` at `session` creation time.
 type BetaManagedAgentsSessionAgent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
-	Type BetaManagedAgentsSessionAgentTypeEnum `json:"type"`
-	// Id Required `string` value serialized in the `id` wire field.
-	Id string `json:"id"`
-	// Version Required `int32`-formatted value serialized in the `version` wire field.
-	Version int64 `json:"version"`
-	// Name Required `string` value serialized in the `name` wire field.
-	Name string `json:"name"`
-	// Description Required `string` value serialized in the `description` wire field.
-	Description *string `json:"description"`
+	Type        BetaManagedAgentsSessionAgentTypeEnum `json:"type"`
+	Id          string                                `json:"id"`
+	Version     int64                                 `json:"version"`
+	Name        string                                `json:"name"`
+	Description *string                               `json:"description"`
 	// Model Model identifier and configuration.
-	Model BetaManagedAgentsModelConfig `json:"model"`
-	// System Required `string` value serialized in the `system` wire field.
-	System *string `json:"system"`
-	// Tools Required array value serialized in the `tools` wire field.
-	Tools []BetaManagedAgentsAgentTool `json:"tools"`
-	// McpServers Required array value serialized in the `mcp_servers` wire field.
+	Model      BetaManagedAgentsModelConfig `json:"model"`
+	System     *string                      `json:"system"`
+	Tools      []BetaManagedAgentsAgentTool `json:"tools"`
 	McpServers []BetaManagedAgentsMCPServer `json:"mcp_servers"`
-	// Skills Required array value serialized in the `skills` wire field.
-	Skills []BetaManagedAgentsSkill `json:"skills"`
+	Skills     []BetaManagedAgentsSkill     `json:"skills"`
 	// Multiagent Resolved multiagent orchestration configuration. Null when the agent is single-threaded.
 	Multiagent *BetaManagedAgentsSessionMultiagent `json:"multiagent"`
 }
@@ -64,9 +55,15 @@ func NewBetaManagedAgentsSessionAgent(fields BetaManagedAgentsSessionAgent) (*Be
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSessionAgentTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSessionAgentTypeEnum string
 
 const (
 	BetaManagedAgentsSessionAgentTypeEnumAgent BetaManagedAgentsSessionAgentTypeEnum = "agent"
 )
+
+func (value BetaManagedAgentsSessionAgentTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSessionAgentTypeEnumAgent,
+	)
+}

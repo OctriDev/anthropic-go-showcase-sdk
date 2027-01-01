@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// CreateMessageParamsWithoutStream Typed representation of the `CreateMessageParamsWithoutStream` API schema.
 type CreateMessageParamsWithoutStream struct {
 	// Model The model that will complete your prompt.
 	//
@@ -266,7 +265,6 @@ func NewCreateMessageParamsWithoutStream(
 	return ConstructModel(fields)
 }
 
-// CreateMessageParamsWithoutStreamContainer represents a union type.
 type CreateMessageParamsWithoutStreamContainer struct {
 	ContainerParams *ContainerParams
 	String          *string
@@ -336,7 +334,6 @@ const (
 	CreateMessageParamsWithoutStreamServiceTierEnumStandardOnly CreateMessageParamsWithoutStreamServiceTierEnum = "standard_only"
 )
 
-// CreateMessageParamsWithoutStreamSystem represents a union type.
 type CreateMessageParamsWithoutStreamSystem struct {
 	String                 *string
 	ListOfRequestTextBlock *[]RequestTextBlock
@@ -392,6 +389,275 @@ func (u CreateMessageParamsWithoutStreamSystem) isUnknown() bool { return u.Unkn
 func UnmarshalCreateMessageParamsWithoutStreamSystem(v any) CreateMessageParamsWithoutStreamSystem {
 	b, _ := json.Marshal(v)
 	var result CreateMessageParamsWithoutStreamSystem
+	_ = json.Unmarshal(b, &result)
+	return result
+}
+
+type CreateMessageParamsWithoutStreamToolsItem struct {
+	Tool                        *Tool
+	BashTool20250124            *BashTool20250124
+	CodeExecutionTool20250522   *CodeExecutionTool20250522
+	CodeExecutionTool20250825   *CodeExecutionTool20250825
+	CodeExecutionTool20260120   *CodeExecutionTool20260120
+	CodeExecutionTool20260521   *CodeExecutionTool20260521
+	BrowserToolset20260801      *BrowserToolset20260801
+	MemoryTool20250818          *MemoryTool20250818
+	ComputerToolset20260801     *ComputerToolset20260801
+	TextEditor20250124          *TextEditor20250124
+	TextEditor20250429          *TextEditor20250429
+	TextEditor20250728          *TextEditor20250728
+	WebSearchTool20250305       *WebSearchTool20250305
+	WebFetchTool20250910        *WebFetchTool20250910
+	WebSearchTool20260209       *WebSearchTool20260209
+	WebFetchTool20260209        *WebFetchTool20260209
+	WebFetchTool20260309        *WebFetchTool20260309
+	WebSearchTool20260318       *WebSearchTool20260318
+	WebFetchTool20260318        *WebFetchTool20260318
+	ToolSearchToolBM2520251119  *ToolSearchToolBM2520251119
+	ToolSearchToolRegex20251119 *ToolSearchToolRegex20251119
+
+	// Unknown holds a payload that is none of the members above, as received.
+	Unknown json.RawMessage
+}
+
+func (u *CreateMessageParamsWithoutStreamToolsItem) UnmarshalJSON(data []byte) error {
+	*u = CreateMessageParamsWithoutStreamToolsItem{}
+	var object map[string]json.RawMessage
+	if err := json.Unmarshal(data, &object); err == nil {
+		if rawDiscriminator, ok := object["type"]; ok {
+			var discriminatorValue string
+			if err := json.Unmarshal(rawDiscriminator, &discriminatorValue); err == nil {
+				switch discriminatorValue {
+				case "bash_20250124":
+					member, err := decodeMember[BashTool20250124](data)
+					u.BashTool20250124 = member
+					return err
+				case "code_execution_20250522":
+					member, err := decodeMember[CodeExecutionTool20250522](data)
+					u.CodeExecutionTool20250522 = member
+					return err
+				case "code_execution_20250825":
+					member, err := decodeMember[CodeExecutionTool20250825](data)
+					u.CodeExecutionTool20250825 = member
+					return err
+				case "code_execution_20260120":
+					member, err := decodeMember[CodeExecutionTool20260120](data)
+					u.CodeExecutionTool20260120 = member
+					return err
+				case "code_execution_20260521":
+					member, err := decodeMember[CodeExecutionTool20260521](data)
+					u.CodeExecutionTool20260521 = member
+					return err
+				case "browser_toolset_20260801":
+					member, err := decodeMember[BrowserToolset20260801](data)
+					u.BrowserToolset20260801 = member
+					return err
+				case "memory_20250818":
+					member, err := decodeMember[MemoryTool20250818](data)
+					u.MemoryTool20250818 = member
+					return err
+				case "computer_toolset_20260801":
+					member, err := decodeMember[ComputerToolset20260801](data)
+					u.ComputerToolset20260801 = member
+					return err
+				case "text_editor_20250124":
+					member, err := decodeMember[TextEditor20250124](data)
+					u.TextEditor20250124 = member
+					return err
+				case "text_editor_20250429":
+					member, err := decodeMember[TextEditor20250429](data)
+					u.TextEditor20250429 = member
+					return err
+				case "text_editor_20250728":
+					member, err := decodeMember[TextEditor20250728](data)
+					u.TextEditor20250728 = member
+					return err
+				case "web_search_20250305":
+					member, err := decodeMember[WebSearchTool20250305](data)
+					u.WebSearchTool20250305 = member
+					return err
+				case "web_fetch_20250910":
+					member, err := decodeMember[WebFetchTool20250910](data)
+					u.WebFetchTool20250910 = member
+					return err
+				case "web_search_20260209":
+					member, err := decodeMember[WebSearchTool20260209](data)
+					u.WebSearchTool20260209 = member
+					return err
+				case "web_fetch_20260209":
+					member, err := decodeMember[WebFetchTool20260209](data)
+					u.WebFetchTool20260209 = member
+					return err
+				case "web_fetch_20260309":
+					member, err := decodeMember[WebFetchTool20260309](data)
+					u.WebFetchTool20260309 = member
+					return err
+				case "web_search_20260318":
+					member, err := decodeMember[WebSearchTool20260318](data)
+					u.WebSearchTool20260318 = member
+					return err
+				case "web_fetch_20260318":
+					member, err := decodeMember[WebFetchTool20260318](data)
+					u.WebFetchTool20260318 = member
+					return err
+				}
+			}
+		}
+	}
+	closest := newMemberChoice(data)
+	if member := new(Tool); closest.offer(member) {
+		*u = CreateMessageParamsWithoutStreamToolsItem{Tool: member}
+	}
+	if member := new(BashTool20250124); closest.offer(member) {
+		*u = CreateMessageParamsWithoutStreamToolsItem{BashTool20250124: member}
+	}
+	if member := new(CodeExecutionTool20250522); closest.offer(member) {
+		*u = CreateMessageParamsWithoutStreamToolsItem{CodeExecutionTool20250522: member}
+	}
+	if member := new(CodeExecutionTool20250825); closest.offer(member) {
+		*u = CreateMessageParamsWithoutStreamToolsItem{CodeExecutionTool20250825: member}
+	}
+	if member := new(CodeExecutionTool20260120); closest.offer(member) {
+		*u = CreateMessageParamsWithoutStreamToolsItem{CodeExecutionTool20260120: member}
+	}
+	if member := new(CodeExecutionTool20260521); closest.offer(member) {
+		*u = CreateMessageParamsWithoutStreamToolsItem{CodeExecutionTool20260521: member}
+	}
+	if member := new(BrowserToolset20260801); closest.offer(member) {
+		*u = CreateMessageParamsWithoutStreamToolsItem{BrowserToolset20260801: member}
+	}
+	if member := new(MemoryTool20250818); closest.offer(member) {
+		*u = CreateMessageParamsWithoutStreamToolsItem{MemoryTool20250818: member}
+	}
+	if member := new(ComputerToolset20260801); closest.offer(member) {
+		*u = CreateMessageParamsWithoutStreamToolsItem{ComputerToolset20260801: member}
+	}
+	if member := new(TextEditor20250124); closest.offer(member) {
+		*u = CreateMessageParamsWithoutStreamToolsItem{TextEditor20250124: member}
+	}
+	if member := new(TextEditor20250429); closest.offer(member) {
+		*u = CreateMessageParamsWithoutStreamToolsItem{TextEditor20250429: member}
+	}
+	if member := new(TextEditor20250728); closest.offer(member) {
+		*u = CreateMessageParamsWithoutStreamToolsItem{TextEditor20250728: member}
+	}
+	if member := new(WebSearchTool20250305); closest.offer(member) {
+		*u = CreateMessageParamsWithoutStreamToolsItem{WebSearchTool20250305: member}
+	}
+	if member := new(WebFetchTool20250910); closest.offer(member) {
+		*u = CreateMessageParamsWithoutStreamToolsItem{WebFetchTool20250910: member}
+	}
+	if member := new(WebSearchTool20260209); closest.offer(member) {
+		*u = CreateMessageParamsWithoutStreamToolsItem{WebSearchTool20260209: member}
+	}
+	if member := new(WebFetchTool20260209); closest.offer(member) {
+		*u = CreateMessageParamsWithoutStreamToolsItem{WebFetchTool20260209: member}
+	}
+	if member := new(WebFetchTool20260309); closest.offer(member) {
+		*u = CreateMessageParamsWithoutStreamToolsItem{WebFetchTool20260309: member}
+	}
+	if member := new(WebSearchTool20260318); closest.offer(member) {
+		*u = CreateMessageParamsWithoutStreamToolsItem{WebSearchTool20260318: member}
+	}
+	if member := new(WebFetchTool20260318); closest.offer(member) {
+		*u = CreateMessageParamsWithoutStreamToolsItem{WebFetchTool20260318: member}
+	}
+	if member := new(ToolSearchToolBM2520251119); closest.offer(member) {
+		*u = CreateMessageParamsWithoutStreamToolsItem{ToolSearchToolBM2520251119: member}
+	}
+	if member := new(ToolSearchToolRegex20251119); closest.offer(member) {
+		*u = CreateMessageParamsWithoutStreamToolsItem{ToolSearchToolRegex20251119: member}
+	}
+	if closest.found {
+		return nil
+	}
+	if closest.refusal != nil {
+		return closest.refusal
+	}
+	u.Unknown = append(json.RawMessage(nil), data...)
+	return nil
+}
+
+func (u CreateMessageParamsWithoutStreamToolsItem) MarshalJSON() ([]byte, error) {
+	if u.Tool != nil {
+		return json.Marshal(u.Tool)
+	}
+	if u.BashTool20250124 != nil {
+		return json.Marshal(u.BashTool20250124)
+	}
+	if u.CodeExecutionTool20250522 != nil {
+		return json.Marshal(u.CodeExecutionTool20250522)
+	}
+	if u.CodeExecutionTool20250825 != nil {
+		return json.Marshal(u.CodeExecutionTool20250825)
+	}
+	if u.CodeExecutionTool20260120 != nil {
+		return json.Marshal(u.CodeExecutionTool20260120)
+	}
+	if u.CodeExecutionTool20260521 != nil {
+		return json.Marshal(u.CodeExecutionTool20260521)
+	}
+	if u.BrowserToolset20260801 != nil {
+		return json.Marshal(u.BrowserToolset20260801)
+	}
+	if u.MemoryTool20250818 != nil {
+		return json.Marshal(u.MemoryTool20250818)
+	}
+	if u.ComputerToolset20260801 != nil {
+		return json.Marshal(u.ComputerToolset20260801)
+	}
+	if u.TextEditor20250124 != nil {
+		return json.Marshal(u.TextEditor20250124)
+	}
+	if u.TextEditor20250429 != nil {
+		return json.Marshal(u.TextEditor20250429)
+	}
+	if u.TextEditor20250728 != nil {
+		return json.Marshal(u.TextEditor20250728)
+	}
+	if u.WebSearchTool20250305 != nil {
+		return json.Marshal(u.WebSearchTool20250305)
+	}
+	if u.WebFetchTool20250910 != nil {
+		return json.Marshal(u.WebFetchTool20250910)
+	}
+	if u.WebSearchTool20260209 != nil {
+		return json.Marshal(u.WebSearchTool20260209)
+	}
+	if u.WebFetchTool20260209 != nil {
+		return json.Marshal(u.WebFetchTool20260209)
+	}
+	if u.WebFetchTool20260309 != nil {
+		return json.Marshal(u.WebFetchTool20260309)
+	}
+	if u.WebSearchTool20260318 != nil {
+		return json.Marshal(u.WebSearchTool20260318)
+	}
+	if u.WebFetchTool20260318 != nil {
+		return json.Marshal(u.WebFetchTool20260318)
+	}
+	if u.ToolSearchToolBM2520251119 != nil {
+		return json.Marshal(u.ToolSearchToolBM2520251119)
+	}
+	if u.ToolSearchToolRegex20251119 != nil {
+		return json.Marshal(u.ToolSearchToolRegex20251119)
+	}
+	if u.Unknown != nil {
+		return u.Unknown, nil
+	}
+	return nil, &SdkValidationError{
+		Field:   "CreateMessageParamsWithoutStreamToolsItem",
+		Code:    "required",
+		Message: "CreateMessageParamsWithoutStreamToolsItem has no member set",
+	}
+}
+
+func (u CreateMessageParamsWithoutStreamToolsItem) isUnknown() bool { return u.Unknown != nil }
+
+// UnmarshalCreateMessageParamsWithoutStreamToolsItem converts an untyped value to CreateMessageParamsWithoutStreamToolsItem.
+func UnmarshalCreateMessageParamsWithoutStreamToolsItem(v any) CreateMessageParamsWithoutStreamToolsItem {
+	b, _ := json.Marshal(v)
+	var result CreateMessageParamsWithoutStreamToolsItem
 	_ = json.Unmarshal(b, &result)
 	return result
 }

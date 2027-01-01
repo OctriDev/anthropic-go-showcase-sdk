@@ -5,9 +5,7 @@ package sdk
 
 import "encoding/json"
 
-// BetaRbacRoleList Typed representation of the `BetaRbacRoleList` API schema.
 type BetaRbacRoleList struct {
-	// Data Required array value serialized in the `data` wire field.
 	Data []BetaRbacRole `json:"data"`
 	// HasMore Indicates whether there are more results beyond this page.
 	HasMore bool `json:"has_more"`

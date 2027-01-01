@@ -8,12 +8,9 @@ import (
 	"fmt"
 )
 
-// BetaManagedAgentsMemoryPreconditionFailedError Typed representation of the `BetaManagedAgentsMemoryPreconditionFailedError` API schema.
 type BetaManagedAgentsMemoryPreconditionFailedError struct {
-	// Type Required enumerated value serialized in the `type` wire field.
-	Type BetaManagedAgentsMemoryPreconditionFailedErrorTypeEnum `json:"type"`
-	// Message Optional `string` value serialized in the `message` wire field.
-	Message *string `json:"message,omitempty"`
+	Type    BetaManagedAgentsMemoryPreconditionFailedErrorTypeEnum `json:"type"`
+	Message *string                                                `json:"message,omitempty"`
 }
 
 func (value *BetaManagedAgentsMemoryPreconditionFailedError) UnmarshalJSON(data []byte) error {
@@ -48,12 +45,18 @@ func NewBetaManagedAgentsMemoryPreconditionFailedError(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsMemoryPreconditionFailedErrorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsMemoryPreconditionFailedErrorTypeEnum string
 
 const (
 	BetaManagedAgentsMemoryPreconditionFailedErrorTypeEnumMemoryPreconditionFailedError BetaManagedAgentsMemoryPreconditionFailedErrorTypeEnum = "memory_precondition_failed_error"
 )
+
+func (value BetaManagedAgentsMemoryPreconditionFailedErrorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsMemoryPreconditionFailedErrorTypeEnumMemoryPreconditionFailedError,
+	)
+}
 
 func (value *BetaManagedAgentsMemoryPreconditionFailedErrorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

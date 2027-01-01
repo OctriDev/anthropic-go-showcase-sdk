@@ -66,7 +66,6 @@ func (sdk *BetaOrganizationsSpendLimitsNamespace) Delete(
 //	`period` only — each period resolves independently, so caps for other
 //	periods still apply.
 //	scope: Scope selecting a single member of the organization.
-//	period: Optional enumerated value serialized in the `period` wire field.
 func (sdk *BetaOrganizationsSpendLimitsNamespace) Create(
 	ctx context.Context,
 	params CreateBetaOrganizationsSpendLimitsParams,

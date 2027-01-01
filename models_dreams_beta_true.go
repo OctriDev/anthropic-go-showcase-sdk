@@ -5,16 +5,11 @@ package sdk
 
 import "encoding/json"
 
-// BetaCreateDreamRequest Typed representation of the `BetaCreateDreamRequest` API schema.
 type BetaCreateDreamRequest struct {
-	// Inputs Required array value serialized in the `inputs` wire field.
-	Inputs []BetaDreamInput `json:"inputs"`
-	// Model Required API value serialized in the `model` wire field.
-	Model BetaDreamModelParams `json:"model"`
-	// Instructions Optional API value serialized in the `instructions` wire field.
-	Instructions *string `json:"instructions,omitempty"`
-	// OutputBehavior Optional object value serialized in the `output_behavior` wire field.
-	OutputBehavior *BetaOutputBehavior `json:"output_behavior,omitempty"`
+	Inputs         []BetaDreamInput     `json:"inputs"`
+	Model          BetaDreamModelParams `json:"model"`
+	Instructions   *string              `json:"instructions,omitempty"`
+	OutputBehavior *BetaOutputBehavior  `json:"output_behavior,omitempty"`
 	// NullFields names the fields to send as null, such as "Instructions".
 	NullFields []string `json:"-"`
 }
@@ -100,7 +95,6 @@ func NewBetaDreamModelConfigParams(fields BetaDreamModelConfigParams) (*BetaDrea
 	return ConstructModel(fields)
 }
 
-// BetaDreamModelParams represents a union type.
 type BetaDreamModelParams struct {
 	String                     *string
 	BetaDreamModelConfigParams *BetaDreamModelConfigParams
@@ -160,12 +154,9 @@ func UnmarshalBetaDreamModelParams(v any) BetaDreamModelParams {
 	return result
 }
 
-// BetaListDreamsResponse Typed representation of the `BetaListDreamsResponse` API schema.
 type BetaListDreamsResponse struct {
-	// Data Required array value serialized in the `data` wire field.
-	Data []BetaDream `json:"data"`
-	// NextPage Required `string` value serialized in the `next_page` wire field.
-	NextPage *string `json:"next_page"`
+	Data     []BetaDream `json:"data"`
+	NextPage *string     `json:"next_page"`
 
 	resource *resourceState
 }

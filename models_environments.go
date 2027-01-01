@@ -67,6 +67,13 @@ const (
 	BetaEnvironmentDeleteResponseTypeEnumEnvironmentDeleted BetaEnvironmentDeleteResponseTypeEnum = "environment_deleted"
 )
 
+func (value BetaEnvironmentDeleteResponseTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaEnvironmentDeleteResponseTypeEnumEnvironmentDeleted,
+	)
+}
+
 // BetaPublicEnvironmentUpdateRequest Public API request to update an environment (without org/account fields).
 type BetaPublicEnvironmentUpdateRequest struct {
 	// Config Updated environment configuration
@@ -101,7 +108,6 @@ func NewBetaPublicEnvironmentUpdateRequest(
 	return ConstructModel(fields)
 }
 
-// BetaPublicEnvironmentUpdateRequestScopePresetEnum Optional enumerated value serialized in the `scope` wire field.
 type BetaPublicEnvironmentUpdateRequestScopePresetEnum string
 
 const (
@@ -109,7 +115,6 @@ const (
 	BetaPublicEnvironmentUpdateRequestScopePresetEnumAccount      BetaPublicEnvironmentUpdateRequestScopePresetEnum = "account"
 )
 
-// BetaPublicEnvironmentUpdateRequestConfig represents a union type.
 type BetaPublicEnvironmentUpdateRequestConfig struct {
 	BetaCloudConfigParams      *BetaCloudConfigParams
 	BetaSelfHostedConfigParams *BetaSelfHostedConfigParams
@@ -120,7 +125,6 @@ type BetaPublicEnvironmentUpdateRequestConfig struct {
 
 func (u *BetaPublicEnvironmentUpdateRequestConfig) UnmarshalJSON(data []byte) error {
 	*u = BetaPublicEnvironmentUpdateRequestConfig{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -142,31 +146,18 @@ func (u *BetaPublicEnvironmentUpdateRequestConfig) UnmarshalJSON(data []byte) er
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaCloudConfigParams](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaCloudConfigParams = member
-			return nil
-		}
-		if member, err := decodeMember[BetaSelfHostedConfigParams](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaSelfHostedConfigParams = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaCloudConfigParams); closest.offer(member) {
+		*u = BetaPublicEnvironmentUpdateRequestConfig{BetaCloudConfigParams: member}
 	}
-	if member, err := decodeMember[BetaCloudConfigParams](data); err == nil && hasContent(member) {
-		u.BetaCloudConfigParams = member
+	if member := new(BetaSelfHostedConfigParams); closest.offer(member) {
+		*u = BetaPublicEnvironmentUpdateRequestConfig{BetaSelfHostedConfigParams: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaSelfHostedConfigParams](data); err == nil && hasContent(member) {
-		u.BetaSelfHostedConfigParams = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

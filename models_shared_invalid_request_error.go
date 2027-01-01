@@ -5,12 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// InvalidRequestError Typed representation of the `InvalidRequestError` API schema.
 type InvalidRequestError struct {
-	// Message Required `string` value serialized in the `message` wire field.
 	Message string `json:"message"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type    string `json:"type"`
 }
 
 func (value *InvalidRequestError) UnmarshalJSON(data []byte) error {

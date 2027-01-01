@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaCreatedBy Typed representation of the `BetaCreatedBy` API schema.
 type BetaCreatedBy struct {
 	// Id ID of the actor that created the object.
 	Id string `json:"id"`

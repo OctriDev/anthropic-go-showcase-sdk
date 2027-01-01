@@ -11,7 +11,6 @@ import (
 // BetaManagedAgentsSessionThreadStatusRunningEvent A session thread has begun executing. Emitted on
 // the thread's own stream and cross-posted to the primary stream for child threads.
 type BetaManagedAgentsSessionThreadStatusRunningEvent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSessionThreadStatusRunningEventTypeEnum `json:"type"`
 	// Id Unique identifier for this event.
 	Id string `json:"id"`
@@ -61,12 +60,18 @@ func NewBetaManagedAgentsSessionThreadStatusRunningEvent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSessionThreadStatusRunningEventTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSessionThreadStatusRunningEventTypeEnum string
 
 const (
 	BetaManagedAgentsSessionThreadStatusRunningEventTypeEnumSessionThreadStatusRunning BetaManagedAgentsSessionThreadStatusRunningEventTypeEnum = "session.thread_status_running"
 )
+
+func (value BetaManagedAgentsSessionThreadStatusRunningEventTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSessionThreadStatusRunningEventTypeEnumSessionThreadStatusRunning,
+	)
+}
 
 func (value *BetaManagedAgentsSessionThreadStatusRunningEventTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

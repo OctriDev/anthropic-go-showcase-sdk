@@ -14,8 +14,7 @@ type BetaValidateExternalKeyResponse struct {
 	Error *string `json:"error"`
 	// Status `success` — encrypt/decrypt roundtrip succeeded. `failure` — the roundtrip failed or timed out; see `error`.
 	Status BetaValidateExternalKeyResponseStatusEnum `json:"status"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type   string                                    `json:"type"`
 
 	resource *resourceState
 }

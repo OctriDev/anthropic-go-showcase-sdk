@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsEffortLow Low effort. Favors latency over reasoning depth.
 type BetaManagedAgentsEffortLow struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsEffortLowTypeEnum `json:"type"`
 }
 
@@ -44,12 +43,18 @@ func NewBetaManagedAgentsEffortLow(fields BetaManagedAgentsEffortLow) (*BetaMana
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsEffortLowTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsEffortLowTypeEnum string
 
 const (
 	BetaManagedAgentsEffortLowTypeEnumLow BetaManagedAgentsEffortLowTypeEnum = "low"
 )
+
+func (value BetaManagedAgentsEffortLowTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsEffortLowTypeEnumLow,
+	)
+}
 
 func (value *BetaManagedAgentsEffortLowTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

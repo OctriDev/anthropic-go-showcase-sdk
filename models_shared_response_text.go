@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// ResponseTextBlock Typed representation of the `ResponseTextBlock` API schema.
 type ResponseTextBlock struct {
 	// Citations Citations supporting the text block.
 	//
@@ -13,10 +12,8 @@ type ResponseTextBlock struct {
 	// results in `page_location`, plain text results in `char_location`, and content document results
 	// in `content_block_location`.
 	Citations []ResponseTextBlockCitationsItem `json:"citations"`
-	// Text Required `string` value serialized in the `text` wire field.
-	Text string `json:"text"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Text      string                           `json:"text"`
+	Type      string                           `json:"type"`
 }
 
 func (value *ResponseTextBlock) UnmarshalJSON(data []byte) error {
@@ -49,12 +46,9 @@ func NewResponseTextBlock(fields ResponseTextBlock) (*ResponseTextBlock, error) 
 	return ConstructModel(fields)
 }
 
-// ResponseTextEditorCodeExecutionCreateResultBlock Typed representation of the `ResponseTextEditorCodeExecutionCreateResultBlock` API schema.
 type ResponseTextEditorCodeExecutionCreateResultBlock struct {
-	// IsFileUpdate Required `boolean` value serialized in the `is_file_update` wire field.
-	IsFileUpdate bool `json:"is_file_update"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	IsFileUpdate bool   `json:"is_file_update"`
+	Type         string `json:"type"`
 }
 
 func (value *ResponseTextEditorCodeExecutionCreateResultBlock) UnmarshalJSON(data []byte) error {
@@ -86,20 +80,13 @@ func NewResponseTextEditorCodeExecutionCreateResultBlock(
 	return ConstructModel(fields)
 }
 
-// ResponseTextEditorCodeExecutionStrReplaceResultBlock Typed representation of the `ResponseTextEditorCodeExecutionStrReplaceResultBlock` API schema.
 type ResponseTextEditorCodeExecutionStrReplaceResultBlock struct {
-	// Lines Required array value serialized in the `lines` wire field.
-	Lines []string `json:"lines"`
-	// NewLines Required `integer` value serialized in the `new_lines` wire field.
-	NewLines *int64 `json:"new_lines"`
-	// NewStart Required `integer` value serialized in the `new_start` wire field.
-	NewStart *int64 `json:"new_start"`
-	// OldLines Required `integer` value serialized in the `old_lines` wire field.
-	OldLines *int64 `json:"old_lines"`
-	// OldStart Required `integer` value serialized in the `old_start` wire field.
-	OldStart *int64 `json:"old_start"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Lines    []string `json:"lines"`
+	NewLines *int64   `json:"new_lines"`
+	NewStart *int64   `json:"new_start"`
+	OldLines *int64   `json:"old_lines"`
+	OldStart *int64   `json:"old_start"`
+	Type     string   `json:"type"`
 }
 
 func (value *ResponseTextEditorCodeExecutionStrReplaceResultBlock) UnmarshalJSON(data []byte) error {
@@ -131,14 +118,10 @@ func NewResponseTextEditorCodeExecutionStrReplaceResultBlock(
 	return ConstructModel(fields)
 }
 
-// ResponseTextEditorCodeExecutionToolResultBlock Typed representation of the `ResponseTextEditorCodeExecutionToolResultBlock` API schema.
 type ResponseTextEditorCodeExecutionToolResultBlock struct {
-	// Content Required API value serialized in the `content` wire field.
-	Content ResponseTextEditorCodeExecutionToolResultBlockContent `json:"content"`
-	// ToolUseId Required `string` value serialized in the `tool_use_id` wire field.
-	ToolUseId string `json:"tool_use_id"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Content   ResponseTextEditorCodeExecutionToolResultBlockContent `json:"content"`
+	ToolUseId string                                                `json:"tool_use_id"`
+	Type      string                                                `json:"type"`
 }
 
 func (value *ResponseTextEditorCodeExecutionToolResultBlock) UnmarshalJSON(data []byte) error {
@@ -173,14 +156,10 @@ func NewResponseTextEditorCodeExecutionToolResultBlock(
 	return ConstructModel(fields)
 }
 
-// ResponseTextEditorCodeExecutionToolResultError Typed representation of the `ResponseTextEditorCodeExecutionToolResultError` API schema.
 type ResponseTextEditorCodeExecutionToolResultError struct {
-	// ErrorCode Required enumerated value serialized in the `error_code` wire field.
-	ErrorCode TextEditorCodeExecutionToolResultErrorCode `json:"error_code"`
-	// ErrorMessage Required `string` value serialized in the `error_message` wire field.
-	ErrorMessage *string `json:"error_message"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	ErrorCode    TextEditorCodeExecutionToolResultErrorCode `json:"error_code"`
+	ErrorMessage *string                                    `json:"error_message"`
+	Type         string                                     `json:"type"`
 }
 
 func (value *ResponseTextEditorCodeExecutionToolResultError) UnmarshalJSON(data []byte) error {
@@ -212,20 +191,13 @@ func NewResponseTextEditorCodeExecutionToolResultError(
 	return ConstructModel(fields)
 }
 
-// ResponseTextEditorCodeExecutionViewResultBlock Typed representation of the `ResponseTextEditorCodeExecutionViewResultBlock` API schema.
 type ResponseTextEditorCodeExecutionViewResultBlock struct {
-	// Content Required `string` value serialized in the `content` wire field.
-	Content string `json:"content"`
-	// FileType Required enumerated value serialized in the `file_type` wire field.
-	FileType ResponseTextEditorCodeExecutionViewResultBlockFileTypeEnum `json:"file_type"`
-	// NumLines Required `integer` value serialized in the `num_lines` wire field.
-	NumLines *int64 `json:"num_lines"`
-	// StartLine Required `integer` value serialized in the `start_line` wire field.
-	StartLine *int64 `json:"start_line"`
-	// TotalLines Required `integer` value serialized in the `total_lines` wire field.
-	TotalLines *int64 `json:"total_lines"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Content    string                                                     `json:"content"`
+	FileType   ResponseTextEditorCodeExecutionViewResultBlockFileTypeEnum `json:"file_type"`
+	NumLines   *int64                                                     `json:"num_lines"`
+	StartLine  *int64                                                     `json:"start_line"`
+	TotalLines *int64                                                     `json:"total_lines"`
+	Type       string                                                     `json:"type"`
 }
 
 func (value *ResponseTextEditorCodeExecutionViewResultBlock) UnmarshalJSON(data []byte) error {
@@ -257,7 +229,6 @@ func NewResponseTextEditorCodeExecutionViewResultBlock(
 	return ConstructModel(fields)
 }
 
-// ResponseTextEditorCodeExecutionViewResultBlockFileTypeEnum Required enumerated value serialized in the `file_type` wire field.
 type ResponseTextEditorCodeExecutionViewResultBlockFileTypeEnum string
 
 const (
@@ -266,7 +237,6 @@ const (
 	ResponseTextEditorCodeExecutionViewResultBlockFileTypeEnumPdf   ResponseTextEditorCodeExecutionViewResultBlockFileTypeEnum = "pdf"
 )
 
-// ResponseTextBlockCitationsItem represents a union type.
 type ResponseTextBlockCitationsItem struct {
 	ResponseCharLocationCitation            *ResponseCharLocationCitation
 	ResponsePageLocationCitation            *ResponsePageLocationCitation
@@ -280,7 +250,6 @@ type ResponseTextBlockCitationsItem struct {
 
 func (u *ResponseTextBlockCitationsItem) UnmarshalJSON(data []byte) error {
 	*u = ResponseTextBlockCitationsItem{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -314,64 +283,27 @@ func (u *ResponseTextBlockCitationsItem) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[ResponseCharLocationCitation](data); err == nil && keepsEveryKey(raw, *member) {
-			u.ResponseCharLocationCitation = member
-			return nil
-		}
-		if member, err := decodeMember[ResponsePageLocationCitation](data); err == nil && keepsEveryKey(raw, *member) {
-			u.ResponsePageLocationCitation = member
-			return nil
-		}
-		if member, err := decodeMember[ResponseContentBlockLocationCitation](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.ResponseContentBlockLocationCitation = member
-			return nil
-		}
-		if member, err := decodeMember[ResponseWebSearchResultLocationCitation](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.ResponseWebSearchResultLocationCitation = member
-			return nil
-		}
-		if member, err := decodeMember[ResponseSearchResultLocationCitation](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.ResponseSearchResultLocationCitation = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(ResponseCharLocationCitation); closest.offer(member) {
+		*u = ResponseTextBlockCitationsItem{ResponseCharLocationCitation: member}
 	}
-	if member, err := decodeMember[ResponseCharLocationCitation](data); err == nil && hasContent(member) {
-		u.ResponseCharLocationCitation = member
+	if member := new(ResponsePageLocationCitation); closest.offer(member) {
+		*u = ResponseTextBlockCitationsItem{ResponsePageLocationCitation: member}
+	}
+	if member := new(ResponseContentBlockLocationCitation); closest.offer(member) {
+		*u = ResponseTextBlockCitationsItem{ResponseContentBlockLocationCitation: member}
+	}
+	if member := new(ResponseWebSearchResultLocationCitation); closest.offer(member) {
+		*u = ResponseTextBlockCitationsItem{ResponseWebSearchResultLocationCitation: member}
+	}
+	if member := new(ResponseSearchResultLocationCitation); closest.offer(member) {
+		*u = ResponseTextBlockCitationsItem{ResponseSearchResultLocationCitation: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[ResponsePageLocationCitation](data); err == nil && hasContent(member) {
-		u.ResponsePageLocationCitation = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[ResponseContentBlockLocationCitation](data); err == nil && hasContent(member) {
-		u.ResponseContentBlockLocationCitation = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[ResponseWebSearchResultLocationCitation](data); err == nil && hasContent(member) {
-		u.ResponseWebSearchResultLocationCitation = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[ResponseSearchResultLocationCitation](data); err == nil && hasContent(member) {
-		u.ResponseSearchResultLocationCitation = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil
@@ -413,7 +345,6 @@ func UnmarshalResponseTextBlockCitationsItem(v any) ResponseTextBlockCitationsIt
 	return result
 }
 
-// ResponseTextEditorCodeExecutionToolResultBlockContent represents a union type.
 type ResponseTextEditorCodeExecutionToolResultBlockContent struct {
 	ResponseTextEditorCodeExecutionToolResultError       *ResponseTextEditorCodeExecutionToolResultError
 	ResponseTextEditorCodeExecutionViewResultBlock       *ResponseTextEditorCodeExecutionViewResultBlock
@@ -426,7 +357,6 @@ type ResponseTextEditorCodeExecutionToolResultBlockContent struct {
 
 func (u *ResponseTextEditorCodeExecutionToolResultBlockContent) UnmarshalJSON(data []byte) error {
 	*u = ResponseTextEditorCodeExecutionToolResultBlockContent{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -456,75 +386,32 @@ func (u *ResponseTextEditorCodeExecutionToolResultBlockContent) UnmarshalJSON(da
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[ResponseTextEditorCodeExecutionToolResultError](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.ResponseTextEditorCodeExecutionToolResultError = member
-			return nil
-		}
-		if member, err := decodeMember[ResponseTextEditorCodeExecutionViewResultBlock](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.ResponseTextEditorCodeExecutionViewResultBlock = member
-			return nil
-		}
-		if member, err := decodeMember[ResponseTextEditorCodeExecutionCreateResultBlock](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.ResponseTextEditorCodeExecutionCreateResultBlock = member
-			return nil
-		}
-		if member, err := decodeMember[ResponseTextEditorCodeExecutionStrReplaceResultBlock](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.ResponseTextEditorCodeExecutionStrReplaceResultBlock = member
-			return nil
+	closest := newMemberChoice(data)
+	if member := new(ResponseTextEditorCodeExecutionToolResultError); closest.offer(member) {
+		*u = ResponseTextEditorCodeExecutionToolResultBlockContent{
+			ResponseTextEditorCodeExecutionToolResultError: member,
 		}
 	}
-	if member, err := decodeMember[ResponseTextEditorCodeExecutionToolResultError](data); err == nil && hasContent(member) {
-		u.ResponseTextEditorCodeExecutionToolResultError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
+	if member := new(ResponseTextEditorCodeExecutionViewResultBlock); closest.offer(member) {
+		*u = ResponseTextEditorCodeExecutionToolResultBlockContent{
+			ResponseTextEditorCodeExecutionViewResultBlock: member,
+		}
 	}
-	if member, err := decodeMember[ResponseTextEditorCodeExecutionViewResultBlock](data); err == nil && hasContent(member) {
-		u.ResponseTextEditorCodeExecutionViewResultBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
+	if member := new(ResponseTextEditorCodeExecutionCreateResultBlock); closest.offer(member) {
+		*u = ResponseTextEditorCodeExecutionToolResultBlockContent{
+			ResponseTextEditorCodeExecutionCreateResultBlock: member,
+		}
 	}
-	if member, err := decodeMember[ResponseTextEditorCodeExecutionCreateResultBlock](data); err == nil && hasContent(member) {
-		u.ResponseTextEditorCodeExecutionCreateResultBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
+	if member := new(ResponseTextEditorCodeExecutionStrReplaceResultBlock); closest.offer(member) {
+		*u = ResponseTextEditorCodeExecutionToolResultBlockContent{
+			ResponseTextEditorCodeExecutionStrReplaceResultBlock: member,
+		}
 	}
-	if member, err := decodeMember[ResponseTextEditorCodeExecutionStrReplaceResultBlock](
-		data,
-	); err == nil && hasContent(
-		member,
-	) {
-		u.ResponseTextEditorCodeExecutionStrReplaceResultBlock = member
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

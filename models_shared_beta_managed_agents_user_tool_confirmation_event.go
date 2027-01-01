@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsUserToolConfirmationEvent A tool confirmation event that approves or denies a pending tool execution.
 type BetaManagedAgentsUserToolConfirmationEvent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsUserToolConfirmationEventTypeEnum `json:"type"`
 	// Id Unique identifier for this event.
 	Id string `json:"id"`
@@ -63,12 +62,18 @@ func NewBetaManagedAgentsUserToolConfirmationEvent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsUserToolConfirmationEventTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsUserToolConfirmationEventTypeEnum string
 
 const (
 	BetaManagedAgentsUserToolConfirmationEventTypeEnumUserToolConfirmation BetaManagedAgentsUserToolConfirmationEventTypeEnum = "user.tool_confirmation"
 )
+
+func (value BetaManagedAgentsUserToolConfirmationEventTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsUserToolConfirmationEventTypeEnumUserToolConfirmation,
+	)
+}
 
 func (value *BetaManagedAgentsUserToolConfirmationEventTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

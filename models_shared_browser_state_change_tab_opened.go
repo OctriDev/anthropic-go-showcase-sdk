@@ -15,8 +15,7 @@ import "encoding/json"
 type BrowserStateChangeTabOpened struct {
 	// TabId The `tab_id` of the opened tab, present in `tabs`.
 	TabId string `json:"tab_id"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type  string `json:"type"`
 }
 
 func (value *BrowserStateChangeTabOpened) UnmarshalJSON(data []byte) error {

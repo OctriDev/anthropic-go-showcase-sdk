@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// OutputConfig Typed representation of the `OutputConfig` API schema.
 type OutputConfig struct {
 	// Effort How much effort the model should put into its response. Higher effort levels may result in more thorough analysis but take longer.
 	//
@@ -33,7 +32,6 @@ func NewOutputConfig(fields OutputConfig) (*OutputConfig, error) {
 	return ConstructModel(fields)
 }
 
-// OutputTokensDetails Typed representation of the `OutputTokensDetails` API schema.
 type OutputTokensDetails struct {
 	// ThinkingTokens Number of output tokens the model generated as internal reasoning, including
 	// the thinking-block delimiter tokens.

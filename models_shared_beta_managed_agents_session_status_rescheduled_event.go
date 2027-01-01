@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsSessionStatusRescheduledEvent Indicates the session is recovering from an error state and is rescheduled for execution.
 type BetaManagedAgentsSessionStatusRescheduledEvent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSessionStatusRescheduledEventTypeEnum `json:"type"`
 	// Id Unique identifier for this event.
 	Id string `json:"id"`
@@ -50,12 +49,18 @@ func NewBetaManagedAgentsSessionStatusRescheduledEvent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSessionStatusRescheduledEventTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSessionStatusRescheduledEventTypeEnum string
 
 const (
 	BetaManagedAgentsSessionStatusRescheduledEventTypeEnumSessionStatusRescheduled BetaManagedAgentsSessionStatusRescheduledEventTypeEnum = "session.status_rescheduled"
 )
+
+func (value BetaManagedAgentsSessionStatusRescheduledEventTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSessionStatusRescheduledEventTypeEnumSessionStatusRescheduled,
+	)
+}
 
 func (value *BetaManagedAgentsSessionStatusRescheduledEventTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

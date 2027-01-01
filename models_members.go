@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaDeleteRbacGroupMemberResponse Typed representation of the `BetaDeleteRbacGroupMemberResponse` API schema.
 type BetaDeleteRbacGroupMemberResponse struct {
 	// GroupId ID of the RBAC Group.
 	GroupId string `json:"group_id"`
@@ -64,7 +63,6 @@ func (value *BetaDeleteRbacGroupMemberResponse) bindResource(state *resourceStat
 	value.resource = state
 }
 
-// BetaDeleteWorkspaceMemberResponse Typed representation of the `BetaDeleteWorkspaceMemberResponse` API schema.
 type BetaDeleteWorkspaceMemberResponse struct {
 	// Type Deleted object type.
 	//
@@ -125,7 +123,6 @@ func (value *BetaDeleteWorkspaceMemberResponse) bindResource(state *resourceStat
 	value.resource = state
 }
 
-// BetaUpdateWorkspaceMemberParams Typed representation of the `BetaUpdateWorkspaceMemberParams` API schema.
 type BetaUpdateWorkspaceMemberParams struct {
 	// WorkspaceRole New workspace role for the User.
 	WorkspaceRole BetaWorkspaceRoleSchema `json:"workspace_role"`

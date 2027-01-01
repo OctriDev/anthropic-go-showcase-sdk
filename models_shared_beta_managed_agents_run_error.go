@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsRunError represents a union type.
 type BetaManagedAgentsRunError struct {
 	BetaManagedAgentsEnvironmentArchivedRunError            *BetaManagedAgentsEnvironmentArchivedRunError
 	BetaManagedAgentsAgentArchivedRunError                  *BetaManagedAgentsAgentArchivedRunError
@@ -30,7 +29,6 @@ type BetaManagedAgentsRunError struct {
 
 func (u *BetaManagedAgentsRunError) UnmarshalJSON(data []byte) error {
 	*u = BetaManagedAgentsRunError{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -108,207 +106,60 @@ func (u *BetaManagedAgentsRunError) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaManagedAgentsEnvironmentArchivedRunError](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsEnvironmentArchivedRunError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsAgentArchivedRunError](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsAgentArchivedRunError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsEnvironmentNotFoundRunError](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsEnvironmentNotFoundRunError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsVaultNotFoundRunError](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsVaultNotFoundRunError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsVaultArchivedRunError](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsVaultArchivedRunError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsFileNotFoundRunError](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsFileNotFoundRunError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsMemoryStoreArchivedRunError](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsMemoryStoreArchivedRunError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsSkillNotFoundRunError](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsSkillNotFoundRunError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsSessionResourceNotFoundRunError](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsSessionResourceNotFoundRunError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsWorkspaceArchivedRunError](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsWorkspaceArchivedRunError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsOrganizationDisabledRunError](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsOrganizationDisabledRunError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsSessionRateLimitedRunError](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsSessionRateLimitedRunError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsSessionCreationRejectedRunError](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsSessionCreationRejectedRunError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsUnknownRunError](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsUnknownRunError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsSelfHostedResourcesUnsupportedRunError](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsSelfHostedResourcesUnsupportedRunError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsMcpEgressBlockedRunError](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsMcpEgressBlockedRunError = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaManagedAgentsEnvironmentArchivedRunError); closest.offer(member) {
+		*u = BetaManagedAgentsRunError{BetaManagedAgentsEnvironmentArchivedRunError: member}
 	}
-	if member, err := decodeMember[BetaManagedAgentsEnvironmentArchivedRunError](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsEnvironmentArchivedRunError = member
+	if member := new(BetaManagedAgentsAgentArchivedRunError); closest.offer(member) {
+		*u = BetaManagedAgentsRunError{BetaManagedAgentsAgentArchivedRunError: member}
+	}
+	if member := new(BetaManagedAgentsEnvironmentNotFoundRunError); closest.offer(member) {
+		*u = BetaManagedAgentsRunError{BetaManagedAgentsEnvironmentNotFoundRunError: member}
+	}
+	if member := new(BetaManagedAgentsVaultNotFoundRunError); closest.offer(member) {
+		*u = BetaManagedAgentsRunError{BetaManagedAgentsVaultNotFoundRunError: member}
+	}
+	if member := new(BetaManagedAgentsVaultArchivedRunError); closest.offer(member) {
+		*u = BetaManagedAgentsRunError{BetaManagedAgentsVaultArchivedRunError: member}
+	}
+	if member := new(BetaManagedAgentsFileNotFoundRunError); closest.offer(member) {
+		*u = BetaManagedAgentsRunError{BetaManagedAgentsFileNotFoundRunError: member}
+	}
+	if member := new(BetaManagedAgentsMemoryStoreArchivedRunError); closest.offer(member) {
+		*u = BetaManagedAgentsRunError{BetaManagedAgentsMemoryStoreArchivedRunError: member}
+	}
+	if member := new(BetaManagedAgentsSkillNotFoundRunError); closest.offer(member) {
+		*u = BetaManagedAgentsRunError{BetaManagedAgentsSkillNotFoundRunError: member}
+	}
+	if member := new(BetaManagedAgentsSessionResourceNotFoundRunError); closest.offer(member) {
+		*u = BetaManagedAgentsRunError{BetaManagedAgentsSessionResourceNotFoundRunError: member}
+	}
+	if member := new(BetaManagedAgentsWorkspaceArchivedRunError); closest.offer(member) {
+		*u = BetaManagedAgentsRunError{BetaManagedAgentsWorkspaceArchivedRunError: member}
+	}
+	if member := new(BetaManagedAgentsOrganizationDisabledRunError); closest.offer(member) {
+		*u = BetaManagedAgentsRunError{BetaManagedAgentsOrganizationDisabledRunError: member}
+	}
+	if member := new(BetaManagedAgentsSessionRateLimitedRunError); closest.offer(member) {
+		*u = BetaManagedAgentsRunError{BetaManagedAgentsSessionRateLimitedRunError: member}
+	}
+	if member := new(BetaManagedAgentsSessionCreationRejectedRunError); closest.offer(member) {
+		*u = BetaManagedAgentsRunError{BetaManagedAgentsSessionCreationRejectedRunError: member}
+	}
+	if member := new(BetaManagedAgentsUnknownRunError); closest.offer(member) {
+		*u = BetaManagedAgentsRunError{BetaManagedAgentsUnknownRunError: member}
+	}
+	if member := new(BetaManagedAgentsSelfHostedResourcesUnsupportedRunError); closest.offer(member) {
+		*u = BetaManagedAgentsRunError{BetaManagedAgentsSelfHostedResourcesUnsupportedRunError: member}
+	}
+	if member := new(BetaManagedAgentsMcpEgressBlockedRunError); closest.offer(member) {
+		*u = BetaManagedAgentsRunError{BetaManagedAgentsMcpEgressBlockedRunError: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaManagedAgentsAgentArchivedRunError](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsAgentArchivedRunError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsEnvironmentNotFoundRunError](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsEnvironmentNotFoundRunError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsVaultNotFoundRunError](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsVaultNotFoundRunError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsVaultArchivedRunError](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsVaultArchivedRunError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsFileNotFoundRunError](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsFileNotFoundRunError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsMemoryStoreArchivedRunError](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsMemoryStoreArchivedRunError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsSkillNotFoundRunError](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsSkillNotFoundRunError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsSessionResourceNotFoundRunError](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsSessionResourceNotFoundRunError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsWorkspaceArchivedRunError](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsWorkspaceArchivedRunError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsOrganizationDisabledRunError](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsOrganizationDisabledRunError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsSessionRateLimitedRunError](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsSessionRateLimitedRunError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsSessionCreationRejectedRunError](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsSessionCreationRejectedRunError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsUnknownRunError](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsUnknownRunError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsSelfHostedResourcesUnsupportedRunError](
-		data,
-	); err == nil && hasContent(
-		member,
-	) {
-		u.BetaManagedAgentsSelfHostedResourcesUnsupportedRunError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsMcpEgressBlockedRunError](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsMcpEgressBlockedRunError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

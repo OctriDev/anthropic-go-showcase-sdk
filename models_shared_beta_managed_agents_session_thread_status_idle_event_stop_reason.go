@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsSessionThreadStatusIdleEventStopReason represents a union type.
 type BetaManagedAgentsSessionThreadStatusIdleEventStopReason struct {
 	BetaManagedAgentsSessionEndTurn          *BetaManagedAgentsSessionEndTurn
 	BetaManagedAgentsSessionRequiresAction   *BetaManagedAgentsSessionRequiresAction
@@ -18,7 +17,6 @@ type BetaManagedAgentsSessionThreadStatusIdleEventStopReason struct {
 
 func (u *BetaManagedAgentsSessionThreadStatusIdleEventStopReason) UnmarshalJSON(data []byte) error {
 	*u = BetaManagedAgentsSessionThreadStatusIdleEventStopReason{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -48,55 +46,24 @@ func (u *BetaManagedAgentsSessionThreadStatusIdleEventStopReason) UnmarshalJSON(
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaManagedAgentsSessionEndTurn](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsSessionEndTurn = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsSessionRequiresAction](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsSessionRequiresAction = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsSessionRetriesExhausted](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsSessionRetriesExhausted = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsSessionBudgetReached](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsSessionBudgetReached = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaManagedAgentsSessionEndTurn); closest.offer(member) {
+		*u = BetaManagedAgentsSessionThreadStatusIdleEventStopReason{BetaManagedAgentsSessionEndTurn: member}
 	}
-	if member, err := decodeMember[BetaManagedAgentsSessionEndTurn](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsSessionEndTurn = member
+	if member := new(BetaManagedAgentsSessionRequiresAction); closest.offer(member) {
+		*u = BetaManagedAgentsSessionThreadStatusIdleEventStopReason{BetaManagedAgentsSessionRequiresAction: member}
+	}
+	if member := new(BetaManagedAgentsSessionRetriesExhausted); closest.offer(member) {
+		*u = BetaManagedAgentsSessionThreadStatusIdleEventStopReason{BetaManagedAgentsSessionRetriesExhausted: member}
+	}
+	if member := new(BetaManagedAgentsSessionBudgetReached); closest.offer(member) {
+		*u = BetaManagedAgentsSessionThreadStatusIdleEventStopReason{BetaManagedAgentsSessionBudgetReached: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaManagedAgentsSessionRequiresAction](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsSessionRequiresAction = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsSessionRetriesExhausted](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsSessionRetriesExhausted = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsSessionBudgetReached](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsSessionBudgetReached = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

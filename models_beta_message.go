@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaMessageDelta Typed representation of the `BetaMessageDelta` API schema.
 type BetaMessageDelta struct {
 	// Container Information about the container used in this request.
 	//
@@ -14,11 +13,9 @@ type BetaMessageDelta struct {
 	// StopDetails Structured information about why model output stopped.
 	//
 	// This is `null` when the `stop_reason` has no additional detail to report.
-	StopDetails *BetaRefusalStopDetails `json:"stop_details"`
-	// StopReason Required API value serialized in the `stop_reason` wire field.
-	StopReason *BetaStopReason `json:"stop_reason"`
-	// StopSequence Required `string` value serialized in the `stop_sequence` wire field.
-	StopSequence *string `json:"stop_sequence"`
+	StopDetails  *BetaRefusalStopDetails `json:"stop_details"`
+	StopReason   *BetaStopReason         `json:"stop_reason"`
+	StopSequence *string                 `json:"stop_sequence"`
 }
 
 func (value *BetaMessageDelta) UnmarshalJSON(data []byte) error {
@@ -42,12 +39,10 @@ func NewBetaMessageDelta(fields BetaMessageDelta) (*BetaMessageDelta, error) {
 	return ConstructModel(fields)
 }
 
-// BetaMessageDeltaEvent Typed representation of the `BetaMessageDeltaEvent` API schema.
 type BetaMessageDeltaEvent struct {
 	// ContextManagement Information about context management strategies applied during the request
 	ContextManagement *BetaResponseContextManagement `json:"context_management"`
-	// Delta Required object value serialized in the `delta` wire field.
-	Delta BetaMessageDelta `json:"delta"`
+	Delta             BetaMessageDelta               `json:"delta"`
 	// InputTransformations Changes the API made to the request's input before showing it to the model:
 	// one entry per change, in request order. Today the only entry type is
 	// `thinking_dropped` — a `thinking`, `redacted_thinking` or `connector_text`
@@ -64,8 +59,7 @@ type BetaMessageDeltaEvent struct {
 	// fallback happened mid-stream, in which case it holds the serving model's
 	// entries and replaces the one in `message_start`.
 	InputTransformations []BetaThinkingDroppedInputTransformation `json:"input_transformations,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type                 string                                   `json:"type"`
 	// Usage Billing and rate-limit usage.
 	//
 	// Anthropic's API bills and rate-limits by token counts, as tokens represent the underlying cost to our systems.
@@ -108,7 +102,6 @@ func NewBetaMessageDeltaEvent(fields BetaMessageDeltaEvent) (*BetaMessageDeltaEv
 	return ConstructModel(fields)
 }
 
-// BetaMessageDeltaUsage Typed representation of the `BetaMessageDeltaUsage` API schema.
 type BetaMessageDeltaUsage struct {
 	// CacheCreationInputTokens The cumulative number of input tokens used to create the cache entry.
 	CacheCreationInputTokens *int64 `json:"cache_creation_input_tokens"`
@@ -181,12 +174,9 @@ func NewBetaMessageDeltaUsage(fields BetaMessageDeltaUsage) (*BetaMessageDeltaUs
 	return ConstructModel(fields)
 }
 
-// BetaMessageStartEvent Typed representation of the `BetaMessageStartEvent` API schema.
 type BetaMessageStartEvent struct {
-	// Message Required object value serialized in the `message` wire field.
 	Message BetaMessage `json:"message"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type    string      `json:"type"`
 }
 
 func (value *BetaMessageStartEvent) UnmarshalJSON(data []byte) error {
@@ -216,9 +206,7 @@ func NewBetaMessageStartEvent(fields BetaMessageStartEvent) (*BetaMessageStartEv
 	return ConstructModel(fields)
 }
 
-// BetaMessageStopEvent Typed representation of the `BetaMessageStopEvent` API schema.
 type BetaMessageStopEvent struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 }
 
@@ -249,7 +237,6 @@ func NewBetaMessageStopEvent(fields BetaMessageStopEvent) (*BetaMessageStopEvent
 	return ConstructModel(fields)
 }
 
-// BetaMessageStreamEvent represents a union type.
 type BetaMessageStreamEvent struct {
 	BetaMessageStartEvent      *BetaMessageStartEvent
 	BetaMessageDeltaEvent      *BetaMessageDeltaEvent
@@ -264,7 +251,6 @@ type BetaMessageStreamEvent struct {
 
 func (u *BetaMessageStreamEvent) UnmarshalJSON(data []byte) error {
 	*u = BetaMessageStreamEvent{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -302,71 +288,30 @@ func (u *BetaMessageStreamEvent) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaMessageStartEvent](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaMessageStartEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaMessageDeltaEvent](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaMessageDeltaEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaMessageStopEvent](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaMessageStopEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaContentBlockStartEvent](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaContentBlockStartEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaContentBlockDeltaEvent](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaContentBlockDeltaEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaContentBlockStopEvent](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaContentBlockStopEvent = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaMessageStartEvent); closest.offer(member) {
+		*u = BetaMessageStreamEvent{BetaMessageStartEvent: member}
 	}
-	if member, err := decodeMember[BetaMessageStartEvent](data); err == nil && hasContent(member) {
-		u.BetaMessageStartEvent = member
+	if member := new(BetaMessageDeltaEvent); closest.offer(member) {
+		*u = BetaMessageStreamEvent{BetaMessageDeltaEvent: member}
+	}
+	if member := new(BetaMessageStopEvent); closest.offer(member) {
+		*u = BetaMessageStreamEvent{BetaMessageStopEvent: member}
+	}
+	if member := new(BetaContentBlockStartEvent); closest.offer(member) {
+		*u = BetaMessageStreamEvent{BetaContentBlockStartEvent: member}
+	}
+	if member := new(BetaContentBlockDeltaEvent); closest.offer(member) {
+		*u = BetaMessageStreamEvent{BetaContentBlockDeltaEvent: member}
+	}
+	if member := new(BetaContentBlockStopEvent); closest.offer(member) {
+		*u = BetaMessageStreamEvent{BetaContentBlockStopEvent: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaMessageDeltaEvent](data); err == nil && hasContent(member) {
-		u.BetaMessageDeltaEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaMessageStopEvent](data); err == nil && hasContent(member) {
-		u.BetaMessageStopEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaContentBlockStartEvent](data); err == nil && hasContent(member) {
-		u.BetaContentBlockStartEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaContentBlockDeltaEvent](data); err == nil && hasContent(member) {
-		u.BetaContentBlockDeltaEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaContentBlockStopEvent](data); err == nil && hasContent(member) {
-		u.BetaContentBlockStopEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

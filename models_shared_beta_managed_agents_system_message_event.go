@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsSystemMessageEvent A mid-conversation system message event. Carries system-role content that is appended to the session as a `role: "system"` turn.
 type BetaManagedAgentsSystemMessageEvent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSystemMessageEventTypeEnum `json:"type"`
 	// Id Unique identifier for this event.
 	Id string `json:"id"`
@@ -52,12 +51,18 @@ func NewBetaManagedAgentsSystemMessageEvent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSystemMessageEventTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSystemMessageEventTypeEnum string
 
 const (
 	BetaManagedAgentsSystemMessageEventTypeEnumSystemMessage BetaManagedAgentsSystemMessageEventTypeEnum = "system.message"
 )
+
+func (value BetaManagedAgentsSystemMessageEventTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSystemMessageEventTypeEnumSystemMessage,
+	)
+}
 
 func (value *BetaManagedAgentsSystemMessageEventTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

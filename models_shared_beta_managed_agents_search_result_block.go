@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsSearchResultBlock A block containing a web search result.
 type BetaManagedAgentsSearchResultBlock struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSearchResultBlockTypeEnum `json:"type"`
 	// Source The URL source of the search result.
 	Source string `json:"source"`
@@ -60,12 +59,18 @@ func NewBetaManagedAgentsSearchResultBlock(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSearchResultBlockTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSearchResultBlockTypeEnum string
 
 const (
 	BetaManagedAgentsSearchResultBlockTypeEnumSearchResult BetaManagedAgentsSearchResultBlockTypeEnum = "search_result"
 )
+
+func (value BetaManagedAgentsSearchResultBlockTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSearchResultBlockTypeEnumSearchResult,
+	)
+}
 
 func (value *BetaManagedAgentsSearchResultBlockTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

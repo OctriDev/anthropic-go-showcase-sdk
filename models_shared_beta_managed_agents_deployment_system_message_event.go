@@ -12,7 +12,6 @@ import (
 // all subsequent turns, appended to the session's system context as a `role: "system"` turn rather
 // than replacing the top-level system prompt.
 type BetaManagedAgentsDeploymentSystemMessageEvent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsDeploymentSystemMessageEventTypeEnum `json:"type"`
 	// Content System content blocks to append. Text-only.
 	Content []BetaManagedAgentsSystemContentBlock `json:"content"`
@@ -50,12 +49,18 @@ func NewBetaManagedAgentsDeploymentSystemMessageEvent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsDeploymentSystemMessageEventTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsDeploymentSystemMessageEventTypeEnum string
 
 const (
 	BetaManagedAgentsDeploymentSystemMessageEventTypeEnumSystemMessage BetaManagedAgentsDeploymentSystemMessageEventTypeEnum = "system.message"
 )
+
+func (value BetaManagedAgentsDeploymentSystemMessageEventTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsDeploymentSystemMessageEventTypeEnumSystemMessage,
+	)
+}
 
 func (value *BetaManagedAgentsDeploymentSystemMessageEventTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

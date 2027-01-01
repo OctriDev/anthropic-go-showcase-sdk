@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaAddFederationRuleWorkspaceParams Typed representation of the `BetaAddFederationRuleWorkspaceParams` API schema.
 type BetaAddFederationRuleWorkspaceParams struct {
 	// WorkspaceId Tagged ID of the workspace to enable this rule for.
 	WorkspaceId string `json:"workspace_id"`
@@ -40,7 +39,6 @@ func NewBetaAddFederationRuleWorkspaceParams(
 	return ConstructModel(fields)
 }
 
-// BetaDataResidencyCreateParams Typed representation of the `BetaDataResidencyCreateParams` API schema.
 type BetaDataResidencyCreateParams struct {
 	// AllowedInferenceGeos Permitted inference geo values. Defaults to 'unrestricted' if omitted, which
 	// allows all geos. Use the string 'unrestricted' to allow all geos, or a list of specific geos.
@@ -75,7 +73,6 @@ func NewBetaDataResidencyCreateParams(fields BetaDataResidencyCreateParams) (*Be
 	return ConstructModel(fields)
 }
 
-// BetaFederationRuleWorkspace Typed representation of the `BetaFederationRuleWorkspace` API schema.
 type BetaFederationRuleWorkspace struct {
 	// CreatedAt When this workspace was enabled for the rule.
 	CreatedAt string `json:"created_at"`
@@ -83,8 +80,7 @@ type BetaFederationRuleWorkspace struct {
 	CreatedByActorId *string `json:"created_by_actor_id"`
 	// FederationRuleId Tagged ID of the federation rule.
 	FederationRuleId string `json:"federation_rule_id"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type             string `json:"type"`
 	// WorkspaceId Tagged ID of the workspace this rule is enabled for.
 	WorkspaceId string `json:"workspace_id"`
 	// WorkspaceName Workspace display name. Populated when listing; null in the enable response.
@@ -147,9 +143,7 @@ func (value *BetaFederationRuleWorkspace) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// BetaFederationRuleWorkspaceListResponse Typed representation of the `BetaFederationRuleWorkspaceListResponse` API schema.
 type BetaFederationRuleWorkspaceListResponse struct {
-	// Data Required array value serialized in the `data` wire field.
 	Data []BetaFederationRuleWorkspace `json:"data"`
 	// NextPage Opaque cursor for the next page; null when there are no more results.
 	NextPage *string `json:"next_page"`
@@ -204,9 +198,7 @@ func (value *BetaFederationRuleWorkspaceListResponse) bindResource(state *resour
 	value.resource = state
 }
 
-// BetaListResponseWorkspace Typed representation of the `BetaListResponse_Workspace_` API schema.
 type BetaListResponseWorkspace struct {
-	// Data Required array value serialized in the `data` wire field.
 	Data []BetaWorkspace `json:"data"`
 	// FirstId First ID in the `data` list. Can be used as the `before_id` for the previous page.
 	FirstId *string `json:"first_id"`
@@ -263,7 +255,6 @@ func (value *BetaListResponseWorkspace) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// BetaServiceAccountWorkspaceMemberCreateFromSAParams Typed representation of the `BetaServiceAccountWorkspaceMemberCreateFromSAParams` API schema.
 type BetaServiceAccountWorkspaceMemberCreateFromSAParams struct {
 	// WorkspaceId Tagged workspace ID to add the service account to.
 	WorkspaceId string `json:"workspace_id"`
@@ -300,7 +291,6 @@ func NewBetaServiceAccountWorkspaceMemberCreateFromSAParams(
 	return ConstructModel(fields)
 }
 
-// BetaWorkspaceCreateParams Typed representation of the `BetaWorkspaceCreateParams` API schema.
 type BetaWorkspaceCreateParams struct {
 	// DataResidency Data residency configuration for the workspace. If omitted, defaults to
 	// `workspace_geo: "us"`, `allowed_inference_geos: "unrestricted"`, and `default_inference_geo:
@@ -372,9 +362,12 @@ func NewBetaWorkspaceCreateParams(fields BetaWorkspaceCreateParams) (*BetaWorksp
 	return ConstructModel(fields)
 }
 
-// BetaWorkspaceGeo Typed representation of the `BetaWorkspaceGeo` API schema.
 type BetaWorkspaceGeo string
 
 const (
 	BetaWorkspaceGeoUs BetaWorkspaceGeo = "us"
 )
+
+func (value BetaWorkspaceGeo) MarshalJSON() ([]byte, error) {
+	return onlyValue(value, BetaWorkspaceGeoUs)
+}

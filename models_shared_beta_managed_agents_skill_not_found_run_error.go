@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsSkillNotFoundRunError A skill referenced by the deployment's agent no longer exists.
 type BetaManagedAgentsSkillNotFoundRunError struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSkillNotFoundRunErrorTypeEnum `json:"type"`
 	// Message Human-readable error description.
 	Message string `json:"message"`
@@ -48,12 +47,18 @@ func NewBetaManagedAgentsSkillNotFoundRunError(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSkillNotFoundRunErrorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSkillNotFoundRunErrorTypeEnum string
 
 const (
 	BetaManagedAgentsSkillNotFoundRunErrorTypeEnumSkillNotFoundError BetaManagedAgentsSkillNotFoundRunErrorTypeEnum = "skill_not_found_error"
 )
+
+func (value BetaManagedAgentsSkillNotFoundRunErrorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSkillNotFoundRunErrorTypeEnumSkillNotFoundError,
+	)
+}
 
 func (value *BetaManagedAgentsSkillNotFoundRunErrorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

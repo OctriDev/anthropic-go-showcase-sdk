@@ -10,14 +10,12 @@ import (
 
 // BetaManagedAgentsSessionErrorEvent An error event indicating a problem occurred during session execution.
 type BetaManagedAgentsSessionErrorEvent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSessionErrorEventTypeEnum `json:"type"`
 	// Id Unique identifier for this event.
 	Id string `json:"id"`
 	// ProcessedAt Timestamp when the error occurred.
-	ProcessedAt string `json:"processed_at"`
-	// Error Required object value serialized in the `error` wire field.
-	Error BetaManagedAgentsSessionErrorEventError `json:"error"`
+	ProcessedAt string                                  `json:"processed_at"`
+	Error       BetaManagedAgentsSessionErrorEventError `json:"error"`
 }
 
 func (value *BetaManagedAgentsSessionErrorEvent) UnmarshalJSON(data []byte) error {
@@ -52,12 +50,18 @@ func NewBetaManagedAgentsSessionErrorEvent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSessionErrorEventTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSessionErrorEventTypeEnum string
 
 const (
 	BetaManagedAgentsSessionErrorEventTypeEnumSessionError BetaManagedAgentsSessionErrorEventTypeEnum = "session.error"
 )
+
+func (value BetaManagedAgentsSessionErrorEventTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSessionErrorEventTypeEnumSessionError,
+	)
+}
 
 func (value *BetaManagedAgentsSessionErrorEventTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

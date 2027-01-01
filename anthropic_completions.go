@@ -30,10 +30,10 @@ func NewCompletionsNamespace(config ClientConfig) *CompletionsNamespace {
 //	generation you will need to format your prompt using alternating
 //	`\n\nHuman:` and `\n\nAssistant:` conversational turns. For example: ```
 //	"\n\nHuman: {userQuestion}\n\nAssistant:" ``` See [prompt
-//	validation](https://platform.claude.com/docs/en/build-with-claude/working-wi
-//	th-messages) and our guide to [prompt
-//	design](https://platform.claude.com/docs/en/build-with-claude/prompt-enginee
-//	ring/overview) for more details.
+//	validation](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+//	and our guide to [prompt
+//	design](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)
+//	for more details.
 //	maxTokensToSample: The maximum number of tokens to generate before stopping.
 //	Note that our models may stop _before_ reaching this maximum. This parameter
 //	only specifies the absolute maximum number of tokens to generate.
@@ -60,8 +60,8 @@ func NewCompletionsNamespace(config ClientConfig) *CompletionsNamespace {
 //	specified by `top_p`. Recommended for advanced use cases only.
 //	topK: Only sample from the top K options for each subsequent token. Used to
 //	remove "long tail" low probability responses. [Learn more technical details
-//	here](https://towardsdatascience.com/how-to-sample-from-language-models-682b
-//	ceb97277). Recommended for advanced use cases only.
+//	here](https://towardsdatascience.com/how-to-sample-from-language-models-682bceb97277).
+//	Recommended for advanced use cases only.
 //	metadata: An object describing metadata about the request.
 //	stream: Whether to incrementally stream the response using server-sent
 //	events. See

@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsTextRubricParams Rubric content provided inline as text.
 type BetaManagedAgentsTextRubricParams struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsTextRubricParamsTypeEnum `json:"type"`
 	// Content Rubric content. Plain text or markdown — the grader treats it as freeform text. Maximum 262144 characters.
 	Content string `json:"content"`
@@ -51,12 +50,18 @@ func NewBetaManagedAgentsTextRubricParams(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsTextRubricParamsTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsTextRubricParamsTypeEnum string
 
 const (
 	BetaManagedAgentsTextRubricParamsTypeEnumText BetaManagedAgentsTextRubricParamsTypeEnum = "text"
 )
+
+func (value BetaManagedAgentsTextRubricParamsTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsTextRubricParamsTypeEnumText,
+	)
+}
 
 func (value *BetaManagedAgentsTextRubricParamsTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

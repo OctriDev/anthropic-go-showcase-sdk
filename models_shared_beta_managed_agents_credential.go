@@ -7,7 +7,6 @@ import "encoding/json"
 
 // BetaManagedAgentsCredential A credential stored in a vault. Sensitive fields are never returned in responses.
 type BetaManagedAgentsCredential struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsCredentialTypeEnum `json:"type"`
 	// Id Unique identifier for the credential.
 	Id string `json:"id"`
@@ -86,9 +85,15 @@ func (value *BetaManagedAgentsCredential) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// BetaManagedAgentsCredentialTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsCredentialTypeEnum string
 
 const (
 	BetaManagedAgentsCredentialTypeEnumVaultCredential BetaManagedAgentsCredentialTypeEnum = "vault_credential"
 )
+
+func (value BetaManagedAgentsCredentialTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsCredentialTypeEnumVaultCredential,
+	)
+}

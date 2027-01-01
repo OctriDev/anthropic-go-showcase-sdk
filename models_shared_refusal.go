@@ -26,8 +26,7 @@ type RefusalStopDetails struct {
 	//
 	// This text is not guaranteed to be stable. `null` when no explanation is available for the category.
 	Explanation *string `json:"explanation"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type        string  `json:"type"`
 }
 
 func (value *RefusalStopDetails) UnmarshalJSON(data []byte) error {

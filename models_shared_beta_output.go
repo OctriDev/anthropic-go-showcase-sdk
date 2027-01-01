@@ -8,7 +8,6 @@ import (
 	"fmt"
 )
 
-// BetaOutputBehavior represents a union type.
 type BetaOutputBehavior struct {
 	BetaOutputBehaviorCreateNew      *BetaOutputBehaviorCreateNew
 	BetaOutputBehaviorUpdateExisting *BetaOutputBehaviorUpdateExisting
@@ -19,7 +18,6 @@ type BetaOutputBehavior struct {
 
 func (u *BetaOutputBehavior) UnmarshalJSON(data []byte) error {
 	*u = BetaOutputBehavior{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -41,32 +39,18 @@ func (u *BetaOutputBehavior) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaOutputBehaviorCreateNew](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaOutputBehaviorCreateNew = member
-			return nil
-		}
-		if member, err := decodeMember[BetaOutputBehaviorUpdateExisting](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaOutputBehaviorUpdateExisting = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaOutputBehaviorCreateNew); closest.offer(member) {
+		*u = BetaOutputBehavior{BetaOutputBehaviorCreateNew: member}
 	}
-	if member, err := decodeMember[BetaOutputBehaviorCreateNew](data); err == nil && hasContent(member) {
-		u.BetaOutputBehaviorCreateNew = member
+	if member := new(BetaOutputBehaviorUpdateExisting); closest.offer(member) {
+		*u = BetaOutputBehavior{BetaOutputBehaviorUpdateExisting: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaOutputBehaviorUpdateExisting](data); err == nil && hasContent(member) {
-		u.BetaOutputBehaviorUpdateExisting = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil
@@ -103,7 +87,6 @@ func UnmarshalBetaOutputBehavior(v any) BetaOutputBehavior {
 // a clone of the memory_store input and writes the consolidated memories into it. The input store
 // is never mutated.
 type BetaOutputBehaviorCreateNew struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaOutputBehaviorCreateNewTypeEnum `json:"type"`
 }
 
@@ -137,12 +120,18 @@ func NewBetaOutputBehaviorCreateNew(fields BetaOutputBehaviorCreateNew) (*BetaOu
 	return ConstructModel(fields)
 }
 
-// BetaOutputBehaviorCreateNewTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaOutputBehaviorCreateNewTypeEnum string
 
 const (
 	BetaOutputBehaviorCreateNewTypeEnumCreateNew BetaOutputBehaviorCreateNewTypeEnum = "create_new"
 )
+
+func (value BetaOutputBehaviorCreateNewTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaOutputBehaviorCreateNewTypeEnumCreateNew,
+	)
+}
 
 func (value *BetaOutputBehaviorCreateNewTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string
@@ -166,10 +155,8 @@ func (value *BetaOutputBehaviorCreateNewTypeEnum) UnmarshalJSON(data []byte) err
 // memory store instead of creating one. In EAP the store must be the job's own memory_store input,
 // so the job consolidates the store in place.
 type BetaOutputBehaviorUpdateExisting struct {
-	// Type Required enumerated value serialized in the `type` wire field.
-	Type BetaOutputBehaviorUpdateExistingTypeEnum `json:"type"`
-	// MemoryStoreId Required `string` value serialized in the `memory_store_id` wire field.
-	MemoryStoreId string `json:"memory_store_id"`
+	Type          BetaOutputBehaviorUpdateExistingTypeEnum `json:"type"`
+	MemoryStoreId string                                   `json:"memory_store_id"`
 }
 
 func (value *BetaOutputBehaviorUpdateExisting) UnmarshalJSON(data []byte) error {
@@ -207,12 +194,18 @@ func NewBetaOutputBehaviorUpdateExisting(
 	return ConstructModel(fields)
 }
 
-// BetaOutputBehaviorUpdateExistingTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaOutputBehaviorUpdateExistingTypeEnum string
 
 const (
 	BetaOutputBehaviorUpdateExistingTypeEnumUpdateExisting BetaOutputBehaviorUpdateExistingTypeEnum = "update_existing"
 )
+
+func (value BetaOutputBehaviorUpdateExistingTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaOutputBehaviorUpdateExistingTypeEnumUpdateExisting,
+	)
+}
 
 func (value *BetaOutputBehaviorUpdateExistingTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string
@@ -232,7 +225,6 @@ func (value *BetaOutputBehaviorUpdateExistingTypeEnum) UnmarshalJSON(data []byte
 	}
 }
 
-// BetaOutputConfig Typed representation of the `BetaOutputConfig` API schema.
 type BetaOutputConfig struct {
 	// Effort How much effort the model should put into its response. Higher effort levels may result in more thorough analysis but take longer.
 	//
@@ -262,7 +254,6 @@ func NewBetaOutputConfig(fields BetaOutputConfig) (*BetaOutputConfig, error) {
 	return ConstructModel(fields)
 }
 
-// BetaOutputTokensDetails Typed representation of the `BetaOutputTokensDetails` API schema.
 type BetaOutputTokensDetails struct {
 	// ThinkingTokens Number of output tokens the model generated as internal reasoning, including
 	// the thinking-block delimiter tokens.

@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsAgentToolConfigUnion represents a union type.
 type BetaManagedAgentsAgentToolConfigUnion struct {
 	BetaManagedAgentsBashToolConfig      *BetaManagedAgentsBashToolConfig
 	BetaManagedAgentsEditToolConfig      *BetaManagedAgentsEditToolConfig
@@ -22,7 +21,6 @@ type BetaManagedAgentsAgentToolConfigUnion struct {
 
 func (u *BetaManagedAgentsAgentToolConfigUnion) UnmarshalJSON(data []byte) error {
 	*u = BetaManagedAgentsAgentToolConfigUnion{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -68,99 +66,36 @@ func (u *BetaManagedAgentsAgentToolConfigUnion) UnmarshalJSON(data []byte) error
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaManagedAgentsBashToolConfig](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsBashToolConfig = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsEditToolConfig](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsEditToolConfig = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsReadToolConfig](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsReadToolConfig = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsWriteToolConfig](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsWriteToolConfig = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsGlobToolConfig](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsGlobToolConfig = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsGrepToolConfig](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsGrepToolConfig = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsWebFetchToolConfig](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsWebFetchToolConfig = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsWebSearchToolConfig](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsWebSearchToolConfig = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaManagedAgentsBashToolConfig); closest.offer(member) {
+		*u = BetaManagedAgentsAgentToolConfigUnion{BetaManagedAgentsBashToolConfig: member}
 	}
-	if member, err := decodeMember[BetaManagedAgentsBashToolConfig](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsBashToolConfig = member
+	if member := new(BetaManagedAgentsEditToolConfig); closest.offer(member) {
+		*u = BetaManagedAgentsAgentToolConfigUnion{BetaManagedAgentsEditToolConfig: member}
+	}
+	if member := new(BetaManagedAgentsReadToolConfig); closest.offer(member) {
+		*u = BetaManagedAgentsAgentToolConfigUnion{BetaManagedAgentsReadToolConfig: member}
+	}
+	if member := new(BetaManagedAgentsWriteToolConfig); closest.offer(member) {
+		*u = BetaManagedAgentsAgentToolConfigUnion{BetaManagedAgentsWriteToolConfig: member}
+	}
+	if member := new(BetaManagedAgentsGlobToolConfig); closest.offer(member) {
+		*u = BetaManagedAgentsAgentToolConfigUnion{BetaManagedAgentsGlobToolConfig: member}
+	}
+	if member := new(BetaManagedAgentsGrepToolConfig); closest.offer(member) {
+		*u = BetaManagedAgentsAgentToolConfigUnion{BetaManagedAgentsGrepToolConfig: member}
+	}
+	if member := new(BetaManagedAgentsWebFetchToolConfig); closest.offer(member) {
+		*u = BetaManagedAgentsAgentToolConfigUnion{BetaManagedAgentsWebFetchToolConfig: member}
+	}
+	if member := new(BetaManagedAgentsWebSearchToolConfig); closest.offer(member) {
+		*u = BetaManagedAgentsAgentToolConfigUnion{BetaManagedAgentsWebSearchToolConfig: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaManagedAgentsEditToolConfig](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsEditToolConfig = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsReadToolConfig](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsReadToolConfig = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsWriteToolConfig](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsWriteToolConfig = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsGlobToolConfig](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsGlobToolConfig = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsGrepToolConfig](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsGrepToolConfig = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsWebFetchToolConfig](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsWebFetchToolConfig = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsWebSearchToolConfig](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsWebSearchToolConfig = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

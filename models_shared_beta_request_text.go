@@ -5,16 +5,12 @@ package sdk
 
 import "encoding/json"
 
-// BetaRequestTextBlock Typed representation of the `BetaRequestTextBlock` API schema.
 type BetaRequestTextBlock struct {
 	// CacheControl Create a cache control breakpoint at this content block.
-	CacheControl *BetaCacheControlEphemeral `json:"cache_control,omitempty"`
-	// Citations Optional array value serialized in the `citations` wire field.
-	Citations []BetaRequestTextBlockCitationsItem `json:"citations,omitempty"`
-	// Text Required `string` value serialized in the `text` wire field.
-	Text string `json:"text"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	CacheControl *BetaCacheControlEphemeral          `json:"cache_control,omitempty"`
+	Citations    []BetaRequestTextBlockCitationsItem `json:"citations,omitempty"`
+	Text         string                              `json:"text"`
+	Type         string                              `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }
@@ -58,12 +54,9 @@ func NewBetaRequestTextBlock(fields BetaRequestTextBlock) (*BetaRequestTextBlock
 	return ConstructModel(fields)
 }
 
-// BetaRequestTextEditorCodeExecutionCreateResultBlock Typed representation of the `BetaRequestTextEditorCodeExecutionCreateResultBlock` API schema.
 type BetaRequestTextEditorCodeExecutionCreateResultBlock struct {
-	// IsFileUpdate Required `boolean` value serialized in the `is_file_update` wire field.
-	IsFileUpdate bool `json:"is_file_update"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	IsFileUpdate bool   `json:"is_file_update"`
+	Type         string `json:"type"`
 }
 
 func (value *BetaRequestTextEditorCodeExecutionCreateResultBlock) UnmarshalJSON(data []byte) error {
@@ -95,20 +88,13 @@ func NewBetaRequestTextEditorCodeExecutionCreateResultBlock(
 	return ConstructModel(fields)
 }
 
-// BetaRequestTextEditorCodeExecutionStrReplaceResultBlock Typed representation of the `BetaRequestTextEditorCodeExecutionStrReplaceResultBlock` API schema.
 type BetaRequestTextEditorCodeExecutionStrReplaceResultBlock struct {
-	// Lines Optional array value serialized in the `lines` wire field.
-	Lines []string `json:"lines,omitempty"`
-	// NewLines Optional `integer` value serialized in the `new_lines` wire field.
-	NewLines *int64 `json:"new_lines,omitempty"`
-	// NewStart Optional `integer` value serialized in the `new_start` wire field.
-	NewStart *int64 `json:"new_start,omitempty"`
-	// OldLines Optional `integer` value serialized in the `old_lines` wire field.
-	OldLines *int64 `json:"old_lines,omitempty"`
-	// OldStart Optional `integer` value serialized in the `old_start` wire field.
-	OldStart *int64 `json:"old_start,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Lines    []string `json:"lines,omitempty"`
+	NewLines *int64   `json:"new_lines,omitempty"`
+	NewStart *int64   `json:"new_start,omitempty"`
+	OldLines *int64   `json:"old_lines,omitempty"`
+	OldStart *int64   `json:"old_start,omitempty"`
+	Type     string   `json:"type"`
 	// NullFields names the fields to send as null, such as "Lines".
 	NullFields []string `json:"-"`
 }
@@ -157,16 +143,12 @@ func NewBetaRequestTextEditorCodeExecutionStrReplaceResultBlock(
 	return ConstructModel(fields)
 }
 
-// BetaRequestTextEditorCodeExecutionToolResultBlock Typed representation of the `BetaRequestTextEditorCodeExecutionToolResultBlock` API schema.
 type BetaRequestTextEditorCodeExecutionToolResultBlock struct {
 	// CacheControl Create a cache control breakpoint at this content block.
-	CacheControl *BetaCacheControlEphemeral `json:"cache_control,omitempty"`
-	// Content Required API value serialized in the `content` wire field.
-	Content BetaRequestTextEditorCodeExecutionToolResultBlockContent `json:"content"`
-	// ToolUseId Required `string` value serialized in the `tool_use_id` wire field.
-	ToolUseId string `json:"tool_use_id"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	CacheControl *BetaCacheControlEphemeral                               `json:"cache_control,omitempty"`
+	Content      BetaRequestTextEditorCodeExecutionToolResultBlockContent `json:"content"`
+	ToolUseId    string                                                   `json:"tool_use_id"`
+	Type         string                                                   `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }
@@ -212,14 +194,10 @@ func NewBetaRequestTextEditorCodeExecutionToolResultBlock(
 	return ConstructModel(fields)
 }
 
-// BetaRequestTextEditorCodeExecutionToolResultError Typed representation of the `BetaRequestTextEditorCodeExecutionToolResultError` API schema.
 type BetaRequestTextEditorCodeExecutionToolResultError struct {
-	// ErrorCode Required enumerated value serialized in the `error_code` wire field.
-	ErrorCode BetaTextEditorCodeExecutionToolResultErrorCode `json:"error_code"`
-	// ErrorMessage Optional `string` value serialized in the `error_message` wire field.
-	ErrorMessage *string `json:"error_message,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	ErrorCode    BetaTextEditorCodeExecutionToolResultErrorCode `json:"error_code"`
+	ErrorMessage *string                                        `json:"error_message,omitempty"`
+	Type         string                                         `json:"type"`
 	// NullFields names the fields to send as null, such as "ErrorMessage".
 	NullFields []string `json:"-"`
 }
@@ -262,20 +240,13 @@ func NewBetaRequestTextEditorCodeExecutionToolResultError(
 	return ConstructModel(fields)
 }
 
-// BetaRequestTextEditorCodeExecutionViewResultBlock Typed representation of the `BetaRequestTextEditorCodeExecutionViewResultBlock` API schema.
 type BetaRequestTextEditorCodeExecutionViewResultBlock struct {
-	// Content Required `string` value serialized in the `content` wire field.
-	Content string `json:"content"`
-	// FileType Required enumerated value serialized in the `file_type` wire field.
-	FileType BetaRequestTextEditorCodeExecutionViewResultBlockFileTypeEnum `json:"file_type"`
-	// NumLines Optional `integer` value serialized in the `num_lines` wire field.
-	NumLines *int64 `json:"num_lines,omitempty"`
-	// StartLine Optional `integer` value serialized in the `start_line` wire field.
-	StartLine *int64 `json:"start_line,omitempty"`
-	// TotalLines Optional `integer` value serialized in the `total_lines` wire field.
-	TotalLines *int64 `json:"total_lines,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Content    string                                                        `json:"content"`
+	FileType   BetaRequestTextEditorCodeExecutionViewResultBlockFileTypeEnum `json:"file_type"`
+	NumLines   *int64                                                        `json:"num_lines,omitempty"`
+	StartLine  *int64                                                        `json:"start_line,omitempty"`
+	TotalLines *int64                                                        `json:"total_lines,omitempty"`
+	Type       string                                                        `json:"type"`
 	// NullFields names the fields to send as null, such as "NumLines".
 	NullFields []string `json:"-"`
 }
@@ -318,7 +289,6 @@ func NewBetaRequestTextEditorCodeExecutionViewResultBlock(
 	return ConstructModel(fields)
 }
 
-// BetaRequestTextEditorCodeExecutionViewResultBlockFileTypeEnum Required enumerated value serialized in the `file_type` wire field.
 type BetaRequestTextEditorCodeExecutionViewResultBlockFileTypeEnum string
 
 const (
@@ -327,7 +297,6 @@ const (
 	BetaRequestTextEditorCodeExecutionViewResultBlockFileTypeEnumPdf   BetaRequestTextEditorCodeExecutionViewResultBlockFileTypeEnum = "pdf"
 )
 
-// BetaRequestTextBlockCitationsItem represents a union type.
 type BetaRequestTextBlockCitationsItem struct {
 	BetaRequestCharLocationCitation            *BetaRequestCharLocationCitation
 	BetaRequestPageLocationCitation            *BetaRequestPageLocationCitation
@@ -341,7 +310,6 @@ type BetaRequestTextBlockCitationsItem struct {
 
 func (u *BetaRequestTextBlockCitationsItem) UnmarshalJSON(data []byte) error {
 	*u = BetaRequestTextBlockCitationsItem{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -375,66 +343,27 @@ func (u *BetaRequestTextBlockCitationsItem) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaRequestCharLocationCitation](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaRequestCharLocationCitation = member
-			return nil
-		}
-		if member, err := decodeMember[BetaRequestPageLocationCitation](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaRequestPageLocationCitation = member
-			return nil
-		}
-		if member, err := decodeMember[BetaRequestContentBlockLocationCitation](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaRequestContentBlockLocationCitation = member
-			return nil
-		}
-		if member, err := decodeMember[BetaRequestWebSearchResultLocationCitation](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaRequestWebSearchResultLocationCitation = member
-			return nil
-		}
-		if member, err := decodeMember[BetaRequestSearchResultLocationCitation](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaRequestSearchResultLocationCitation = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaRequestCharLocationCitation); closest.offer(member) {
+		*u = BetaRequestTextBlockCitationsItem{BetaRequestCharLocationCitation: member}
 	}
-	if member, err := decodeMember[BetaRequestCharLocationCitation](data); err == nil && hasContent(member) {
-		u.BetaRequestCharLocationCitation = member
+	if member := new(BetaRequestPageLocationCitation); closest.offer(member) {
+		*u = BetaRequestTextBlockCitationsItem{BetaRequestPageLocationCitation: member}
+	}
+	if member := new(BetaRequestContentBlockLocationCitation); closest.offer(member) {
+		*u = BetaRequestTextBlockCitationsItem{BetaRequestContentBlockLocationCitation: member}
+	}
+	if member := new(BetaRequestWebSearchResultLocationCitation); closest.offer(member) {
+		*u = BetaRequestTextBlockCitationsItem{BetaRequestWebSearchResultLocationCitation: member}
+	}
+	if member := new(BetaRequestSearchResultLocationCitation); closest.offer(member) {
+		*u = BetaRequestTextBlockCitationsItem{BetaRequestSearchResultLocationCitation: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaRequestPageLocationCitation](data); err == nil && hasContent(member) {
-		u.BetaRequestPageLocationCitation = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaRequestContentBlockLocationCitation](data); err == nil && hasContent(member) {
-		u.BetaRequestContentBlockLocationCitation = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaRequestWebSearchResultLocationCitation](data); err == nil && hasContent(member) {
-		u.BetaRequestWebSearchResultLocationCitation = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaRequestSearchResultLocationCitation](data); err == nil && hasContent(member) {
-		u.BetaRequestSearchResultLocationCitation = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil
@@ -476,7 +405,6 @@ func UnmarshalBetaRequestTextBlockCitationsItem(v any) BetaRequestTextBlockCitat
 	return result
 }
 
-// BetaRequestTextEditorCodeExecutionToolResultBlockContent represents a union type.
 type BetaRequestTextEditorCodeExecutionToolResultBlockContent struct {
 	BetaRequestTextEditorCodeExecutionToolResultError       *BetaRequestTextEditorCodeExecutionToolResultError
 	BetaRequestTextEditorCodeExecutionViewResultBlock       *BetaRequestTextEditorCodeExecutionViewResultBlock
@@ -489,7 +417,6 @@ type BetaRequestTextEditorCodeExecutionToolResultBlockContent struct {
 
 func (u *BetaRequestTextEditorCodeExecutionToolResultBlockContent) UnmarshalJSON(data []byte) error {
 	*u = BetaRequestTextEditorCodeExecutionToolResultBlockContent{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -519,75 +446,32 @@ func (u *BetaRequestTextEditorCodeExecutionToolResultBlockContent) UnmarshalJSON
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaRequestTextEditorCodeExecutionToolResultError](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaRequestTextEditorCodeExecutionToolResultError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaRequestTextEditorCodeExecutionViewResultBlock](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaRequestTextEditorCodeExecutionViewResultBlock = member
-			return nil
-		}
-		if member, err := decodeMember[BetaRequestTextEditorCodeExecutionCreateResultBlock](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaRequestTextEditorCodeExecutionCreateResultBlock = member
-			return nil
-		}
-		if member, err := decodeMember[BetaRequestTextEditorCodeExecutionStrReplaceResultBlock](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaRequestTextEditorCodeExecutionStrReplaceResultBlock = member
-			return nil
+	closest := newMemberChoice(data)
+	if member := new(BetaRequestTextEditorCodeExecutionToolResultError); closest.offer(member) {
+		*u = BetaRequestTextEditorCodeExecutionToolResultBlockContent{
+			BetaRequestTextEditorCodeExecutionToolResultError: member,
 		}
 	}
-	if member, err := decodeMember[BetaRequestTextEditorCodeExecutionToolResultError](data); err == nil && hasContent(member) {
-		u.BetaRequestTextEditorCodeExecutionToolResultError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
+	if member := new(BetaRequestTextEditorCodeExecutionViewResultBlock); closest.offer(member) {
+		*u = BetaRequestTextEditorCodeExecutionToolResultBlockContent{
+			BetaRequestTextEditorCodeExecutionViewResultBlock: member,
+		}
 	}
-	if member, err := decodeMember[BetaRequestTextEditorCodeExecutionViewResultBlock](data); err == nil && hasContent(member) {
-		u.BetaRequestTextEditorCodeExecutionViewResultBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
+	if member := new(BetaRequestTextEditorCodeExecutionCreateResultBlock); closest.offer(member) {
+		*u = BetaRequestTextEditorCodeExecutionToolResultBlockContent{
+			BetaRequestTextEditorCodeExecutionCreateResultBlock: member,
+		}
 	}
-	if member, err := decodeMember[BetaRequestTextEditorCodeExecutionCreateResultBlock](data); err == nil && hasContent(member) {
-		u.BetaRequestTextEditorCodeExecutionCreateResultBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
+	if member := new(BetaRequestTextEditorCodeExecutionStrReplaceResultBlock); closest.offer(member) {
+		*u = BetaRequestTextEditorCodeExecutionToolResultBlockContent{
+			BetaRequestTextEditorCodeExecutionStrReplaceResultBlock: member,
+		}
 	}
-	if member, err := decodeMember[BetaRequestTextEditorCodeExecutionStrReplaceResultBlock](
-		data,
-	); err == nil && hasContent(
-		member,
-	) {
-		u.BetaRequestTextEditorCodeExecutionStrReplaceResultBlock = member
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

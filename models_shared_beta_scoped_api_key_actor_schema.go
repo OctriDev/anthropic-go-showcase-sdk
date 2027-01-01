@@ -7,10 +7,8 @@ import "encoding/json"
 
 // BetaScopedApiKeyActorSchema A scoped Admin API key acting on behalf of the organization.
 type BetaScopedApiKeyActorSchema struct {
-	// ScopedApiKeyId Required `string` value serialized in the `scoped_api_key_id` wire field.
 	ScopedApiKeyId string `json:"scoped_api_key_id"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type           string `json:"type"`
 }
 
 func (value *BetaScopedApiKeyActorSchema) UnmarshalJSON(data []byte) error {

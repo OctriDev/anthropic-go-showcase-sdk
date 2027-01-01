@@ -5,10 +5,8 @@ package sdk
 
 // BetaMCPToolConfig Configuration for a specific tool in an MCP toolset.
 type BetaMCPToolConfig struct {
-	// DeferLoading Optional `boolean` value serialized in the `defer_loading` wire field.
 	DeferLoading *bool `json:"defer_loading,omitempty"`
-	// Enabled Optional `boolean` value serialized in the `enabled` wire field.
-	Enabled *bool `json:"enabled,omitempty"`
+	Enabled      *bool `json:"enabled,omitempty"`
 }
 
 // NewBetaMCPToolConfig returns a validated BetaMCPToolConfig built from named fields.
@@ -20,10 +18,8 @@ func NewBetaMCPToolConfig(fields BetaMCPToolConfig) (*BetaMCPToolConfig, error) 
 
 // BetaMCPToolDefaultConfig Default configuration for tools in an MCP toolset.
 type BetaMCPToolDefaultConfig struct {
-	// DeferLoading Optional `boolean` value serialized in the `defer_loading` wire field.
 	DeferLoading *bool `json:"defer_loading,omitempty"`
-	// Enabled Optional `boolean` value serialized in the `enabled` wire field.
-	Enabled *bool `json:"enabled,omitempty"`
+	Enabled      *bool `json:"enabled,omitempty"`
 }
 
 // NewBetaMCPToolDefaultConfig returns a validated BetaMCPToolDefaultConfig built from named fields.

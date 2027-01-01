@@ -13,7 +13,6 @@ import "encoding/json"
 // `content_size_bytes`, and `content_sha256` set to `null`; branch on `redacted_at`, not HTTP
 // status.
 type BetaManagedAgentsMemoryVersion struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsMemoryVersionTypeEnum `json:"type"`
 	// Id Unique identifier for this version (a `memver_...` value).
 	Id string `json:"id"`
@@ -104,9 +103,15 @@ func (value *BetaManagedAgentsMemoryVersion) bindResource(state *resourceState) 
 	value.resource = state
 }
 
-// BetaManagedAgentsMemoryVersionTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsMemoryVersionTypeEnum string
 
 const (
 	BetaManagedAgentsMemoryVersionTypeEnumMemoryVersion BetaManagedAgentsMemoryVersionTypeEnum = "memory_version"
 )
+
+func (value BetaManagedAgentsMemoryVersionTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsMemoryVersionTypeEnumMemoryVersion,
+	)
+}

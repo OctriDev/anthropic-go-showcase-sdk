@@ -5,16 +5,13 @@ package sdk
 
 import "encoding/json"
 
-// BetaResponseDocumentBlock Typed representation of the `BetaResponseDocumentBlock` API schema.
 type BetaResponseDocumentBlock struct {
 	// Citations Citation configuration for the document
-	Citations *BetaResponseCitationsConfig `json:"citations"`
-	// Source Required API value serialized in the `source` wire field.
-	Source BetaResponseDocumentBlockSource `json:"source"`
+	Citations *BetaResponseCitationsConfig    `json:"citations"`
+	Source    BetaResponseDocumentBlockSource `json:"source"`
 	// Title The title of the document
 	Title *string `json:"title"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type  string  `json:"type"`
 }
 
 func (value *BetaResponseDocumentBlock) UnmarshalJSON(data []byte) error {
@@ -44,7 +41,6 @@ func NewBetaResponseDocumentBlock(fields BetaResponseDocumentBlock) (*BetaRespon
 	return ConstructModel(fields)
 }
 
-// BetaResponseDocumentBlockSource represents a union type.
 type BetaResponseDocumentBlockSource struct {
 	BetaBase64PDFSource *BetaBase64PDFSource
 	BetaPlainTextSource *BetaPlainTextSource
@@ -55,7 +51,6 @@ type BetaResponseDocumentBlockSource struct {
 
 func (u *BetaResponseDocumentBlockSource) UnmarshalJSON(data []byte) error {
 	*u = BetaResponseDocumentBlockSource{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -77,31 +72,18 @@ func (u *BetaResponseDocumentBlockSource) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaBase64PDFSource](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaBase64PDFSource = member
-			return nil
-		}
-		if member, err := decodeMember[BetaPlainTextSource](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaPlainTextSource = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaBase64PDFSource); closest.offer(member) {
+		*u = BetaResponseDocumentBlockSource{BetaBase64PDFSource: member}
 	}
-	if member, err := decodeMember[BetaBase64PDFSource](data); err == nil && hasContent(member) {
-		u.BetaBase64PDFSource = member
+	if member := new(BetaPlainTextSource); closest.offer(member) {
+		*u = BetaResponseDocumentBlockSource{BetaPlainTextSource: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaPlainTextSource](data); err == nil && hasContent(member) {
-		u.BetaPlainTextSource = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

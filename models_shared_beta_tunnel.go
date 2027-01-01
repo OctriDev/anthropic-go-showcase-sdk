@@ -7,7 +7,6 @@ import "encoding/json"
 
 // BetaTunnel An MCP tunnel.
 type BetaTunnel struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 	// Id Unique identifier for the tunnel, prefixed with `tnl_`.
 	Id string `json:"id"`
@@ -72,7 +71,6 @@ func (value *BetaTunnel) bindResource(state *resourceState) {
 
 // BetaTunnelCertificate A CA certificate attached to a tunnel.
 type BetaTunnelCertificate struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 	// Id Unique identifier for the certificate, prefixed with `tcrt_`.
 	Id string `json:"id"`
@@ -140,7 +138,6 @@ func (value *BetaTunnelCertificate) bindResource(state *resourceState) {
 
 // BetaTunnelToken A tunnel's connector token.
 type BetaTunnelToken struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 	// Id Stable identifier for the current token value. Changes when the token is rotated.
 	Id string `json:"id"`

@@ -7,7 +7,6 @@ import "encoding/json"
 
 // BetaManagedAgentsGlobToolConfigParams Configuration override for the glob tool.
 type BetaManagedAgentsGlobToolConfigParams struct {
-	// Type Optional `string` value serialized in the `type` wire field.
 	Type *string `json:"type,omitempty"`
 	// Name Must be "glob".
 	Name string `json:"name"`

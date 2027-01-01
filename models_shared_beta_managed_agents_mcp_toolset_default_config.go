@@ -7,7 +7,6 @@ import "encoding/json"
 
 // BetaManagedAgentsMCPToolsetDefaultConfig Resolved default configuration for all tools from an MCP server.
 type BetaManagedAgentsMCPToolsetDefaultConfig struct {
-	// Enabled Required `boolean` value serialized in the `enabled` wire field.
 	Enabled bool `json:"enabled"`
 	// PermissionPolicy Permission policy for tool execution.
 	PermissionPolicy BetaManagedAgentsPermissionPolicy `json:"permission_policy"`

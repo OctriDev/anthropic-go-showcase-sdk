@@ -5,12 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// BetaBillingError Typed representation of the `BetaBillingError` API schema.
 type BetaBillingError struct {
-	// Message Required `string` value serialized in the `message` wire field.
 	Message string `json:"message"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type    string `json:"type"`
 }
 
 func (value *BetaBillingError) UnmarshalJSON(data []byte) error {

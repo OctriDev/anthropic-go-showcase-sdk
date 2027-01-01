@@ -12,7 +12,6 @@ import (
 // orchestrates work by spawning session threads, each running an agent drawn from the `agents`
 // roster.
 type BetaManagedAgentsMultiagentCoordinatorParams struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsMultiagentCoordinatorParamsTypeEnum `json:"type"`
 	// Agents Agents the coordinator may spawn as session threads. 1–20 entries. Each entry is an agent
 	// ID string, a versioned `{"type":"agent","id","version"}` reference, or `{"type":"self"}` to allow
@@ -54,12 +53,18 @@ func NewBetaManagedAgentsMultiagentCoordinatorParams(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsMultiagentCoordinatorParamsTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsMultiagentCoordinatorParamsTypeEnum string
 
 const (
 	BetaManagedAgentsMultiagentCoordinatorParamsTypeEnumCoordinator BetaManagedAgentsMultiagentCoordinatorParamsTypeEnum = "coordinator"
 )
+
+func (value BetaManagedAgentsMultiagentCoordinatorParamsTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsMultiagentCoordinatorParamsTypeEnumCoordinator,
+	)
+}
 
 func (value *BetaManagedAgentsMultiagentCoordinatorParamsTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

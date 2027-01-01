@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsAddSessionResource represents a union type.
 type BetaManagedAgentsAddSessionResource struct {
 	BetaManagedAgentsFileResource *BetaManagedAgentsFileResource
 
@@ -70,7 +69,6 @@ func UnmarshalBetaManagedAgentsAddSessionResource(v any) BetaManagedAgentsAddSes
 	return result
 }
 
-// BetaManagedAgentsAddSessionResourceParams represents a union type.
 type BetaManagedAgentsAddSessionResourceParams struct {
 	BetaManagedAgentsFileResourceParams *BetaManagedAgentsFileResourceParams
 

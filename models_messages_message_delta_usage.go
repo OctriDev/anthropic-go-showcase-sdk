@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// MessageDeltaUsage Typed representation of the `MessageDeltaUsage` API schema.
 type MessageDeltaUsage struct {
 	// CacheCreationInputTokens The cumulative number of input tokens used to create the cache entry.
 	CacheCreationInputTokens *int64 `json:"cache_creation_input_tokens"`

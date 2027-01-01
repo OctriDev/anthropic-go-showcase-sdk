@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsEffortMax Maximum effort. Favors reasoning depth over latency.
 type BetaManagedAgentsEffortMax struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsEffortMaxTypeEnum `json:"type"`
 }
 
@@ -44,12 +43,18 @@ func NewBetaManagedAgentsEffortMax(fields BetaManagedAgentsEffortMax) (*BetaMana
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsEffortMaxTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsEffortMaxTypeEnum string
 
 const (
 	BetaManagedAgentsEffortMaxTypeEnumMax BetaManagedAgentsEffortMaxTypeEnum = "max"
 )
+
+func (value BetaManagedAgentsEffortMaxTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsEffortMaxTypeEnumMax,
+	)
+}
 
 func (value *BetaManagedAgentsEffortMaxTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

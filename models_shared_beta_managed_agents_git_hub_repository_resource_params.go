@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsGitHubRepositoryResourceParams Mount a GitHub repository into the session's container.
 type BetaManagedAgentsGitHubRepositoryResourceParams struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsGitHubRepositoryResourceParamsTypeEnum `json:"type"`
 	// Url Github URL of the repository
 	Url string `json:"url"`
@@ -75,12 +74,18 @@ func NewBetaManagedAgentsGitHubRepositoryResourceParams(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsGitHubRepositoryResourceParamsTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsGitHubRepositoryResourceParamsTypeEnum string
 
 const (
 	BetaManagedAgentsGitHubRepositoryResourceParamsTypeEnumGithubRepository BetaManagedAgentsGitHubRepositoryResourceParamsTypeEnum = "github_repository"
 )
+
+func (value BetaManagedAgentsGitHubRepositoryResourceParamsTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsGitHubRepositoryResourceParamsTypeEnumGithubRepository,
+	)
+}
 
 func (value *BetaManagedAgentsGitHubRepositoryResourceParamsTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

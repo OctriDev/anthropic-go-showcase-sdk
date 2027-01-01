@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaFederationRuleCreateParams Typed representation of the `BetaFederationRuleCreateParams` API schema.
 type BetaFederationRuleCreateParams struct {
 	// AppliesToAllWorkspaces When true, enable this rule for every workspace in the org (including workspaces created later).
 	AppliesToAllWorkspaces *bool `json:"applies_to_all_workspaces,omitempty"`
@@ -89,9 +88,7 @@ func NewBetaFederationRuleCreateParams(fields BetaFederationRuleCreateParams) (*
 	return ConstructModel(fields)
 }
 
-// BetaFederationRuleListResponse Typed representation of the `BetaFederationRuleListResponse` API schema.
 type BetaFederationRuleListResponse struct {
-	// Data Required array value serialized in the `data` wire field.
 	Data []BetaFederationRule `json:"data"`
 	// NextPage Opaque cursor for the next page, or null if no more results.
 	NextPage *string `json:"next_page"`

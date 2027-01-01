@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsBase64ImageSource Base64-encoded image data.
 type BetaManagedAgentsBase64ImageSource struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsBase64ImageSourceTypeEnum `json:"type"`
 	// MediaType MIME type of the image (e.g., "image/png", "image/jpeg", "image/gif", "image/webp").
 	MediaType string `json:"media_type"`
@@ -56,12 +55,18 @@ func NewBetaManagedAgentsBase64ImageSource(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsBase64ImageSourceTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsBase64ImageSourceTypeEnum string
 
 const (
 	BetaManagedAgentsBase64ImageSourceTypeEnumBase64 BetaManagedAgentsBase64ImageSourceTypeEnum = "base64"
 )
+
+func (value BetaManagedAgentsBase64ImageSourceTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsBase64ImageSourceTypeEnumBase64,
+	)
+}
 
 func (value *BetaManagedAgentsBase64ImageSourceTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

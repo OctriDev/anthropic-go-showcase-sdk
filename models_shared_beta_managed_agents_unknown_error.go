@@ -12,7 +12,6 @@ import (
 // fallback variant; clients that don't recognize a new error code can match on `retry_status` and
 // `message` alone.
 type BetaManagedAgentsUnknownError struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsUnknownErrorTypeEnum `json:"type"`
 	// Message Human-readable error description.
 	Message string `json:"message"`
@@ -50,12 +49,18 @@ func NewBetaManagedAgentsUnknownError(fields BetaManagedAgentsUnknownError) (*Be
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsUnknownErrorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsUnknownErrorTypeEnum string
 
 const (
 	BetaManagedAgentsUnknownErrorTypeEnumUnknownError BetaManagedAgentsUnknownErrorTypeEnum = "unknown_error"
 )
+
+func (value BetaManagedAgentsUnknownErrorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsUnknownErrorTypeEnumUnknownError,
+	)
+}
 
 func (value *BetaManagedAgentsUnknownErrorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

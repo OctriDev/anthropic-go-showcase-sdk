@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsEffortXhigh Extra-high effort. Not all models accept this level.
 type BetaManagedAgentsEffortXhigh struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsEffortXhighTypeEnum `json:"type"`
 }
 
@@ -44,12 +43,18 @@ func NewBetaManagedAgentsEffortXhigh(fields BetaManagedAgentsEffortXhigh) (*Beta
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsEffortXhighTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsEffortXhighTypeEnum string
 
 const (
 	BetaManagedAgentsEffortXhighTypeEnumXhigh BetaManagedAgentsEffortXhighTypeEnum = "xhigh"
 )
+
+func (value BetaManagedAgentsEffortXhighTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsEffortXhighTypeEnumXhigh,
+	)
+}
 
 func (value *BetaManagedAgentsEffortXhighTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

@@ -9,10 +9,8 @@ import "encoding/json"
 type BetaRequestToolReferenceBlock struct {
 	// CacheControl Create a cache control breakpoint at this content block.
 	CacheControl *BetaCacheControlEphemeral `json:"cache_control,omitempty"`
-	// ToolName Required `string` value serialized in the `tool_name` wire field.
-	ToolName string `json:"tool_name"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	ToolName     string                     `json:"tool_name"`
+	Type         string                     `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }

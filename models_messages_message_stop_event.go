@@ -5,9 +5,7 @@ package sdk
 
 import "encoding/json"
 
-// MessageStopEvent Typed representation of the `MessageStopEvent` API schema.
 type MessageStopEvent struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 }
 

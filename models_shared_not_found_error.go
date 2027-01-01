@@ -5,12 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// NotFoundError Typed representation of the `NotFoundError` API schema.
 type NotFoundError struct {
-	// Message Required `string` value serialized in the `message` wire field.
 	Message string `json:"message"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type    string `json:"type"`
 }
 
 func (value *NotFoundError) UnmarshalJSON(data []byte) error {

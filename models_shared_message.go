@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// Message Typed representation of the `Message` API schema.
 type Message struct {
 	// Id Unique object identifier.
 	//
@@ -137,7 +136,6 @@ func (value *Message) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// MessageBatch Typed representation of the `MessageBatch` API schema.
 type MessageBatch struct {
 	// ArchivedAt RFC 3339 datetime string representing the time at which the Message Batch was archived and its results became unavailable.
 	ArchivedAt *string `json:"archived_at"`

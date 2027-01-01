@@ -90,7 +90,6 @@ const (
 	BetaEnvironmentScopeEnumAccount      BetaEnvironmentScopeEnum = "account"
 )
 
-// BetaEnvironmentConfig represents a union type.
 type BetaEnvironmentConfig struct {
 	BetaCloudConfig      *BetaCloudConfig
 	BetaSelfHostedConfig *BetaSelfHostedConfig
@@ -101,7 +100,6 @@ type BetaEnvironmentConfig struct {
 
 func (u *BetaEnvironmentConfig) UnmarshalJSON(data []byte) error {
 	*u = BetaEnvironmentConfig{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -123,31 +121,18 @@ func (u *BetaEnvironmentConfig) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaCloudConfig](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaCloudConfig = member
-			return nil
-		}
-		if member, err := decodeMember[BetaSelfHostedConfig](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaSelfHostedConfig = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaCloudConfig); closest.offer(member) {
+		*u = BetaEnvironmentConfig{BetaCloudConfig: member}
 	}
-	if member, err := decodeMember[BetaCloudConfig](data); err == nil && hasContent(member) {
-		u.BetaCloudConfig = member
+	if member := new(BetaSelfHostedConfig); closest.offer(member) {
+		*u = BetaEnvironmentConfig{BetaSelfHostedConfig: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaSelfHostedConfig](data); err == nil && hasContent(member) {
-		u.BetaSelfHostedConfig = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

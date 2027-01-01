@@ -29,8 +29,7 @@ type BetaServiceAccount struct {
 	// to `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the
 	// Console.
 	OrganizationRole BetaServiceAccountOrganizationRoleEnum `json:"organization_role"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type             string                                 `json:"type"`
 	// UpdatedAt When this service account was last updated.
 	UpdatedAt string `json:"updated_at"`
 	// UpdatedByActorId Tagged ID (`user_`/`svac_`) of the actor that last updated this service account.
@@ -113,8 +112,7 @@ type BetaServiceAccountTarget struct {
 	ServiceAccountId string `json:"service_account_id"`
 	// ServiceAccountName Service account's display name at read time. Ignored on writes.
 	ServiceAccountName *string `json:"service_account_name,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type               string  `json:"type"`
 	// NullFields names the fields to send as null, such as "ServiceAccountName".
 	NullFields []string `json:"-"`
 }
@@ -155,7 +153,6 @@ func NewBetaServiceAccountTarget(fields BetaServiceAccountTarget) (*BetaServiceA
 	return ConstructModel(fields)
 }
 
-// BetaServiceAccountWorkspaceMember Typed representation of the `BetaServiceAccountWorkspaceMember` API schema.
 type BetaServiceAccountWorkspaceMember struct {
 	// CreatedByActorId Tagged ID (`user_...`/`svac_...`) of the actor who created this membership.
 	CreatedByActorId *string `json:"created_by_actor_id"`
@@ -165,8 +162,7 @@ type BetaServiceAccountWorkspaceMember struct {
 	Implicit *bool `json:"implicit"`
 	// ServiceAccountId Tagged service account ID (`svac_...`).
 	ServiceAccountId string `json:"service_account_id"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type             string `json:"type"`
 	// WorkspaceId Tagged workspace ID (`wrkspc_...`).
 	WorkspaceId string `json:"workspace_id"`
 	// WorkspaceRole Role of the service account in this workspace. Service accounts cannot hold the `workspace_billing` role.
@@ -228,12 +224,10 @@ func (value *BetaServiceAccountWorkspaceMember) bindResource(state *resourceStat
 	value.resource = state
 }
 
-// BetaServiceAccountWorkspaceMemberDeleteResponse Typed representation of the `BetaServiceAccountWorkspaceMemberDeleteResponse` API schema.
 type BetaServiceAccountWorkspaceMemberDeleteResponse struct {
 	// ServiceAccountId Tagged service account ID (`svac_...`) named in the delete request. Removal is idempotent; see the endpoint description for the implicit-membership no-op.
 	ServiceAccountId string `json:"service_account_id"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type             string `json:"type"`
 	// WorkspaceId Tagged workspace ID (`wrkspc_...`) named in the delete request.
 	WorkspaceId string `json:"workspace_id"`
 
@@ -287,9 +281,7 @@ func (value *BetaServiceAccountWorkspaceMemberDeleteResponse) bindResource(state
 	value.resource = state
 }
 
-// BetaServiceAccountWorkspaceMemberListResponse Typed representation of the `BetaServiceAccountWorkspaceMemberListResponse` API schema.
 type BetaServiceAccountWorkspaceMemberListResponse struct {
-	// Data Required array value serialized in the `data` wire field.
 	Data []BetaServiceAccountWorkspaceMember `json:"data"`
 	// NextPage Opaque cursor for the next page, or null if no more results.
 	NextPage *string `json:"next_page"`

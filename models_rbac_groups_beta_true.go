@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaCreateRbacGroupParams Typed representation of the `BetaCreateRbacGroupParams` API schema.
 type BetaCreateRbacGroupParams struct {
 	// Name Name of the RBAC Group. Not uniqueness-enforced.
 	Name string `json:"name"`
@@ -41,9 +40,7 @@ func NewBetaCreateRbacGroupParams(fields BetaCreateRbacGroupParams) (*BetaCreate
 	return ConstructModel(fields)
 }
 
-// BetaRbacGroupList Typed representation of the `BetaRbacGroupList` API schema.
 type BetaRbacGroupList struct {
-	// Data Required array value serialized in the `data` wire field.
 	Data []BetaRbacGroup `json:"data"`
 	// HasMore Indicates if there are more results in the requested page direction.
 	HasMore bool `json:"has_more"`

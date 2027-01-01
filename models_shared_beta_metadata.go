@@ -3,7 +3,6 @@
 
 package sdk
 
-// BetaMetadata Typed representation of the `BetaMetadata` API schema.
 type BetaMetadata struct {
 	// UserId An external identifier for the user who is associated with the request.
 	//

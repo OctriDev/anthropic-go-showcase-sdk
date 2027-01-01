@@ -5,16 +5,13 @@ package sdk
 
 import "encoding/json"
 
-// ResponseDocumentBlock Typed representation of the `ResponseDocumentBlock` API schema.
 type ResponseDocumentBlock struct {
 	// Citations Citation configuration for the document
-	Citations *ResponseCitationsConfig `json:"citations"`
-	// Source Required API value serialized in the `source` wire field.
-	Source ResponseDocumentBlockSource `json:"source"`
+	Citations *ResponseCitationsConfig    `json:"citations"`
+	Source    ResponseDocumentBlockSource `json:"source"`
 	// Title The title of the document
 	Title *string `json:"title"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type  string  `json:"type"`
 }
 
 func (value *ResponseDocumentBlock) UnmarshalJSON(data []byte) error {
@@ -44,7 +41,6 @@ func NewResponseDocumentBlock(fields ResponseDocumentBlock) (*ResponseDocumentBl
 	return ConstructModel(fields)
 }
 
-// ResponseDocumentBlockSource represents a union type.
 type ResponseDocumentBlockSource struct {
 	Base64PDFSource *Base64PDFSource
 	PlainTextSource *PlainTextSource
@@ -55,7 +51,6 @@ type ResponseDocumentBlockSource struct {
 
 func (u *ResponseDocumentBlockSource) UnmarshalJSON(data []byte) error {
 	*u = ResponseDocumentBlockSource{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -77,31 +72,18 @@ func (u *ResponseDocumentBlockSource) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[Base64PDFSource](data); err == nil && keepsEveryKey(raw, *member) {
-			u.Base64PDFSource = member
-			return nil
-		}
-		if member, err := decodeMember[PlainTextSource](data); err == nil && keepsEveryKey(raw, *member) {
-			u.PlainTextSource = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(Base64PDFSource); closest.offer(member) {
+		*u = ResponseDocumentBlockSource{Base64PDFSource: member}
 	}
-	if member, err := decodeMember[Base64PDFSource](data); err == nil && hasContent(member) {
-		u.Base64PDFSource = member
+	if member := new(PlainTextSource); closest.offer(member) {
+		*u = ResponseDocumentBlockSource{PlainTextSource: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[PlainTextSource](data); err == nil && hasContent(member) {
-		u.PlainTextSource = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

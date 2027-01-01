@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// CompletionRequest Typed representation of the `CompletionRequest` API schema.
 type CompletionRequest struct {
 	// Model The model that will complete your prompt.
 	//
@@ -123,7 +122,6 @@ func NewCompletionRequest(fields CompletionRequest) (*CompletionRequest, error) 
 	return ConstructModel(fields)
 }
 
-// CompletionResponse Typed representation of the `CompletionResponse` API schema.
 type CompletionResponse struct {
 	// Completion The resulting completion up to and excluding the stop sequences.
 	Completion string `json:"completion"`

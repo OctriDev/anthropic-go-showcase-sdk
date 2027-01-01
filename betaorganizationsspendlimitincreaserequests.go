@@ -78,8 +78,6 @@ type DenyBetaOrganizationsSpendLimitIncreaseRequestsParams struct {
 // Parameters:
 //
 //	spendLimitIncreaseRequestId: ID of the spend limit increase request.
-//	suppressNotification: Optional `boolean` value serialized in the
-//	`suppress_notification` wire field.
 func DenyBetaOrganizationsSpendLimitIncreaseRequests(
 	ctx context.Context,
 	clientConfig ClientConfig,
@@ -148,9 +146,6 @@ type ApproveBetaOrganizationsSpendLimitIncreaseRequestsParams struct {
 //	spendLimitIncreaseRequestId: ID of the spend limit increase request.
 //	amount: New per-user spend limit as a non-negative integer decimal string
 //	(minor units).
-//	period: Optional API value serialized in the `period` wire field.
-//	suppressNotification: Optional `boolean` value serialized in the
-//	`suppress_notification` wire field.
 func ApproveBetaOrganizationsSpendLimitIncreaseRequests(
 	ctx context.Context,
 	clientConfig ClientConfig,

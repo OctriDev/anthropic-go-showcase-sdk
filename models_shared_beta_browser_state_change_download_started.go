@@ -9,8 +9,7 @@ import "encoding/json"
 type BetaBrowserStateChangeDownloadStarted struct {
 	// DownloadId The caller-assigned identifier for this download, stable across the state changes reporting it.
 	DownloadId string `json:"download_id"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type       string `json:"type"`
 	// Url The final post-redirect URL the download was served from.
 	Url string `json:"url"`
 }

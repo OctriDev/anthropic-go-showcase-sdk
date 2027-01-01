@@ -5,9 +5,7 @@ package sdk
 
 import "encoding/json"
 
-// BetaAttachedAttachment Typed representation of the `BetaAttachedAttachment` API schema.
 type BetaAttachedAttachment struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 }
 

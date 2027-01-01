@@ -10,12 +10,9 @@ import (
 
 // BetaManagedAgentsMCPServerURLDefinition URL-based MCP server connection as returned in API responses.
 type BetaManagedAgentsMCPServerURLDefinition struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsMCPServerURLDefinitionTypeEnum `json:"type"`
-	// Name Required `string` value serialized in the `name` wire field.
-	Name string `json:"name"`
-	// Url Required `string` value serialized in the `url` wire field.
-	Url string `json:"url"`
+	Name string                                          `json:"name"`
+	Url  string                                          `json:"url"`
 }
 
 func (value *BetaManagedAgentsMCPServerURLDefinition) UnmarshalJSON(data []byte) error {
@@ -50,12 +47,18 @@ func NewBetaManagedAgentsMCPServerURLDefinition(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsMCPServerURLDefinitionTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsMCPServerURLDefinitionTypeEnum string
 
 const (
 	BetaManagedAgentsMCPServerURLDefinitionTypeEnumUrl BetaManagedAgentsMCPServerURLDefinitionTypeEnum = "url"
 )
+
+func (value BetaManagedAgentsMCPServerURLDefinitionTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsMCPServerURLDefinitionTypeEnumUrl,
+	)
+}
 
 func (value *BetaManagedAgentsMCPServerURLDefinitionTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

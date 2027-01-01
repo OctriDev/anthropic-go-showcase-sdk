@@ -7,7 +7,6 @@ import "encoding/json"
 
 // BetaManagedAgentsWriteToolConfigParams Configuration override for the write tool.
 type BetaManagedAgentsWriteToolConfigParams struct {
-	// Type Optional `string` value serialized in the `type` wire field.
 	Type *string `json:"type,omitempty"`
 	// Name Must be "write".
 	Name string `json:"name"`

@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsSkillNotFoundDeploymentPausedReasonError A skill referenced by the deployment's agent no longer exists.
 type BetaManagedAgentsSkillNotFoundDeploymentPausedReasonError struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSkillNotFoundDeploymentPausedReasonErrorTypeEnum `json:"type"`
 }
 
@@ -46,12 +45,18 @@ func NewBetaManagedAgentsSkillNotFoundDeploymentPausedReasonError(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSkillNotFoundDeploymentPausedReasonErrorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSkillNotFoundDeploymentPausedReasonErrorTypeEnum string
 
 const (
 	BetaManagedAgentsSkillNotFoundDeploymentPausedReasonErrorTypeEnumSkillNotFoundError BetaManagedAgentsSkillNotFoundDeploymentPausedReasonErrorTypeEnum = "skill_not_found_error"
 )
+
+func (value BetaManagedAgentsSkillNotFoundDeploymentPausedReasonErrorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSkillNotFoundDeploymentPausedReasonErrorTypeEnumSkillNotFoundError,
+	)
+}
 
 func (value *BetaManagedAgentsSkillNotFoundDeploymentPausedReasonErrorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

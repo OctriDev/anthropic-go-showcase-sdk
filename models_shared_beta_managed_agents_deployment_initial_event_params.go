@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsDeploymentInitialEventParams represents a union type.
 type BetaManagedAgentsDeploymentInitialEventParams struct {
 	BetaManagedAgentsUserMessageEventParams       *BetaManagedAgentsUserMessageEventParams
 	BetaManagedAgentsUserDefineOutcomeEventParams *BetaManagedAgentsUserDefineOutcomeEventParams
@@ -17,7 +16,6 @@ type BetaManagedAgentsDeploymentInitialEventParams struct {
 
 func (u *BetaManagedAgentsDeploymentInitialEventParams) UnmarshalJSON(data []byte) error {
 	*u = BetaManagedAgentsDeploymentInitialEventParams{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -43,48 +41,21 @@ func (u *BetaManagedAgentsDeploymentInitialEventParams) UnmarshalJSON(data []byt
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaManagedAgentsUserMessageEventParams](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsUserMessageEventParams = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsUserDefineOutcomeEventParams](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsUserDefineOutcomeEventParams = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsSystemMessageEventParams](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsSystemMessageEventParams = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaManagedAgentsUserMessageEventParams); closest.offer(member) {
+		*u = BetaManagedAgentsDeploymentInitialEventParams{BetaManagedAgentsUserMessageEventParams: member}
 	}
-	if member, err := decodeMember[BetaManagedAgentsUserMessageEventParams](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsUserMessageEventParams = member
+	if member := new(BetaManagedAgentsUserDefineOutcomeEventParams); closest.offer(member) {
+		*u = BetaManagedAgentsDeploymentInitialEventParams{BetaManagedAgentsUserDefineOutcomeEventParams: member}
+	}
+	if member := new(BetaManagedAgentsSystemMessageEventParams); closest.offer(member) {
+		*u = BetaManagedAgentsDeploymentInitialEventParams{BetaManagedAgentsSystemMessageEventParams: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaManagedAgentsUserDefineOutcomeEventParams](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsUserDefineOutcomeEventParams = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsSystemMessageEventParams](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsSystemMessageEventParams = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

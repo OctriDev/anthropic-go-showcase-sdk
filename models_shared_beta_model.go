@@ -66,7 +66,6 @@ func NewBetaModelCapabilities(fields BetaModelCapabilities) (*BetaModelCapabilit
 	return ConstructModel(fields)
 }
 
-// BetaModelInfo Typed representation of the `BetaModelInfo` API schema.
 type BetaModelInfo struct {
 	// AllowedFallbackModels Model IDs this model accepts as `fallbacks[i].model` on the Messages API.
 	// An empty list means the `fallbacks` parameter is not supported for this model as primary.

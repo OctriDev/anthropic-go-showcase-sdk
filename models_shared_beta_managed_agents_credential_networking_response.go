@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsCredentialNetworkingResponse represents a union type.
 type BetaManagedAgentsCredentialNetworkingResponse struct {
 	BetaManagedAgentsUnrestrictedCredentialNetworkingResponse *BetaManagedAgentsUnrestrictedCredentialNetworkingResponse
 	BetaManagedAgentsLimitedCredentialNetworkingResponse      *BetaManagedAgentsLimitedCredentialNetworkingResponse
@@ -16,7 +15,6 @@ type BetaManagedAgentsCredentialNetworkingResponse struct {
 
 func (u *BetaManagedAgentsCredentialNetworkingResponse) UnmarshalJSON(data []byte) error {
 	*u = BetaManagedAgentsCredentialNetworkingResponse{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -38,49 +36,20 @@ func (u *BetaManagedAgentsCredentialNetworkingResponse) UnmarshalJSON(data []byt
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaManagedAgentsUnrestrictedCredentialNetworkingResponse](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsUnrestrictedCredentialNetworkingResponse = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsLimitedCredentialNetworkingResponse](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsLimitedCredentialNetworkingResponse = member
-			return nil
+	closest := newMemberChoice(data)
+	if member := new(BetaManagedAgentsUnrestrictedCredentialNetworkingResponse); closest.offer(member) {
+		*u = BetaManagedAgentsCredentialNetworkingResponse{
+			BetaManagedAgentsUnrestrictedCredentialNetworkingResponse: member,
 		}
 	}
-	if member, err := decodeMember[BetaManagedAgentsUnrestrictedCredentialNetworkingResponse](
-		data,
-	); err == nil && hasContent(
-		member,
-	) {
-		u.BetaManagedAgentsUnrestrictedCredentialNetworkingResponse = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
+	if member := new(BetaManagedAgentsLimitedCredentialNetworkingResponse); closest.offer(member) {
+		*u = BetaManagedAgentsCredentialNetworkingResponse{BetaManagedAgentsLimitedCredentialNetworkingResponse: member}
 	}
-	if member, err := decodeMember[BetaManagedAgentsLimitedCredentialNetworkingResponse](
-		data,
-	); err == nil && hasContent(
-		member,
-	) {
-		u.BetaManagedAgentsLimitedCredentialNetworkingResponse = member
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

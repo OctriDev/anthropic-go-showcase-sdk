@@ -76,7 +76,6 @@ func NewBetaAnalyticsProjectActivity(fields BetaAnalyticsProjectActivity) (*Beta
 
 // BetaAnalyticsProjectsResponse Response for GET /v1/organizations/analytics/apps/chat/projects.
 type BetaAnalyticsProjectsResponse struct {
-	// Data Required array value serialized in the `data` wire field.
 	Data []BetaAnalyticsProjectActivity `json:"data"`
 	// NextPage Opaque cursor for the next page, or null if no more results
 	NextPage *string `json:"next_page"`

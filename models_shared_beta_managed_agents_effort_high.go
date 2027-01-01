@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsEffortHigh High effort. Favors reasoning depth.
 type BetaManagedAgentsEffortHigh struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsEffortHighTypeEnum `json:"type"`
 }
 
@@ -44,12 +43,18 @@ func NewBetaManagedAgentsEffortHigh(fields BetaManagedAgentsEffortHigh) (*BetaMa
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsEffortHighTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsEffortHighTypeEnum string
 
 const (
 	BetaManagedAgentsEffortHighTypeEnumHigh BetaManagedAgentsEffortHighTypeEnum = "high"
 )
+
+func (value BetaManagedAgentsEffortHighTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsEffortHighTypeEnumHigh,
+	)
+}
 
 func (value *BetaManagedAgentsEffortHighTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

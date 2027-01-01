@@ -7,7 +7,6 @@ import "encoding/json"
 
 // BetaManagedAgentsOutcomeEvaluationResource Evaluation state for a single outcome defined via a `define_outcome` event.
 type BetaManagedAgentsOutcomeEvaluationResource struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsOutcomeEvaluationResourceTypeEnum `json:"type"`
 	// OutcomeId Server-generated outc_ ID for this outcome.
 	OutcomeId string `json:"outcome_id"`
@@ -62,9 +61,15 @@ func NewBetaManagedAgentsOutcomeEvaluationResource(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsOutcomeEvaluationResourceTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsOutcomeEvaluationResourceTypeEnum string
 
 const (
 	BetaManagedAgentsOutcomeEvaluationResourceTypeEnumOutcomeEvaluation BetaManagedAgentsOutcomeEvaluationResourceTypeEnum = "outcome_evaluation"
 )
+
+func (value BetaManagedAgentsOutcomeEvaluationResourceTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsOutcomeEvaluationResourceTypeEnumOutcomeEvaluation,
+	)
+}

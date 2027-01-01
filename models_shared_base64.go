@@ -5,14 +5,10 @@ package sdk
 
 import "encoding/json"
 
-// Base64ImageSource Typed representation of the `Base64ImageSource` API schema.
 type Base64ImageSource struct {
-	// Data Required `byte`-formatted value serialized in the `data` wire field.
-	Data []byte `json:"data"`
-	// MediaType Required enumerated value serialized in the `media_type` wire field.
+	Data      []byte                         `json:"data"`
 	MediaType Base64ImageSourceMediaTypeEnum `json:"media_type"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type      string                         `json:"type"`
 }
 
 func (value *Base64ImageSource) UnmarshalJSON(data []byte) error {
@@ -45,7 +41,6 @@ func NewBase64ImageSource(fields Base64ImageSource) (*Base64ImageSource, error) 
 	return ConstructModel(fields)
 }
 
-// Base64ImageSourceMediaTypeEnum Required enumerated value serialized in the `media_type` wire field.
 type Base64ImageSourceMediaTypeEnum string
 
 const (
@@ -55,14 +50,10 @@ const (
 	Base64ImageSourceMediaTypeEnumImageWebp Base64ImageSourceMediaTypeEnum = "image/webp"
 )
 
-// Base64PDFSource Typed representation of the `Base64PDFSource` API schema.
 type Base64PDFSource struct {
-	// Data Required `byte`-formatted value serialized in the `data` wire field.
-	Data []byte `json:"data"`
-	// MediaType Required `string` value serialized in the `media_type` wire field.
+	Data      []byte `json:"data"`
 	MediaType string `json:"media_type"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type      string `json:"type"`
 }
 
 func (value *Base64PDFSource) UnmarshalJSON(data []byte) error {

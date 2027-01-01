@@ -5,14 +5,10 @@ package sdk
 
 import "encoding/json"
 
-// BetaRequestToolSearchToolResultError Typed representation of the `BetaRequestToolSearchToolResultError` API schema.
 type BetaRequestToolSearchToolResultError struct {
-	// ErrorCode Required enumerated value serialized in the `error_code` wire field.
-	ErrorCode BetaToolSearchToolResultErrorCode `json:"error_code"`
-	// ErrorMessage Optional `string` value serialized in the `error_message` wire field.
-	ErrorMessage *string `json:"error_message,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	ErrorCode    BetaToolSearchToolResultErrorCode `json:"error_code"`
+	ErrorMessage *string                           `json:"error_message,omitempty"`
+	Type         string                            `json:"type"`
 	// NullFields names the fields to send as null, such as "ErrorMessage".
 	NullFields []string `json:"-"`
 }

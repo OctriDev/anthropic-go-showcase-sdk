@@ -5,12 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// MessageStartEvent Typed representation of the `MessageStartEvent` API schema.
 type MessageStartEvent struct {
-	// Message Required object value serialized in the `message` wire field.
 	Message Message `json:"message"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type    string  `json:"type"`
 }
 
 func (value *MessageStartEvent) UnmarshalJSON(data []byte) error {

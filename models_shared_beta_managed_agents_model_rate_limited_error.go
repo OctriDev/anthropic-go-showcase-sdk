@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsModelRateLimitedError The model request was rate-limited.
 type BetaManagedAgentsModelRateLimitedError struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsModelRateLimitedErrorTypeEnum `json:"type"`
 	// Message Human-readable error description.
 	Message string `json:"message"`
@@ -50,12 +49,18 @@ func NewBetaManagedAgentsModelRateLimitedError(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsModelRateLimitedErrorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsModelRateLimitedErrorTypeEnum string
 
 const (
 	BetaManagedAgentsModelRateLimitedErrorTypeEnumModelRateLimitedError BetaManagedAgentsModelRateLimitedErrorTypeEnum = "model_rate_limited_error"
 )
+
+func (value BetaManagedAgentsModelRateLimitedErrorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsModelRateLimitedErrorTypeEnumModelRateLimitedError,
+	)
+}
 
 func (value *BetaManagedAgentsModelRateLimitedErrorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

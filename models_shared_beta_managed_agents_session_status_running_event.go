@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsSessionStatusRunningEvent Indicates the session is actively running and the agent is working.
 type BetaManagedAgentsSessionStatusRunningEvent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSessionStatusRunningEventTypeEnum `json:"type"`
 	// Id Unique identifier for this event.
 	Id string `json:"id"`
@@ -50,12 +49,18 @@ func NewBetaManagedAgentsSessionStatusRunningEvent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSessionStatusRunningEventTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSessionStatusRunningEventTypeEnum string
 
 const (
 	BetaManagedAgentsSessionStatusRunningEventTypeEnumSessionStatusRunning BetaManagedAgentsSessionStatusRunningEventTypeEnum = "session.status_running"
 )
+
+func (value BetaManagedAgentsSessionStatusRunningEventTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSessionStatusRunningEventTypeEnumSessionStatusRunning,
+	)
+}
 
 func (value *BetaManagedAgentsSessionStatusRunningEventTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

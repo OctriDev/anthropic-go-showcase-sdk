@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsVaultNotFoundRunError A vault referenced by the deployment no longer exists.
 type BetaManagedAgentsVaultNotFoundRunError struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsVaultNotFoundRunErrorTypeEnum `json:"type"`
 	// Message Human-readable error description.
 	Message string `json:"message"`
@@ -48,12 +47,18 @@ func NewBetaManagedAgentsVaultNotFoundRunError(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsVaultNotFoundRunErrorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsVaultNotFoundRunErrorTypeEnum string
 
 const (
 	BetaManagedAgentsVaultNotFoundRunErrorTypeEnumVaultNotFoundError BetaManagedAgentsVaultNotFoundRunErrorTypeEnum = "vault_not_found_error"
 )
+
+func (value BetaManagedAgentsVaultNotFoundRunErrorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsVaultNotFoundRunErrorTypeEnumVaultNotFoundError,
+	)
+}
 
 func (value *BetaManagedAgentsVaultNotFoundRunErrorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

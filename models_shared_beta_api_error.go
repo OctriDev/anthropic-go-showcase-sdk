@@ -5,12 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// BetaAPIError Typed representation of the `BetaAPIError` API schema.
 type BetaAPIError struct {
-	// Message Required `string` value serialized in the `message` wire field.
 	Message string `json:"message"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type    string `json:"type"`
 }
 
 func (value *BetaAPIError) UnmarshalJSON(data []byte) error {

@@ -122,7 +122,6 @@ func NewBetaPublicEnvironmentCreateRequest(
 	return ConstructModel(fields)
 }
 
-// BetaPublicEnvironmentCreateRequestScopePresetEnum Optional enumerated value serialized in the `scope` wire field.
 type BetaPublicEnvironmentCreateRequestScopePresetEnum string
 
 const (
@@ -130,7 +129,6 @@ const (
 	BetaPublicEnvironmentCreateRequestScopePresetEnumAccount      BetaPublicEnvironmentCreateRequestScopePresetEnum = "account"
 )
 
-// BetaPublicEnvironmentCreateRequestConfig represents a union type.
 type BetaPublicEnvironmentCreateRequestConfig struct {
 	BetaCloudConfigParams      *BetaCloudConfigParams
 	BetaSelfHostedConfigParams *BetaSelfHostedConfigParams
@@ -141,7 +139,6 @@ type BetaPublicEnvironmentCreateRequestConfig struct {
 
 func (u *BetaPublicEnvironmentCreateRequestConfig) UnmarshalJSON(data []byte) error {
 	*u = BetaPublicEnvironmentCreateRequestConfig{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -163,31 +160,18 @@ func (u *BetaPublicEnvironmentCreateRequestConfig) UnmarshalJSON(data []byte) er
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaCloudConfigParams](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaCloudConfigParams = member
-			return nil
-		}
-		if member, err := decodeMember[BetaSelfHostedConfigParams](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaSelfHostedConfigParams = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaCloudConfigParams); closest.offer(member) {
+		*u = BetaPublicEnvironmentCreateRequestConfig{BetaCloudConfigParams: member}
 	}
-	if member, err := decodeMember[BetaCloudConfigParams](data); err == nil && hasContent(member) {
-		u.BetaCloudConfigParams = member
+	if member := new(BetaSelfHostedConfigParams); closest.offer(member) {
+		*u = BetaPublicEnvironmentCreateRequestConfig{BetaSelfHostedConfigParams: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaSelfHostedConfigParams](data); err == nil && hasContent(member) {
-		u.BetaSelfHostedConfigParams = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

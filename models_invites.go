@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaDeleteInviteResponse Typed representation of the `BetaDeleteInviteResponse` API schema.
 type BetaDeleteInviteResponse struct {
 	// Id ID of the Invite.
 	Id string `json:"id"`

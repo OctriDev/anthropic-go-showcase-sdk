@@ -136,11 +136,75 @@ func keepsEveryKey(raw map[string]json.RawMessage, value any) bool {
 	return carriesEveryKey(raw, value, nil)
 }
 
+// memberChoice finds the model of a union that a payload is meant for.
+type memberChoice struct {
+	data    []byte
+	raw     map[string]json.RawMessage
+	found   bool
+	exact   bool
+	known   int
+	whole   bool
+	refusal error
+}
+
+func newMemberChoice(data []byte) *memberChoice {
+	choice := &memberChoice{data: data}
+	_ = json.Unmarshal(data, &choice.raw)
+	return choice
+}
+
+// offer reads the payload into a new member of the union and reports whether
+// none before fits better. One that names every key ends the search. Of the
+// others, the one that knows the most keys is meant: a key nobody declares must
+// not decide. Where two know equally many, an open model loses nothing and goes
+// before one that would.
+func (choice *memberChoice) offer(member any) bool {
+	if choice.exact {
+		return false
+	}
+	if err := json.Unmarshal(choice.data, member); err != nil {
+		if _, refused := err.(*SdkValidationError); refused && choice.refusal == nil {
+			choice.refusal = err
+		}
+		return false
+	}
+	if !hasContent(member) {
+		return false
+	}
+	known := knownKeys(choice.raw, member)
+	exact := choice.raw != nil && namesEveryKey(choice.raw, member)
+	whole := exact || keepsEveryKey(choice.raw, member)
+	saves := known == choice.known && whole && !choice.whole
+	if !exact && choice.found && known <= choice.known && !saves {
+		return false
+	}
+	choice.found, choice.exact, choice.known, choice.whole = true, exact, known, whole
+	return true
+}
+
+// knownKeys counts the keys of the object payload raw that a member of a union
+// declares, whatever their values. A member that is a union itself knows what
+// the member it holds does.
+func knownKeys(raw map[string]json.RawMessage, value any) int {
+	model := reflect.Indirect(reflect.ValueOf(value))
+	known := 0
+	for i := 0; model.Kind() == reflect.Struct && i < model.NumField(); i++ {
+		field := model.Type().Field(i)
+		name, _, _ := strings.Cut(field.Tag.Get("json"), ",")
+		if _, sent := raw[name]; sent {
+			known++
+		} else if name == "" && field.IsExported() && field.Type.Kind() == reflect.Pointer {
+			known += knownKeys(raw, model.Field(i).Interface())
+		}
+	}
+	return known
+}
+
 // namesEveryKey is keepsEveryKey without what an open model holds beside the
 // fields it names: any payload fits there.
 func namesEveryKey(raw map[string]json.RawMessage, value any) bool {
 	var additional map[string]any
-	if model := reflect.ValueOf(value); model.Kind() == reflect.Struct {
+	if model := reflect.Indirect(reflect.ValueOf(value)); model.Kind() == reflect.Struct {
 		for _, name := range []string{"OtherProperties", "AdditionalProperties"} {
 			if field := model.FieldByName(name); additional == nil && field.IsValid() {
 				additional, _ = field.Interface().(map[string]any)
@@ -260,6 +324,15 @@ func marshalNulls(model any, names []string, nullable map[string]string) ([]byte
 		fields[key] = explicitNull
 	}
 	return json.Marshal(fields)
+}
+
+// onlyValue encodes a value whose type allows a single one, which stands in for
+// a value that was not set.
+func onlyValue[T ~string](value, only T) ([]byte, error) {
+	if value == "" {
+		value = only
+	}
+	return json.Marshal(string(value))
 }
 
 // additionalFields returns the fields of an object that a model does not name,
@@ -384,6 +457,9 @@ func scalarString(value any) string {
 	}
 	return string(encoded)
 }
+
+// userAgent names the package to the API, unless the caller names something else.
+const userAgent = "anthropic-go-showcase-sdk/" + SDKVersion
 
 // Feed consumes one chunk and returns the events it completes.
 func (d *sseDecoder) Feed(chunk []byte) []SdkStreamEvent {

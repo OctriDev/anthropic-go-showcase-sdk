@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaAzureExternalKeyConfig Typed representation of the `BetaAzureExternalKeyConfig` API schema.
 type BetaAzureExternalKeyConfig struct {
 	// ClientId Azure AD application (client) ID. Omit to use Anthropic's multitenant app. Provide only if using a single-tenant app registration in the customer's directory.
 	ClientId *string `json:"client_id,omitempty"`
@@ -13,8 +12,7 @@ type BetaAzureExternalKeyConfig struct {
 	KeyName string `json:"key_name"`
 	// TenantId Azure AD tenant ID.
 	TenantId string `json:"tenant_id"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type     string `json:"type"`
 	// VaultUri Key Vault data-plane URI — `https://{vault-name}.vault.azure.net` or `https://{hsm-name}.managedhsm.azure.net`.
 	VaultUri string `json:"vault_uri"`
 }
@@ -54,8 +52,7 @@ type BetaAzureExternalKeyConfigParams struct {
 	KeyName string `json:"key_name"`
 	// TenantId Azure AD tenant ID.
 	TenantId string `json:"tenant_id"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type     string `json:"type"`
 	// VaultUri Key Vault data-plane URI — `https://{vault-name}.vault.azure.net` or `https://{hsm-name}.managedhsm.azure.net`.
 	VaultUri string `json:"vault_uri"`
 	// NullFields names the fields to send as null, such as "ClientId".

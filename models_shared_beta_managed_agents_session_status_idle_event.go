@@ -10,14 +10,12 @@ import (
 
 // BetaManagedAgentsSessionStatusIdleEvent Indicates the agent has paused and is awaiting user input.
 type BetaManagedAgentsSessionStatusIdleEvent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSessionStatusIdleEventTypeEnum `json:"type"`
 	// Id Unique identifier for this event.
 	Id string `json:"id"`
 	// ProcessedAt Timestamp of status change.
-	ProcessedAt string `json:"processed_at"`
-	// StopReason Required object value serialized in the `stop_reason` wire field.
-	StopReason BetaManagedAgentsSessionStatusIdleEventStopReason `json:"stop_reason"`
+	ProcessedAt string                                            `json:"processed_at"`
+	StopReason  BetaManagedAgentsSessionStatusIdleEventStopReason `json:"stop_reason"`
 }
 
 func (value *BetaManagedAgentsSessionStatusIdleEvent) UnmarshalJSON(data []byte) error {
@@ -52,12 +50,18 @@ func NewBetaManagedAgentsSessionStatusIdleEvent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSessionStatusIdleEventTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSessionStatusIdleEventTypeEnum string
 
 const (
 	BetaManagedAgentsSessionStatusIdleEventTypeEnumSessionStatusIdle BetaManagedAgentsSessionStatusIdleEventTypeEnum = "session.status_idle"
 )
+
+func (value BetaManagedAgentsSessionStatusIdleEventTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSessionStatusIdleEventTypeEnumSessionStatusIdle,
+	)
+}
 
 func (value *BetaManagedAgentsSessionStatusIdleEventTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

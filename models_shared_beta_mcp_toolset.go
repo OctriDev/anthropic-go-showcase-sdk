@@ -18,8 +18,7 @@ type BetaMCPToolset struct {
 	DefaultConfig *BetaMCPToolDefaultConfig `json:"default_config,omitempty"`
 	// McpServerName Name of the MCP server to configure tools for
 	McpServerName string `json:"mcp_server_name"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type          string `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }

@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsApiActor Attribution for a write made directly via the public API (outside of any session).
 type BetaManagedAgentsApiActor struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsApiActorTypeEnum `json:"type"`
 	// ApiKeyId ID of the API key that performed the write. This identifies the key, not the secret.
 	ApiKeyId string `json:"api_key_id"`
@@ -49,12 +48,18 @@ func NewBetaManagedAgentsApiActor(fields BetaManagedAgentsApiActor) (*BetaManage
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsApiActorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsApiActorTypeEnum string
 
 const (
 	BetaManagedAgentsApiActorTypeEnumApiActor BetaManagedAgentsApiActorTypeEnum = "api_actor"
 )
+
+func (value BetaManagedAgentsApiActorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsApiActorTypeEnumApiActor,
+	)
+}
 
 func (value *BetaManagedAgentsApiActorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

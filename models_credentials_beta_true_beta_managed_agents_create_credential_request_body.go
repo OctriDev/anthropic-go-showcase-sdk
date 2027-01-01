@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsCreateCredentialRequestBody Typed representation of the `BetaManagedAgentsCreateCredentialRequestBody` API schema.
 type BetaManagedAgentsCreateCredentialRequestBody struct {
 	// Auth Authentication configuration for the credential.
 	Auth BetaManagedAgentsCredentialCreateAuth `json:"auth"`

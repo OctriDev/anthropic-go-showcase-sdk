@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaDeleteUserResponse Typed representation of the `BetaDeleteUserResponse` API schema.
 type BetaDeleteUserResponse struct {
 	// Id ID of the User.
 	Id string `json:"id"`
@@ -62,7 +61,6 @@ func (value *BetaDeleteUserResponse) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// BetaUpdateUserParams Typed representation of the `BetaUpdateUserParams` API schema.
 type BetaUpdateUserParams struct {
 	// Role New role for the User.
 	//

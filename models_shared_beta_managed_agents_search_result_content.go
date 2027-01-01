@@ -7,7 +7,6 @@ import "encoding/json"
 
 // BetaManagedAgentsSearchResultContent Text content within a search result.
 type BetaManagedAgentsSearchResultContent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSearchResultContentTypeEnum `json:"type"`
 	// Text The text content.
 	Text string `json:"text"`
@@ -45,9 +44,15 @@ func NewBetaManagedAgentsSearchResultContent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSearchResultContentTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSearchResultContentTypeEnum string
 
 const (
 	BetaManagedAgentsSearchResultContentTypeEnumText BetaManagedAgentsSearchResultContentTypeEnum = "text"
 )
+
+func (value BetaManagedAgentsSearchResultContentTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSearchResultContentTypeEnumText,
+	)
+}

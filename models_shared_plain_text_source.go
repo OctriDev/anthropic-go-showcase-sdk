@@ -5,14 +5,10 @@ package sdk
 
 import "encoding/json"
 
-// PlainTextSource Typed representation of the `PlainTextSource` API schema.
 type PlainTextSource struct {
-	// Data Required `string` value serialized in the `data` wire field.
-	Data string `json:"data"`
-	// MediaType Required `string` value serialized in the `media_type` wire field.
+	Data      string `json:"data"`
 	MediaType string `json:"media_type"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type      string `json:"type"`
 }
 
 func (value *PlainTextSource) UnmarshalJSON(data []byte) error {

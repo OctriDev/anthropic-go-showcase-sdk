@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsFileNotFoundRunError A file resource referenced by the deployment no longer exists.
 type BetaManagedAgentsFileNotFoundRunError struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsFileNotFoundRunErrorTypeEnum `json:"type"`
 	// Message Human-readable error description.
 	Message string `json:"message"`
@@ -48,12 +47,18 @@ func NewBetaManagedAgentsFileNotFoundRunError(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsFileNotFoundRunErrorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsFileNotFoundRunErrorTypeEnum string
 
 const (
 	BetaManagedAgentsFileNotFoundRunErrorTypeEnumFileNotFoundError BetaManagedAgentsFileNotFoundRunErrorTypeEnum = "file_not_found_error"
 )
+
+func (value BetaManagedAgentsFileNotFoundRunErrorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsFileNotFoundRunErrorTypeEnumFileNotFoundError,
+	)
+}
 
 func (value *BetaManagedAgentsFileNotFoundRunErrorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

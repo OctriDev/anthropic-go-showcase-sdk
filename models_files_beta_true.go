@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaFileListResponse Typed representation of the `BetaFileListResponse` API schema.
 type BetaFileListResponse struct {
 	// Data List of file metadata objects.
 	Data []BetaFileMetadataSchema `json:"data"`

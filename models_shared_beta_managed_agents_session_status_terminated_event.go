@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsSessionStatusTerminatedEvent Indicates the session has terminated, either due to an error or completion.
 type BetaManagedAgentsSessionStatusTerminatedEvent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSessionStatusTerminatedEventTypeEnum `json:"type"`
 	// Id Unique identifier for this event.
 	Id string `json:"id"`
@@ -50,12 +49,18 @@ func NewBetaManagedAgentsSessionStatusTerminatedEvent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSessionStatusTerminatedEventTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSessionStatusTerminatedEventTypeEnum string
 
 const (
 	BetaManagedAgentsSessionStatusTerminatedEventTypeEnumSessionStatusTerminated BetaManagedAgentsSessionStatusTerminatedEventTypeEnum = "session.status_terminated"
 )
+
+func (value BetaManagedAgentsSessionStatusTerminatedEventTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSessionStatusTerminatedEventTypeEnumSessionStatusTerminated,
+	)
+}
 
 func (value *BetaManagedAgentsSessionStatusTerminatedEventTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

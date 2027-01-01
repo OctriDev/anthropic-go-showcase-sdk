@@ -7,7 +7,6 @@ import "encoding/json"
 
 // BetaManagedAgentsGrepToolConfigParams Configuration override for the grep tool.
 type BetaManagedAgentsGrepToolConfigParams struct {
-	// Type Optional `string` value serialized in the `type` wire field.
 	Type *string `json:"type,omitempty"`
 	// Name Must be "grep".
 	Name string `json:"name"`

@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaResponseClearThinking20251015Edit Typed representation of the `BetaResponseClearThinking20251015Edit` API schema.
 type BetaResponseClearThinking20251015Edit struct {
 	// ClearedInputTokens Number of input tokens cleared by this edit.
 	ClearedInputTokens int64 `json:"cleared_input_tokens"`
@@ -64,7 +63,6 @@ func NewBetaResponseClearThinking20251015Edit(
 	return ConstructModel(fields)
 }
 
-// BetaResponseClearToolUses20250919Edit Typed representation of the `BetaResponseClearToolUses20250919Edit` API schema.
 type BetaResponseClearToolUses20250919Edit struct {
 	// ClearedInputTokens Number of input tokens cleared by this edit.
 	ClearedInputTokens int64 `json:"cleared_input_tokens"`

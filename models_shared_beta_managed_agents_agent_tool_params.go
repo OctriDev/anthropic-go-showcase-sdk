@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsAgentToolParams represents a union type.
 type BetaManagedAgentsAgentToolParams struct {
 	BetaManagedAgentsAgentToolset20260401Params *BetaManagedAgentsAgentToolset20260401Params
 	BetaManagedAgentsMCPToolsetParams           *BetaManagedAgentsMCPToolsetParams
@@ -17,7 +16,6 @@ type BetaManagedAgentsAgentToolParams struct {
 
 func (u *BetaManagedAgentsAgentToolParams) UnmarshalJSON(data []byte) error {
 	*u = BetaManagedAgentsAgentToolParams{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -43,44 +41,21 @@ func (u *BetaManagedAgentsAgentToolParams) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaManagedAgentsAgentToolset20260401Params](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsAgentToolset20260401Params = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsMCPToolsetParams](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsMCPToolsetParams = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsCustomToolParams](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsCustomToolParams = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaManagedAgentsAgentToolset20260401Params); closest.offer(member) {
+		*u = BetaManagedAgentsAgentToolParams{BetaManagedAgentsAgentToolset20260401Params: member}
 	}
-	if member, err := decodeMember[BetaManagedAgentsAgentToolset20260401Params](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsAgentToolset20260401Params = member
+	if member := new(BetaManagedAgentsMCPToolsetParams); closest.offer(member) {
+		*u = BetaManagedAgentsAgentToolParams{BetaManagedAgentsMCPToolsetParams: member}
+	}
+	if member := new(BetaManagedAgentsCustomToolParams); closest.offer(member) {
+		*u = BetaManagedAgentsAgentToolParams{BetaManagedAgentsCustomToolParams: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaManagedAgentsMCPToolsetParams](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsMCPToolsetParams = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsCustomToolParams](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsCustomToolParams = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

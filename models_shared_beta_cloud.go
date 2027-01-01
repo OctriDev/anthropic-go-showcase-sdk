@@ -93,7 +93,6 @@ func NewBetaCloudConfigParams(fields BetaCloudConfigParams) (*BetaCloudConfigPar
 	return ConstructModel(fields)
 }
 
-// BetaCloudConfigNetworking represents a union type.
 type BetaCloudConfigNetworking struct {
 	BetaUnrestrictedNetwork *BetaUnrestrictedNetwork
 	BetaLimitedNetwork      *BetaLimitedNetwork
@@ -104,7 +103,6 @@ type BetaCloudConfigNetworking struct {
 
 func (u *BetaCloudConfigNetworking) UnmarshalJSON(data []byte) error {
 	*u = BetaCloudConfigNetworking{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -126,31 +124,18 @@ func (u *BetaCloudConfigNetworking) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaUnrestrictedNetwork](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaUnrestrictedNetwork = member
-			return nil
-		}
-		if member, err := decodeMember[BetaLimitedNetwork](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaLimitedNetwork = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaUnrestrictedNetwork); closest.offer(member) {
+		*u = BetaCloudConfigNetworking{BetaUnrestrictedNetwork: member}
 	}
-	if member, err := decodeMember[BetaUnrestrictedNetwork](data); err == nil && hasContent(member) {
-		u.BetaUnrestrictedNetwork = member
+	if member := new(BetaLimitedNetwork); closest.offer(member) {
+		*u = BetaCloudConfigNetworking{BetaLimitedNetwork: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaLimitedNetwork](data); err == nil && hasContent(member) {
-		u.BetaLimitedNetwork = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil
@@ -183,7 +168,6 @@ func UnmarshalBetaCloudConfigNetworking(v any) BetaCloudConfigNetworking {
 	return result
 }
 
-// BetaCloudConfigParamsNetworking represents a union type.
 type BetaCloudConfigParamsNetworking struct {
 	BetaUnrestrictedNetwork  *BetaUnrestrictedNetwork
 	BetaLimitedNetworkParams *BetaLimitedNetworkParams
@@ -194,7 +178,6 @@ type BetaCloudConfigParamsNetworking struct {
 
 func (u *BetaCloudConfigParamsNetworking) UnmarshalJSON(data []byte) error {
 	*u = BetaCloudConfigParamsNetworking{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -216,31 +199,18 @@ func (u *BetaCloudConfigParamsNetworking) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaUnrestrictedNetwork](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaUnrestrictedNetwork = member
-			return nil
-		}
-		if member, err := decodeMember[BetaLimitedNetworkParams](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaLimitedNetworkParams = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaUnrestrictedNetwork); closest.offer(member) {
+		*u = BetaCloudConfigParamsNetworking{BetaUnrestrictedNetwork: member}
 	}
-	if member, err := decodeMember[BetaUnrestrictedNetwork](data); err == nil && hasContent(member) {
-		u.BetaUnrestrictedNetwork = member
+	if member := new(BetaLimitedNetworkParams); closest.offer(member) {
+		*u = BetaCloudConfigParamsNetworking{BetaLimitedNetworkParams: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaLimitedNetworkParams](data); err == nil && hasContent(member) {
-		u.BetaLimitedNetworkParams = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

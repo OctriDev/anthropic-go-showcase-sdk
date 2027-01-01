@@ -5,12 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// APIError Typed representation of the `APIError` API schema.
 type APIError struct {
-	// Message Required `string` value serialized in the `message` wire field.
 	Message string `json:"message"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type    string `json:"type"`
 }
 
 func (value *APIError) UnmarshalJSON(data []byte) error {

@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsSessionMultiagentCoordinator Resolved coordinator topology with full agent definitions for each roster member.
 type BetaManagedAgentsSessionMultiagentCoordinator struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSessionMultiagentCoordinatorTypeEnum `json:"type"`
 	// Agents Full `agent` definitions the coordinator may spawn as session threads.
 	Agents []BetaManagedAgentsSessionRosterEntry `json:"agents"`
@@ -48,12 +47,18 @@ func NewBetaManagedAgentsSessionMultiagentCoordinator(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSessionMultiagentCoordinatorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSessionMultiagentCoordinatorTypeEnum string
 
 const (
 	BetaManagedAgentsSessionMultiagentCoordinatorTypeEnumCoordinator BetaManagedAgentsSessionMultiagentCoordinatorTypeEnum = "coordinator"
 )
+
+func (value BetaManagedAgentsSessionMultiagentCoordinatorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSessionMultiagentCoordinatorTypeEnumCoordinator,
+	)
+}
 
 func (value *BetaManagedAgentsSessionMultiagentCoordinatorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

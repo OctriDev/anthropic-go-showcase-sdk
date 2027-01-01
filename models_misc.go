@@ -3,7 +3,6 @@
 
 package sdk
 
-// ErrorType Typed representation of the `ErrorType` API schema.
 type ErrorType string
 
 const (

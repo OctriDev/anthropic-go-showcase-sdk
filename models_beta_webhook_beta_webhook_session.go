@@ -5,16 +5,12 @@ package sdk
 
 import "encoding/json"
 
-// BetaWebhookSessionArchivedEventData Typed representation of the `BetaWebhookSessionArchivedEventData` API schema.
 type BetaWebhookSessionArchivedEventData struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 	// Id ID of the session that triggered the event.
-	Id string `json:"id"`
-	// OrganizationId Required `string` value serialized in the `organization_id` wire field.
+	Id             string `json:"id"`
 	OrganizationId string `json:"organization_id"`
-	// WorkspaceId Required `string` value serialized in the `workspace_id` wire field.
-	WorkspaceId string `json:"workspace_id"`
+	WorkspaceId    string `json:"workspace_id"`
 }
 
 func (value *BetaWebhookSessionArchivedEventData) UnmarshalJSON(data []byte) error {
@@ -46,16 +42,12 @@ func NewBetaWebhookSessionArchivedEventData(
 	return ConstructModel(fields)
 }
 
-// BetaWebhookSessionBudgetReachedEventData Typed representation of the `BetaWebhookSessionBudgetReachedEventData` API schema.
 type BetaWebhookSessionBudgetReachedEventData struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 	// Id ID of the session that triggered the event.
-	Id string `json:"id"`
-	// OrganizationId Required `string` value serialized in the `organization_id` wire field.
+	Id             string `json:"id"`
 	OrganizationId string `json:"organization_id"`
-	// WorkspaceId Required `string` value serialized in the `workspace_id` wire field.
-	WorkspaceId string `json:"workspace_id"`
+	WorkspaceId    string `json:"workspace_id"`
 }
 
 func (value *BetaWebhookSessionBudgetReachedEventData) UnmarshalJSON(data []byte) error {
@@ -87,16 +79,12 @@ func NewBetaWebhookSessionBudgetReachedEventData(
 	return ConstructModel(fields)
 }
 
-// BetaWebhookSessionCreatedEventData Typed representation of the `BetaWebhookSessionCreatedEventData` API schema.
 type BetaWebhookSessionCreatedEventData struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 	// Id ID of the session that triggered the event.
-	Id string `json:"id"`
-	// OrganizationId Required `string` value serialized in the `organization_id` wire field.
+	Id             string `json:"id"`
 	OrganizationId string `json:"organization_id"`
-	// WorkspaceId Required `string` value serialized in the `workspace_id` wire field.
-	WorkspaceId string `json:"workspace_id"`
+	WorkspaceId    string `json:"workspace_id"`
 }
 
 func (value *BetaWebhookSessionCreatedEventData) UnmarshalJSON(data []byte) error {
@@ -128,16 +116,12 @@ func NewBetaWebhookSessionCreatedEventData(
 	return ConstructModel(fields)
 }
 
-// BetaWebhookSessionDeletedEventData Typed representation of the `BetaWebhookSessionDeletedEventData` API schema.
 type BetaWebhookSessionDeletedEventData struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 	// Id ID of the session that triggered the event.
-	Id string `json:"id"`
-	// OrganizationId Required `string` value serialized in the `organization_id` wire field.
+	Id             string `json:"id"`
 	OrganizationId string `json:"organization_id"`
-	// WorkspaceId Required `string` value serialized in the `workspace_id` wire field.
-	WorkspaceId string `json:"workspace_id"`
+	WorkspaceId    string `json:"workspace_id"`
 }
 
 func (value *BetaWebhookSessionDeletedEventData) UnmarshalJSON(data []byte) error {
@@ -169,16 +153,12 @@ func NewBetaWebhookSessionDeletedEventData(
 	return ConstructModel(fields)
 }
 
-// BetaWebhookSessionIdledEventData Typed representation of the `BetaWebhookSessionIdledEventData` API schema.
 type BetaWebhookSessionIdledEventData struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 	// Id ID of the session that triggered the event.
-	Id string `json:"id"`
-	// OrganizationId Required `string` value serialized in the `organization_id` wire field.
+	Id             string `json:"id"`
 	OrganizationId string `json:"organization_id"`
-	// WorkspaceId Required `string` value serialized in the `workspace_id` wire field.
-	WorkspaceId string `json:"workspace_id"`
+	WorkspaceId    string `json:"workspace_id"`
 }
 
 func (value *BetaWebhookSessionIdledEventData) UnmarshalJSON(data []byte) error {
@@ -210,16 +190,12 @@ func NewBetaWebhookSessionIdledEventData(
 	return ConstructModel(fields)
 }
 
-// BetaWebhookSessionOutcomeEvaluationEndedEventData Typed representation of the `BetaWebhookSessionOutcomeEvaluationEndedEventData` API schema.
 type BetaWebhookSessionOutcomeEvaluationEndedEventData struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 	// Id ID of the session that triggered the event.
-	Id string `json:"id"`
-	// OrganizationId Required `string` value serialized in the `organization_id` wire field.
+	Id             string `json:"id"`
 	OrganizationId string `json:"organization_id"`
-	// WorkspaceId Required `string` value serialized in the `workspace_id` wire field.
-	WorkspaceId string `json:"workspace_id"`
+	WorkspaceId    string `json:"workspace_id"`
 }
 
 func (value *BetaWebhookSessionOutcomeEvaluationEndedEventData) UnmarshalJSON(data []byte) error {
@@ -251,16 +227,12 @@ func NewBetaWebhookSessionOutcomeEvaluationEndedEventData(
 	return ConstructModel(fields)
 }
 
-// BetaWebhookSessionPendingEventData Typed representation of the `BetaWebhookSessionPendingEventData` API schema.
 type BetaWebhookSessionPendingEventData struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 	// Id ID of the session that triggered the event.
-	Id string `json:"id"`
-	// OrganizationId Required `string` value serialized in the `organization_id` wire field.
+	Id             string `json:"id"`
 	OrganizationId string `json:"organization_id"`
-	// WorkspaceId Required `string` value serialized in the `workspace_id` wire field.
-	WorkspaceId string `json:"workspace_id"`
+	WorkspaceId    string `json:"workspace_id"`
 }
 
 func (value *BetaWebhookSessionPendingEventData) UnmarshalJSON(data []byte) error {
@@ -292,16 +264,12 @@ func NewBetaWebhookSessionPendingEventData(
 	return ConstructModel(fields)
 }
 
-// BetaWebhookSessionRequiresActionEventData Typed representation of the `BetaWebhookSessionRequiresActionEventData` API schema.
 type BetaWebhookSessionRequiresActionEventData struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 	// Id ID of the session that triggered the event.
-	Id string `json:"id"`
-	// OrganizationId Required `string` value serialized in the `organization_id` wire field.
+	Id             string `json:"id"`
 	OrganizationId string `json:"organization_id"`
-	// WorkspaceId Required `string` value serialized in the `workspace_id` wire field.
-	WorkspaceId string `json:"workspace_id"`
+	WorkspaceId    string `json:"workspace_id"`
 }
 
 func (value *BetaWebhookSessionRequiresActionEventData) UnmarshalJSON(data []byte) error {
@@ -333,16 +301,12 @@ func NewBetaWebhookSessionRequiresActionEventData(
 	return ConstructModel(fields)
 }
 
-// BetaWebhookSessionRunningEventData Typed representation of the `BetaWebhookSessionRunningEventData` API schema.
 type BetaWebhookSessionRunningEventData struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 	// Id ID of the session that triggered the event.
-	Id string `json:"id"`
-	// OrganizationId Required `string` value serialized in the `organization_id` wire field.
+	Id             string `json:"id"`
 	OrganizationId string `json:"organization_id"`
-	// WorkspaceId Required `string` value serialized in the `workspace_id` wire field.
-	WorkspaceId string `json:"workspace_id"`
+	WorkspaceId    string `json:"workspace_id"`
 }
 
 func (value *BetaWebhookSessionRunningEventData) UnmarshalJSON(data []byte) error {
@@ -374,16 +338,12 @@ func NewBetaWebhookSessionRunningEventData(
 	return ConstructModel(fields)
 }
 
-// BetaWebhookSessionStatusIdledEventData Typed representation of the `BetaWebhookSessionStatusIdledEventData` API schema.
 type BetaWebhookSessionStatusIdledEventData struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 	// Id ID of the session that triggered the event.
-	Id string `json:"id"`
-	// OrganizationId Required `string` value serialized in the `organization_id` wire field.
+	Id             string `json:"id"`
 	OrganizationId string `json:"organization_id"`
-	// WorkspaceId Required `string` value serialized in the `workspace_id` wire field.
-	WorkspaceId string `json:"workspace_id"`
+	WorkspaceId    string `json:"workspace_id"`
 }
 
 func (value *BetaWebhookSessionStatusIdledEventData) UnmarshalJSON(data []byte) error {
@@ -415,16 +375,12 @@ func NewBetaWebhookSessionStatusIdledEventData(
 	return ConstructModel(fields)
 }
 
-// BetaWebhookSessionStatusRescheduledEventData Typed representation of the `BetaWebhookSessionStatusRescheduledEventData` API schema.
 type BetaWebhookSessionStatusRescheduledEventData struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 	// Id ID of the session that triggered the event.
-	Id string `json:"id"`
-	// OrganizationId Required `string` value serialized in the `organization_id` wire field.
+	Id             string `json:"id"`
 	OrganizationId string `json:"organization_id"`
-	// WorkspaceId Required `string` value serialized in the `workspace_id` wire field.
-	WorkspaceId string `json:"workspace_id"`
+	WorkspaceId    string `json:"workspace_id"`
 }
 
 func (value *BetaWebhookSessionStatusRescheduledEventData) UnmarshalJSON(data []byte) error {
@@ -456,16 +412,12 @@ func NewBetaWebhookSessionStatusRescheduledEventData(
 	return ConstructModel(fields)
 }
 
-// BetaWebhookSessionStatusRunStartedEventData Typed representation of the `BetaWebhookSessionStatusRunStartedEventData` API schema.
 type BetaWebhookSessionStatusRunStartedEventData struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 	// Id ID of the session that triggered the event.
-	Id string `json:"id"`
-	// OrganizationId Required `string` value serialized in the `organization_id` wire field.
+	Id             string `json:"id"`
 	OrganizationId string `json:"organization_id"`
-	// WorkspaceId Required `string` value serialized in the `workspace_id` wire field.
-	WorkspaceId string `json:"workspace_id"`
+	WorkspaceId    string `json:"workspace_id"`
 }
 
 func (value *BetaWebhookSessionStatusRunStartedEventData) UnmarshalJSON(data []byte) error {
@@ -497,16 +449,12 @@ func NewBetaWebhookSessionStatusRunStartedEventData(
 	return ConstructModel(fields)
 }
 
-// BetaWebhookSessionStatusTerminatedEventData Typed representation of the `BetaWebhookSessionStatusTerminatedEventData` API schema.
 type BetaWebhookSessionStatusTerminatedEventData struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 	// Id ID of the session that triggered the event.
-	Id string `json:"id"`
-	// OrganizationId Required `string` value serialized in the `organization_id` wire field.
+	Id             string `json:"id"`
 	OrganizationId string `json:"organization_id"`
-	// WorkspaceId Required `string` value serialized in the `workspace_id` wire field.
-	WorkspaceId string `json:"workspace_id"`
+	WorkspaceId    string `json:"workspace_id"`
 }
 
 func (value *BetaWebhookSessionStatusTerminatedEventData) UnmarshalJSON(data []byte) error {
@@ -538,16 +486,12 @@ func NewBetaWebhookSessionStatusTerminatedEventData(
 	return ConstructModel(fields)
 }
 
-// BetaWebhookSessionThreadCreatedEventData Typed representation of the `BetaWebhookSessionThreadCreatedEventData` API schema.
 type BetaWebhookSessionThreadCreatedEventData struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 	// Id ID of the session that triggered the event.
-	Id string `json:"id"`
-	// OrganizationId Required `string` value serialized in the `organization_id` wire field.
+	Id             string `json:"id"`
 	OrganizationId string `json:"organization_id"`
-	// WorkspaceId Required `string` value serialized in the `workspace_id` wire field.
-	WorkspaceId string `json:"workspace_id"`
+	WorkspaceId    string `json:"workspace_id"`
 	// SessionThreadId ID of the session thread this event refers to.
 	SessionThreadId string `json:"session_thread_id"`
 }
@@ -587,16 +531,12 @@ func NewBetaWebhookSessionThreadCreatedEventData(
 	return ConstructModel(fields)
 }
 
-// BetaWebhookSessionThreadIdledEventData Typed representation of the `BetaWebhookSessionThreadIdledEventData` API schema.
 type BetaWebhookSessionThreadIdledEventData struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 	// Id ID of the session that triggered the event.
-	Id string `json:"id"`
-	// OrganizationId Required `string` value serialized in the `organization_id` wire field.
+	Id             string `json:"id"`
 	OrganizationId string `json:"organization_id"`
-	// WorkspaceId Required `string` value serialized in the `workspace_id` wire field.
-	WorkspaceId string `json:"workspace_id"`
+	WorkspaceId    string `json:"workspace_id"`
 	// SessionThreadId ID of the session thread this event refers to.
 	SessionThreadId string `json:"session_thread_id"`
 }
@@ -636,16 +576,12 @@ func NewBetaWebhookSessionThreadIdledEventData(
 	return ConstructModel(fields)
 }
 
-// BetaWebhookSessionThreadTerminatedEventData Typed representation of the `BetaWebhookSessionThreadTerminatedEventData` API schema.
 type BetaWebhookSessionThreadTerminatedEventData struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 	// Id ID of the session that triggered the event.
-	Id string `json:"id"`
-	// OrganizationId Required `string` value serialized in the `organization_id` wire field.
+	Id             string `json:"id"`
 	OrganizationId string `json:"organization_id"`
-	// WorkspaceId Required `string` value serialized in the `workspace_id` wire field.
-	WorkspaceId string `json:"workspace_id"`
+	WorkspaceId    string `json:"workspace_id"`
 	// SessionThreadId ID of the session thread this event refers to.
 	SessionThreadId string `json:"session_thread_id"`
 }
@@ -685,16 +621,12 @@ func NewBetaWebhookSessionThreadTerminatedEventData(
 	return ConstructModel(fields)
 }
 
-// BetaWebhookSessionUpdatedEventData Typed representation of the `BetaWebhookSessionUpdatedEventData` API schema.
 type BetaWebhookSessionUpdatedEventData struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 	// Id ID of the session that triggered the event.
-	Id string `json:"id"`
-	// OrganizationId Required `string` value serialized in the `organization_id` wire field.
+	Id             string `json:"id"`
 	OrganizationId string `json:"organization_id"`
-	// WorkspaceId Required `string` value serialized in the `workspace_id` wire field.
-	WorkspaceId string `json:"workspace_id"`
+	WorkspaceId    string `json:"workspace_id"`
 }
 
 func (value *BetaWebhookSessionUpdatedEventData) UnmarshalJSON(data []byte) error {

@@ -70,7 +70,6 @@ func NewBetaThinkingCapability(fields BetaThinkingCapability) (*BetaThinkingCapa
 	return ConstructModel(fields)
 }
 
-// BetaThinkingConfigAdaptive Typed representation of the `BetaThinkingConfigAdaptive` API schema.
 type BetaThinkingConfigAdaptive struct {
 	// BlockBinding Controls for block binding: what happens when a thinking block this request sends
 	// back fails the conversation check. `null`, absent or an empty object means every default.
@@ -79,8 +78,7 @@ type BetaThinkingConfigAdaptive struct {
 	// is returned normally. When set to `omitted`, thinking content is redacted but a signature is
 	// returned for multi-turn continuity. Defaults to `summarized`.
 	Display *BetaThinkingDisplayMode `json:"display,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type    string                   `json:"type"`
 	// NullFields names the fields to send as null, such as "BlockBinding".
 	NullFields []string `json:"-"`
 }
@@ -121,9 +119,7 @@ func NewBetaThinkingConfigAdaptive(fields BetaThinkingConfigAdaptive) (*BetaThin
 	return ConstructModel(fields)
 }
 
-// BetaThinkingConfigDisabled Typed representation of the `BetaThinkingConfigDisabled` API schema.
 type BetaThinkingConfigDisabled struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 }
 
@@ -154,7 +150,6 @@ func NewBetaThinkingConfigDisabled(fields BetaThinkingConfigDisabled) (*BetaThin
 	return ConstructModel(fields)
 }
 
-// BetaThinkingConfigEnabled Typed representation of the `BetaThinkingConfigEnabled` API schema.
 type BetaThinkingConfigEnabled struct {
 	// BlockBinding Controls for block binding: what happens when a thinking block this request sends
 	// back fails the conversation check. `null`, absent or an empty object means every default.
@@ -170,8 +165,7 @@ type BetaThinkingConfigEnabled struct {
 	// is returned normally. When set to `omitted`, thinking content is redacted but a signature is
 	// returned for multi-turn continuity. Defaults to `summarized`.
 	Display *BetaThinkingDisplayMode `json:"display,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type    string                   `json:"type"`
 	// NullFields names the fields to send as null, such as "BlockBinding".
 	NullFields []string `json:"-"`
 }
@@ -215,7 +209,6 @@ func NewBetaThinkingConfigEnabled(fields BetaThinkingConfigEnabled) (*BetaThinki
 	return ConstructModel(fields)
 }
 
-// BetaThinkingDisplayMode Typed representation of the `BetaThinkingDisplayMode` API schema.
 type BetaThinkingDisplayMode string
 
 const (
@@ -224,7 +217,6 @@ const (
 	BetaThinkingDisplayModeUpdates    BetaThinkingDisplayMode = "updates"
 )
 
-// BetaThinkingDroppedInputTransformation Typed representation of the `BetaThinkingDroppedInputTransformation` API schema.
 type BetaThinkingDroppedInputTransformation struct {
 	// Path Where the removed block was in your request, as `messages.{i}.content.{j}`:
 	// `i` indexes the `messages` array you sent and `j` that message's `content`
@@ -311,12 +303,9 @@ const (
 	BetaThinkingPrefixMismatchBehaviorDropBlock BetaThinkingPrefixMismatchBehavior = "drop_block"
 )
 
-// BetaThinkingTurns Typed representation of the `BetaThinkingTurns` API schema.
 type BetaThinkingTurns struct {
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
-	// Value Required `integer` value serialized in the `value` wire field.
-	Value int64 `json:"value"`
+	Type  string `json:"type"`
+	Value int64  `json:"value"`
 }
 
 func (value *BetaThinkingTurns) UnmarshalJSON(data []byte) error {
@@ -384,7 +373,6 @@ func NewBetaThinkingTypes(fields BetaThinkingTypes) (*BetaThinkingTypes, error) 
 	return ConstructModel(fields)
 }
 
-// BetaThinkingConfigParam represents a union type.
 type BetaThinkingConfigParam struct {
 	BetaThinkingConfigEnabled  *BetaThinkingConfigEnabled
 	BetaThinkingConfigDisabled *BetaThinkingConfigDisabled
@@ -396,7 +384,6 @@ type BetaThinkingConfigParam struct {
 
 func (u *BetaThinkingConfigParam) UnmarshalJSON(data []byte) error {
 	*u = BetaThinkingConfigParam{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -422,41 +409,21 @@ func (u *BetaThinkingConfigParam) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaThinkingConfigEnabled](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaThinkingConfigEnabled = member
-			return nil
-		}
-		if member, err := decodeMember[BetaThinkingConfigDisabled](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaThinkingConfigDisabled = member
-			return nil
-		}
-		if member, err := decodeMember[BetaThinkingConfigAdaptive](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaThinkingConfigAdaptive = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaThinkingConfigEnabled); closest.offer(member) {
+		*u = BetaThinkingConfigParam{BetaThinkingConfigEnabled: member}
 	}
-	if member, err := decodeMember[BetaThinkingConfigEnabled](data); err == nil && hasContent(member) {
-		u.BetaThinkingConfigEnabled = member
+	if member := new(BetaThinkingConfigDisabled); closest.offer(member) {
+		*u = BetaThinkingConfigParam{BetaThinkingConfigDisabled: member}
+	}
+	if member := new(BetaThinkingConfigAdaptive); closest.offer(member) {
+		*u = BetaThinkingConfigParam{BetaThinkingConfigAdaptive: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaThinkingConfigDisabled](data); err == nil && hasContent(member) {
-		u.BetaThinkingConfigDisabled = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaThinkingConfigAdaptive](data); err == nil && hasContent(member) {
-		u.BetaThinkingConfigAdaptive = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

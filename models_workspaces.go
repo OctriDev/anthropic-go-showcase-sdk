@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaDataResidencyUpdateParams Typed representation of the `BetaDataResidencyUpdateParams` API schema.
 type BetaDataResidencyUpdateParams struct {
 	// AllowedInferenceGeos Permitted inference geo values. Use 'unrestricted' to allow all geos, or a list of specific geos.
 	AllowedInferenceGeos []BetaAllowedInferenceGeo `json:"allowed_inference_geos,omitempty"`
@@ -35,12 +34,10 @@ func NewBetaDataResidencyUpdateParams(fields BetaDataResidencyUpdateParams) (*Be
 	return ConstructModel(fields)
 }
 
-// BetaRemoveFederationRuleWorkspaceResponse Typed representation of the `BetaRemoveFederationRuleWorkspaceResponse` API schema.
 type BetaRemoveFederationRuleWorkspaceResponse struct {
 	// FederationRuleId Tagged ID of the federation rule.
 	FederationRuleId string `json:"federation_rule_id"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type             string `json:"type"`
 	// WorkspaceId Tagged ID of the workspace named in the delete request. Removal is idempotent.
 	WorkspaceId string `json:"workspace_id"`
 

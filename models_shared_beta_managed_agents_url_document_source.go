@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsURLDocumentSource Document referenced by URL.
 type BetaManagedAgentsURLDocumentSource struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsURLDocumentSourceTypeEnum `json:"type"`
 	// Url URL of the document to fetch.
 	Url string `json:"url"`
@@ -51,12 +50,18 @@ func NewBetaManagedAgentsURLDocumentSource(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsURLDocumentSourceTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsURLDocumentSourceTypeEnum string
 
 const (
 	BetaManagedAgentsURLDocumentSourceTypeEnumUrl BetaManagedAgentsURLDocumentSourceTypeEnum = "url"
 )
+
+func (value BetaManagedAgentsURLDocumentSourceTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsURLDocumentSourceTypeEnumUrl,
+	)
+}
 
 func (value *BetaManagedAgentsURLDocumentSourceTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

@@ -7,7 +7,6 @@ import "encoding/json"
 
 // BetaManagedAgentsReadToolConfigParams Configuration override for the read tool.
 type BetaManagedAgentsReadToolConfigParams struct {
-	// Type Optional `string` value serialized in the `type` wire field.
 	Type *string `json:"type,omitempty"`
 	// Name Must be "read".
 	Name string `json:"name"`

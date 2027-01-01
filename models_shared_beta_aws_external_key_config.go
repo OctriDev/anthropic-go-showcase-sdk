@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaAwsExternalKeyConfig Typed representation of the `BetaAwsExternalKeyConfig` API schema.
 type BetaAwsExternalKeyConfig struct {
 	// KmsArn Full ARN of the AWS KMS key. On Claude Platform on AWS the key must be a single-Region key
 	// in your organization's own AWS account; cross-account keys, multi-Region keys, and alias ARNs are
@@ -17,8 +16,7 @@ type BetaAwsExternalKeyConfig struct {
 	// role (or, on Claude Platform on AWS, with credentials AWS issues for the Workspace); this field
 	// is ignored.
 	RoleArn *string `json:"role_arn,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type    string  `json:"type"`
 	// NullFields names the fields to send as null, such as "Region".
 	NullFields []string `json:"-"`
 }

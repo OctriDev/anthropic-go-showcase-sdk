@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsSessionCreationRejectedRunError The session create request was rejected with a non-retryable validation error.
 type BetaManagedAgentsSessionCreationRejectedRunError struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSessionCreationRejectedRunErrorTypeEnum `json:"type"`
 	// Message Human-readable error description.
 	Message string `json:"message"`
@@ -48,12 +47,18 @@ func NewBetaManagedAgentsSessionCreationRejectedRunError(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSessionCreationRejectedRunErrorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSessionCreationRejectedRunErrorTypeEnum string
 
 const (
 	BetaManagedAgentsSessionCreationRejectedRunErrorTypeEnumSessionCreationRejectedError BetaManagedAgentsSessionCreationRejectedRunErrorTypeEnum = "session_creation_rejected_error"
 )
+
+func (value BetaManagedAgentsSessionCreationRejectedRunErrorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSessionCreationRejectedRunErrorTypeEnumSessionCreationRejectedError,
+	)
+}
 
 func (value *BetaManagedAgentsSessionCreationRejectedRunErrorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

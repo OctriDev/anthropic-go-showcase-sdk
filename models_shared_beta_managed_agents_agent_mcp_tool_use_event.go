@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsAgentMcpToolUseEvent Event emitted when the agent invokes a tool provided by an MCP server.
 type BetaManagedAgentsAgentMcpToolUseEvent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsAgentMcpToolUseEventTypeEnum `json:"type"`
 	// Id Unique identifier for this event.
 	Id string `json:"id"`
@@ -68,12 +67,18 @@ func NewBetaManagedAgentsAgentMcpToolUseEvent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsAgentMcpToolUseEventTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsAgentMcpToolUseEventTypeEnum string
 
 const (
 	BetaManagedAgentsAgentMcpToolUseEventTypeEnumAgentMcpToolUse BetaManagedAgentsAgentMcpToolUseEventTypeEnum = "agent.mcp_tool_use"
 )
+
+func (value BetaManagedAgentsAgentMcpToolUseEventTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsAgentMcpToolUseEventTypeEnumAgentMcpToolUse,
+	)
+}
 
 func (value *BetaManagedAgentsAgentMcpToolUseEventTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

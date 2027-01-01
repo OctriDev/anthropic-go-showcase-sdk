@@ -5,9 +5,7 @@ package sdk
 
 import "encoding/json"
 
-// CanceledResult Typed representation of the `CanceledResult` API schema.
 type CanceledResult struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 }
 
@@ -38,12 +36,9 @@ func NewCanceledResult(fields CanceledResult) (*CanceledResult, error) {
 	return ConstructModel(fields)
 }
 
-// ErroredResult Typed representation of the `ErroredResult` API schema.
 type ErroredResult struct {
-	// Error Required object value serialized in the `error` wire field.
 	Error ErrorResponse `json:"error"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type  string        `json:"type"`
 }
 
 func (value *ErroredResult) UnmarshalJSON(data []byte) error {
@@ -73,9 +68,7 @@ func NewErroredResult(fields ErroredResult) (*ErroredResult, error) {
 	return ConstructModel(fields)
 }
 
-// ExpiredResult Typed representation of the `ExpiredResult` API schema.
 type ExpiredResult struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 }
 
@@ -166,12 +159,9 @@ func (value *MessageBatchIndividualResponse) bindResource(state *resourceState) 
 	value.resource = state
 }
 
-// SucceededResult Typed representation of the `SucceededResult` API schema.
 type SucceededResult struct {
-	// Message Required object value serialized in the `message` wire field.
 	Message Message `json:"message"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type    string  `json:"type"`
 }
 
 func (value *SucceededResult) UnmarshalJSON(data []byte) error {
@@ -201,7 +191,6 @@ func NewSucceededResult(fields SucceededResult) (*SucceededResult, error) {
 	return ConstructModel(fields)
 }
 
-// MessageBatchIndividualResponseResult represents a union type.
 type MessageBatchIndividualResponseResult struct {
 	SucceededResult *SucceededResult
 	ErroredResult   *ErroredResult
@@ -214,7 +203,6 @@ type MessageBatchIndividualResponseResult struct {
 
 func (u *MessageBatchIndividualResponseResult) UnmarshalJSON(data []byte) error {
 	*u = MessageBatchIndividualResponseResult{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -244,51 +232,24 @@ func (u *MessageBatchIndividualResponseResult) UnmarshalJSON(data []byte) error 
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[SucceededResult](data); err == nil && keepsEveryKey(raw, *member) {
-			u.SucceededResult = member
-			return nil
-		}
-		if member, err := decodeMember[ErroredResult](data); err == nil && keepsEveryKey(raw, *member) {
-			u.ErroredResult = member
-			return nil
-		}
-		if member, err := decodeMember[CanceledResult](data); err == nil && keepsEveryKey(raw, *member) {
-			u.CanceledResult = member
-			return nil
-		}
-		if member, err := decodeMember[ExpiredResult](data); err == nil && keepsEveryKey(raw, *member) {
-			u.ExpiredResult = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(SucceededResult); closest.offer(member) {
+		*u = MessageBatchIndividualResponseResult{SucceededResult: member}
 	}
-	if member, err := decodeMember[SucceededResult](data); err == nil && hasContent(member) {
-		u.SucceededResult = member
+	if member := new(ErroredResult); closest.offer(member) {
+		*u = MessageBatchIndividualResponseResult{ErroredResult: member}
+	}
+	if member := new(CanceledResult); closest.offer(member) {
+		*u = MessageBatchIndividualResponseResult{CanceledResult: member}
+	}
+	if member := new(ExpiredResult); closest.offer(member) {
+		*u = MessageBatchIndividualResponseResult{ExpiredResult: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[ErroredResult](data); err == nil && hasContent(member) {
-		u.ErroredResult = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[CanceledResult](data); err == nil && hasContent(member) {
-		u.CanceledResult = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[ExpiredResult](data); err == nil && hasContent(member) {
-		u.ExpiredResult = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

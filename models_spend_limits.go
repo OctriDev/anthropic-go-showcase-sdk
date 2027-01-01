@@ -5,11 +5,8 @@ package sdk
 
 import "encoding/json"
 
-// BetaDeleteSpendLimitResponse Typed representation of the `BetaDeleteSpendLimitResponse` API schema.
 type BetaDeleteSpendLimitResponse struct {
-	// Id Required `string` value serialized in the `id` wire field.
-	Id string `json:"id"`
-	// Type Required `string` value serialized in the `type` wire field.
+	Id   string `json:"id"`
 	Type string `json:"type"`
 
 	resource *resourceState

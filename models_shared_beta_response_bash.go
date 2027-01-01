@@ -5,12 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// BetaResponseBashCodeExecutionOutputBlock Typed representation of the `BetaResponseBashCodeExecutionOutputBlock` API schema.
 type BetaResponseBashCodeExecutionOutputBlock struct {
-	// FileId Required `string` value serialized in the `file_id` wire field.
 	FileId string `json:"file_id"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type   string `json:"type"`
 }
 
 func (value *BetaResponseBashCodeExecutionOutputBlock) UnmarshalJSON(data []byte) error {
@@ -42,18 +39,12 @@ func NewBetaResponseBashCodeExecutionOutputBlock(
 	return ConstructModel(fields)
 }
 
-// BetaResponseBashCodeExecutionResultBlock Typed representation of the `BetaResponseBashCodeExecutionResultBlock` API schema.
 type BetaResponseBashCodeExecutionResultBlock struct {
-	// Content Required array value serialized in the `content` wire field.
-	Content []BetaResponseBashCodeExecutionOutputBlock `json:"content"`
-	// ReturnCode Required `integer` value serialized in the `return_code` wire field.
-	ReturnCode int64 `json:"return_code"`
-	// Stderr Required `string` value serialized in the `stderr` wire field.
-	Stderr string `json:"stderr"`
-	// Stdout Required `string` value serialized in the `stdout` wire field.
-	Stdout string `json:"stdout"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Content    []BetaResponseBashCodeExecutionOutputBlock `json:"content"`
+	ReturnCode int64                                      `json:"return_code"`
+	Stderr     string                                     `json:"stderr"`
+	Stdout     string                                     `json:"stdout"`
+	Type       string                                     `json:"type"`
 }
 
 func (value *BetaResponseBashCodeExecutionResultBlock) UnmarshalJSON(data []byte) error {
@@ -85,14 +76,10 @@ func NewBetaResponseBashCodeExecutionResultBlock(
 	return ConstructModel(fields)
 }
 
-// BetaResponseBashCodeExecutionToolResultBlock Typed representation of the `BetaResponseBashCodeExecutionToolResultBlock` API schema.
 type BetaResponseBashCodeExecutionToolResultBlock struct {
-	// Content Required API value serialized in the `content` wire field.
-	Content BetaResponseBashCodeExecutionToolResultBlockContent `json:"content"`
-	// ToolUseId Required `string` value serialized in the `tool_use_id` wire field.
-	ToolUseId string `json:"tool_use_id"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Content   BetaResponseBashCodeExecutionToolResultBlockContent `json:"content"`
+	ToolUseId string                                              `json:"tool_use_id"`
+	Type      string                                              `json:"type"`
 }
 
 func (value *BetaResponseBashCodeExecutionToolResultBlock) UnmarshalJSON(data []byte) error {
@@ -127,12 +114,9 @@ func NewBetaResponseBashCodeExecutionToolResultBlock(
 	return ConstructModel(fields)
 }
 
-// BetaResponseBashCodeExecutionToolResultError Typed representation of the `BetaResponseBashCodeExecutionToolResultError` API schema.
 type BetaResponseBashCodeExecutionToolResultError struct {
-	// ErrorCode Required enumerated value serialized in the `error_code` wire field.
 	ErrorCode BetaBashCodeExecutionToolResultErrorCode `json:"error_code"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type      string                                   `json:"type"`
 }
 
 func (value *BetaResponseBashCodeExecutionToolResultError) UnmarshalJSON(data []byte) error {
@@ -164,7 +148,6 @@ func NewBetaResponseBashCodeExecutionToolResultError(
 	return ConstructModel(fields)
 }
 
-// BetaResponseBashCodeExecutionToolResultBlockContent represents a union type.
 type BetaResponseBashCodeExecutionToolResultBlockContent struct {
 	BetaResponseBashCodeExecutionToolResultError *BetaResponseBashCodeExecutionToolResultError
 	BetaResponseBashCodeExecutionResultBlock     *BetaResponseBashCodeExecutionResultBlock
@@ -175,7 +158,6 @@ type BetaResponseBashCodeExecutionToolResultBlockContent struct {
 
 func (u *BetaResponseBashCodeExecutionToolResultBlockContent) UnmarshalJSON(data []byte) error {
 	*u = BetaResponseBashCodeExecutionToolResultBlockContent{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -197,33 +179,18 @@ func (u *BetaResponseBashCodeExecutionToolResultBlockContent) UnmarshalJSON(data
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaResponseBashCodeExecutionToolResultError](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaResponseBashCodeExecutionToolResultError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaResponseBashCodeExecutionResultBlock](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaResponseBashCodeExecutionResultBlock = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaResponseBashCodeExecutionToolResultError); closest.offer(member) {
+		*u = BetaResponseBashCodeExecutionToolResultBlockContent{BetaResponseBashCodeExecutionToolResultError: member}
 	}
-	if member, err := decodeMember[BetaResponseBashCodeExecutionToolResultError](data); err == nil && hasContent(member) {
-		u.BetaResponseBashCodeExecutionToolResultError = member
+	if member := new(BetaResponseBashCodeExecutionResultBlock); closest.offer(member) {
+		*u = BetaResponseBashCodeExecutionToolResultBlockContent{BetaResponseBashCodeExecutionResultBlock: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaResponseBashCodeExecutionResultBlock](data); err == nil && hasContent(member) {
-		u.BetaResponseBashCodeExecutionResultBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

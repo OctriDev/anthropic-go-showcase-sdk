@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaDataResidency Typed representation of the `BetaDataResidency` API schema.
 type BetaDataResidency struct {
 	// AllowedInferenceGeos Permitted inference geo values. 'unrestricted' means all geos are allowed.
 	AllowedInferenceGeos BetaDataResidencyAllowedInferenceGeos `json:"allowed_inference_geos"`
@@ -48,7 +47,6 @@ func NewBetaDataResidency(fields BetaDataResidency) (*BetaDataResidency, error) 
 	return ConstructModel(fields)
 }
 
-// BetaDataResidencyAllowedInferenceGeos represents a union type.
 type BetaDataResidencyAllowedInferenceGeos struct {
 	ListOfString *[]string
 	String       *string

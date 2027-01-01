@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// CodeExecutionToolResultErrorCode Typed representation of the `CodeExecutionToolResultErrorCode` API schema.
 type CodeExecutionToolResultErrorCode string
 
 const (
@@ -15,9 +14,7 @@ const (
 	CodeExecutionToolResultErrorCodeExecutionTimeExceeded CodeExecutionToolResultErrorCode = "execution_time_exceeded"
 )
 
-// CodeExecutionTool20250522 Typed representation of the `CodeExecutionTool_20250522` API schema.
 type CodeExecutionTool20250522 struct {
-	// AllowedCallers Optional array value serialized in the `allowed_callers` wire field.
 	AllowedCallers []AllowedCaller `json:"allowed_callers,omitempty"`
 	// CacheControl Create a cache control breakpoint at this content block.
 	CacheControl *CacheControlEphemeral `json:"cache_control,omitempty"`
@@ -28,9 +25,8 @@ type CodeExecutionTool20250522 struct {
 	// This is how the tool will be called by the model and in `tool_use` blocks.
 	Name string `json:"name"`
 	// Strict When true, guarantees schema validation on tool names and inputs
-	Strict *bool `json:"strict,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Strict *bool  `json:"strict,omitempty"`
+	Type   string `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }
@@ -71,9 +67,7 @@ func NewCodeExecutionTool20250522(fields CodeExecutionTool20250522) (*CodeExecut
 	return ConstructModel(fields)
 }
 
-// CodeExecutionTool20250825 Typed representation of the `CodeExecutionTool_20250825` API schema.
 type CodeExecutionTool20250825 struct {
-	// AllowedCallers Optional array value serialized in the `allowed_callers` wire field.
 	AllowedCallers []AllowedCaller `json:"allowed_callers,omitempty"`
 	// CacheControl Create a cache control breakpoint at this content block.
 	CacheControl *CacheControlEphemeral `json:"cache_control,omitempty"`
@@ -84,9 +78,8 @@ type CodeExecutionTool20250825 struct {
 	// This is how the tool will be called by the model and in `tool_use` blocks.
 	Name string `json:"name"`
 	// Strict When true, guarantees schema validation on tool names and inputs
-	Strict *bool `json:"strict,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Strict *bool  `json:"strict,omitempty"`
+	Type   string `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }
@@ -129,7 +122,6 @@ func NewCodeExecutionTool20250825(fields CodeExecutionTool20250825) (*CodeExecut
 
 // CodeExecutionTool20260120 Code execution tool with REPL state persistence (daemon mode + gVisor checkpoint).
 type CodeExecutionTool20260120 struct {
-	// AllowedCallers Optional array value serialized in the `allowed_callers` wire field.
 	AllowedCallers []AllowedCaller `json:"allowed_callers,omitempty"`
 	// CacheControl Create a cache control breakpoint at this content block.
 	CacheControl *CacheControlEphemeral `json:"cache_control,omitempty"`
@@ -140,9 +132,8 @@ type CodeExecutionTool20260120 struct {
 	// This is how the tool will be called by the model and in `tool_use` blocks.
 	Name string `json:"name"`
 	// Strict When true, guarantees schema validation on tool names and inputs
-	Strict *bool `json:"strict,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Strict *bool  `json:"strict,omitempty"`
+	Type   string `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }
@@ -185,7 +176,6 @@ func NewCodeExecutionTool20260120(fields CodeExecutionTool20260120) (*CodeExecut
 
 // CodeExecutionTool20260521 Code execution tool with REPL state persistence.
 type CodeExecutionTool20260521 struct {
-	// AllowedCallers Optional array value serialized in the `allowed_callers` wire field.
 	AllowedCallers []AllowedCaller `json:"allowed_callers,omitempty"`
 	// CacheControl Create a cache control breakpoint at this content block.
 	CacheControl *CacheControlEphemeral `json:"cache_control,omitempty"`
@@ -196,9 +186,8 @@ type CodeExecutionTool20260521 struct {
 	// This is how the tool will be called by the model and in `tool_use` blocks.
 	Name string `json:"name"`
 	// Strict When true, guarantees schema validation on tool names and inputs
-	Strict *bool `json:"strict,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Strict *bool  `json:"strict,omitempty"`
+	Type   string `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }

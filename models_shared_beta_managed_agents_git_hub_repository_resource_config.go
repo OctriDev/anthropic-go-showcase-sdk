@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsGitHubRepositoryResourceConfig A GitHub repository mounted into each session's container. The authorization token is write-only and never returned.
 type BetaManagedAgentsGitHubRepositoryResourceConfig struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsGitHubRepositoryResourceConfigTypeEnum `json:"type"`
 	// Url Github URL of the repository
 	Url string `json:"url"`
@@ -52,12 +51,18 @@ func NewBetaManagedAgentsGitHubRepositoryResourceConfig(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsGitHubRepositoryResourceConfigTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsGitHubRepositoryResourceConfigTypeEnum string
 
 const (
 	BetaManagedAgentsGitHubRepositoryResourceConfigTypeEnumGithubRepository BetaManagedAgentsGitHubRepositoryResourceConfigTypeEnum = "github_repository"
 )
+
+func (value BetaManagedAgentsGitHubRepositoryResourceConfigTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsGitHubRepositoryResourceConfigTypeEnumGithubRepository,
+	)
+}
 
 func (value *BetaManagedAgentsGitHubRepositoryResourceConfigTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

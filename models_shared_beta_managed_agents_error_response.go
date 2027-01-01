@@ -5,12 +5,10 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsErrorResponse Typed representation of the `BetaManagedAgentsErrorResponse` API schema.
 type BetaManagedAgentsErrorResponse struct {
 	// Type Always "error" for error responses
-	Type BetaManagedAgentsErrorResponseTypeEnum `json:"type"`
-	// Error Required API value serialized in the `error` wire field.
-	Error BetaManagedAgentsError `json:"error"`
+	Type  BetaManagedAgentsErrorResponseTypeEnum `json:"type"`
+	Error BetaManagedAgentsError                 `json:"error"`
 }
 
 func (value *BetaManagedAgentsErrorResponse) UnmarshalJSON(data []byte) error {
@@ -46,3 +44,10 @@ type BetaManagedAgentsErrorResponseTypeEnum string
 const (
 	BetaManagedAgentsErrorResponseTypeEnumError BetaManagedAgentsErrorResponseTypeEnum = "error"
 )
+
+func (value BetaManagedAgentsErrorResponseTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsErrorResponseTypeEnumError,
+	)
+}

@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsRetryStatusExhausted This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
 type BetaManagedAgentsRetryStatusExhausted struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsRetryStatusExhaustedTypeEnum `json:"type"`
 }
 
@@ -46,12 +45,18 @@ func NewBetaManagedAgentsRetryStatusExhausted(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsRetryStatusExhaustedTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsRetryStatusExhaustedTypeEnum string
 
 const (
 	BetaManagedAgentsRetryStatusExhaustedTypeEnumExhausted BetaManagedAgentsRetryStatusExhaustedTypeEnum = "exhausted"
 )
+
+func (value BetaManagedAgentsRetryStatusExhaustedTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsRetryStatusExhaustedTypeEnumExhausted,
+	)
+}
 
 func (value *BetaManagedAgentsRetryStatusExhaustedTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsSpanOutcomeEvaluationStartEvent Emitted when an outcome evaluation cycle begins.
 type BetaManagedAgentsSpanOutcomeEvaluationStartEvent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSpanOutcomeEvaluationStartEventTypeEnum `json:"type"`
 	// Id Unique identifier for this event.
 	Id string `json:"id"`
@@ -60,12 +59,18 @@ func NewBetaManagedAgentsSpanOutcomeEvaluationStartEvent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSpanOutcomeEvaluationStartEventTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSpanOutcomeEvaluationStartEventTypeEnum string
 
 const (
 	BetaManagedAgentsSpanOutcomeEvaluationStartEventTypeEnumSpanOutcomeEvaluationStart BetaManagedAgentsSpanOutcomeEvaluationStartEventTypeEnum = "span.outcome_evaluation_start"
 )
+
+func (value BetaManagedAgentsSpanOutcomeEvaluationStartEventTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSpanOutcomeEvaluationStartEventTypeEnumSpanOutcomeEvaluationStart,
+	)
+}
 
 func (value *BetaManagedAgentsSpanOutcomeEvaluationStartEventTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

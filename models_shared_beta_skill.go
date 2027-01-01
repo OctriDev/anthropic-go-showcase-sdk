@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaSkill Typed representation of the `BetaSkill` API schema.
 type BetaSkill struct {
 	// CreatedAt ISO 8601 timestamp of when the skill was created.
 	CreatedAt string `json:"created_at"`
@@ -151,7 +150,6 @@ const (
 	BetaSkillParamsTypeEnumCustom    BetaSkillParamsTypeEnum = "custom"
 )
 
-// BetaSkillSource Typed representation of the `BetaSkillSource` API schema.
 type BetaSkillSource struct {
 	// Type Where the Skill comes from.
 	//
@@ -206,7 +204,6 @@ const (
 	BetaSkillSourceTypeEnumPlugin           BetaSkillSourceTypeEnum = "plugin"
 )
 
-// BetaSkillVersion Typed representation of the `BetaSkillVersion` API schema.
 type BetaSkillVersion struct {
 	// CreatedAt ISO 8601 timestamp of when the skill was created.
 	CreatedAt string `json:"created_at"`

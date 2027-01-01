@@ -8,12 +8,9 @@ import (
 	"fmt"
 )
 
-// BetaManagedAgentsConflictError Typed representation of the `BetaManagedAgentsConflictError` API schema.
 type BetaManagedAgentsConflictError struct {
-	// Type Required enumerated value serialized in the `type` wire field.
-	Type BetaManagedAgentsConflictErrorTypeEnum `json:"type"`
-	// Message Optional `string` value serialized in the `message` wire field.
-	Message *string `json:"message,omitempty"`
+	Type    BetaManagedAgentsConflictErrorTypeEnum `json:"type"`
+	Message *string                                `json:"message,omitempty"`
 }
 
 func (value *BetaManagedAgentsConflictError) UnmarshalJSON(data []byte) error {
@@ -46,12 +43,18 @@ func NewBetaManagedAgentsConflictError(fields BetaManagedAgentsConflictError) (*
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsConflictErrorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsConflictErrorTypeEnum string
 
 const (
 	BetaManagedAgentsConflictErrorTypeEnumConflictError BetaManagedAgentsConflictErrorTypeEnum = "conflict_error"
 )
+
+func (value BetaManagedAgentsConflictErrorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsConflictErrorTypeEnumConflictError,
+	)
+}
 
 func (value *BetaManagedAgentsConflictErrorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

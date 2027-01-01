@@ -5,20 +5,14 @@ package sdk
 
 import "encoding/json"
 
-// RequestDocumentBlock Typed representation of the `RequestDocumentBlock` API schema.
 type RequestDocumentBlock struct {
 	// CacheControl Create a cache control breakpoint at this content block.
-	CacheControl *CacheControlEphemeral `json:"cache_control,omitempty"`
-	// Citations Optional API value serialized in the `citations` wire field.
-	Citations *RequestCitationsConfig `json:"citations,omitempty"`
-	// Context Optional API value serialized in the `context` wire field.
-	Context *string `json:"context,omitempty"`
-	// Source Required API value serialized in the `source` wire field.
-	Source RequestDocumentBlockSource `json:"source"`
-	// Title Optional API value serialized in the `title` wire field.
-	Title *string `json:"title,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	CacheControl *CacheControlEphemeral     `json:"cache_control,omitempty"`
+	Citations    *RequestCitationsConfig    `json:"citations,omitempty"`
+	Context      *string                    `json:"context,omitempty"`
+	Source       RequestDocumentBlockSource `json:"source"`
+	Title        *string                    `json:"title,omitempty"`
+	Type         string                     `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }
@@ -64,7 +58,6 @@ func NewRequestDocumentBlock(fields RequestDocumentBlock) (*RequestDocumentBlock
 	return ConstructModel(fields)
 }
 
-// RequestDocumentBlockSource represents a union type.
 type RequestDocumentBlockSource struct {
 	Base64PDFSource    *Base64PDFSource
 	PlainTextSource    *PlainTextSource
@@ -78,7 +71,6 @@ type RequestDocumentBlockSource struct {
 
 func (u *RequestDocumentBlockSource) UnmarshalJSON(data []byte) error {
 	*u = RequestDocumentBlockSource{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -112,61 +104,27 @@ func (u *RequestDocumentBlockSource) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[Base64PDFSource](data); err == nil && keepsEveryKey(raw, *member) {
-			u.Base64PDFSource = member
-			return nil
-		}
-		if member, err := decodeMember[PlainTextSource](data); err == nil && keepsEveryKey(raw, *member) {
-			u.PlainTextSource = member
-			return nil
-		}
-		if member, err := decodeMember[ContentBlockSource](data); err == nil && keepsEveryKey(raw, *member) {
-			u.ContentBlockSource = member
-			return nil
-		}
-		if member, err := decodeMember[URLPDFSource](data); err == nil && keepsEveryKey(raw, *member) {
-			u.URLPDFSource = member
-			return nil
-		}
-		if member, err := decodeMember[FileDocumentSource](data); err == nil && keepsEveryKey(raw, *member) {
-			u.FileDocumentSource = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(Base64PDFSource); closest.offer(member) {
+		*u = RequestDocumentBlockSource{Base64PDFSource: member}
 	}
-	if member, err := decodeMember[Base64PDFSource](data); err == nil && hasContent(member) {
-		u.Base64PDFSource = member
+	if member := new(PlainTextSource); closest.offer(member) {
+		*u = RequestDocumentBlockSource{PlainTextSource: member}
+	}
+	if member := new(ContentBlockSource); closest.offer(member) {
+		*u = RequestDocumentBlockSource{ContentBlockSource: member}
+	}
+	if member := new(URLPDFSource); closest.offer(member) {
+		*u = RequestDocumentBlockSource{URLPDFSource: member}
+	}
+	if member := new(FileDocumentSource); closest.offer(member) {
+		*u = RequestDocumentBlockSource{FileDocumentSource: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[PlainTextSource](data); err == nil && hasContent(member) {
-		u.PlainTextSource = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[ContentBlockSource](data); err == nil && hasContent(member) {
-		u.ContentBlockSource = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[URLPDFSource](data); err == nil && hasContent(member) {
-		u.URLPDFSource = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[FileDocumentSource](data); err == nil && hasContent(member) {
-		u.FileDocumentSource = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

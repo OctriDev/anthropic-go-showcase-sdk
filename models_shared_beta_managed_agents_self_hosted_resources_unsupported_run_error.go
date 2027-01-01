@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsSelfHostedResourcesUnsupportedRunError The deployment configures resources, but its environment is self-hosted and cannot mount them.
 type BetaManagedAgentsSelfHostedResourcesUnsupportedRunError struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorTypeEnum `json:"type"`
 	// Message Human-readable error description.
 	Message string `json:"message"`
@@ -52,12 +51,18 @@ func NewBetaManagedAgentsSelfHostedResourcesUnsupportedRunError(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorTypeEnum string
 
 const (
 	BetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorTypeEnumSelfHostedResourcesUnsupportedError BetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorTypeEnum = "self_hosted_resources_unsupported_error"
 )
+
+func (value BetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorTypeEnumSelfHostedResourcesUnsupportedError,
+	)
+}
 
 func (value *BetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

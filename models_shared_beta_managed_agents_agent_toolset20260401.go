@@ -8,14 +8,11 @@ import (
 	"fmt"
 )
 
-// BetaManagedAgentsAgentToolset20260401 Typed representation of the `BetaManagedAgentsAgentToolset20260401` API schema.
 type BetaManagedAgentsAgentToolset20260401 struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsAgentToolset20260401TypeEnum `json:"type"`
 	// DefaultConfig Resolved default configuration for agent tools.
 	DefaultConfig BetaManagedAgentsAgentToolsetDefaultConfig `json:"default_config"`
-	// Configs Required array value serialized in the `configs` wire field.
-	Configs []BetaManagedAgentsAgentToolConfigUnion `json:"configs"`
+	Configs       []BetaManagedAgentsAgentToolConfigUnion    `json:"configs"`
 }
 
 func (value *BetaManagedAgentsAgentToolset20260401) UnmarshalJSON(data []byte) error {
@@ -50,12 +47,18 @@ func NewBetaManagedAgentsAgentToolset20260401(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsAgentToolset20260401TypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsAgentToolset20260401TypeEnum string
 
 const (
 	BetaManagedAgentsAgentToolset20260401TypeEnumAgentToolset20260401 BetaManagedAgentsAgentToolset20260401TypeEnum = "agent_toolset_20260401"
 )
+
+func (value BetaManagedAgentsAgentToolset20260401TypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsAgentToolset20260401TypeEnumAgentToolset20260401,
+	)
+}
 
 func (value *BetaManagedAgentsAgentToolset20260401TypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

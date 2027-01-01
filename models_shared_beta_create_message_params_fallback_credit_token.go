@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaCreateMessageParamsFallbackCreditToken represents a union type.
 type BetaCreateMessageParamsFallbackCreditToken struct {
 	String                       *string
 	BetaFallbackCreditTokenParam *BetaFallbackCreditTokenParam

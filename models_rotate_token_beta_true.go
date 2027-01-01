@@ -3,7 +3,6 @@
 
 package sdk
 
-// BetaRotateTunnelTokenRequestBody Typed representation of the `BetaRotateTunnelTokenRequestBody` API schema.
 type BetaRotateTunnelTokenRequestBody struct {
 	// Reason Optional free-text reason for the rotation, recorded for audit.
 	Reason *string `json:"reason,omitempty"`
@@ -29,7 +28,6 @@ func NewBetaRotateTunnelTokenRequestBody(
 	return ConstructModel(fields)
 }
 
-// BetaRotateTunnelTokenParams Typed representation of the `BetaRotateTunnelTokenParams` API schema.
 type BetaRotateTunnelTokenParams struct {
 	// Reason Optional free-text reason for the rotation, recorded for audit.
 	Reason *string `json:"reason,omitempty"`

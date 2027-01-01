@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaFileDeleteResponse Typed representation of the `BetaFileDeleteResponse` API schema.
 type BetaFileDeleteResponse struct {
 	// Id ID of the deleted file.
 	Id string `json:"id"`
@@ -62,7 +61,6 @@ func (value *BetaFileDeleteResponse) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// FileDeleteResponse Typed representation of the `FileDeleteResponse` API schema.
 type FileDeleteResponse struct {
 	// Id ID of the deleted file.
 	Id string `json:"id"`
@@ -119,7 +117,6 @@ func (value *FileDeleteResponse) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// FileListResponse Typed representation of the `FileListResponse` API schema.
 type FileListResponse struct {
 	// Data List of file metadata objects.
 	Data []FileMetadataSchema `json:"data"`
@@ -174,7 +171,6 @@ func (value *FileListResponse) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// FileMetadataSchema Typed representation of the `FileMetadataSchema` API schema.
 type FileMetadataSchema struct {
 	// CreatedAt RFC 3339 datetime string representing when the file was created.
 	CreatedAt string `json:"created_at"`

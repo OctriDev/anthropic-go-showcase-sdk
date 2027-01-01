@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// MessageStreamEvent represents a union type.
 type MessageStreamEvent struct {
 	MessageStartEvent      *MessageStartEvent
 	MessageDeltaEvent      *MessageDeltaEvent
@@ -20,7 +19,6 @@ type MessageStreamEvent struct {
 
 func (u *MessageStreamEvent) UnmarshalJSON(data []byte) error {
 	*u = MessageStreamEvent{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -58,71 +56,30 @@ func (u *MessageStreamEvent) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[MessageStartEvent](data); err == nil && keepsEveryKey(raw, *member) {
-			u.MessageStartEvent = member
-			return nil
-		}
-		if member, err := decodeMember[MessageDeltaEvent](data); err == nil && keepsEveryKey(raw, *member) {
-			u.MessageDeltaEvent = member
-			return nil
-		}
-		if member, err := decodeMember[MessageStopEvent](data); err == nil && keepsEveryKey(raw, *member) {
-			u.MessageStopEvent = member
-			return nil
-		}
-		if member, err := decodeMember[ContentBlockStartEvent](data); err == nil && keepsEveryKey(raw, *member) {
-			u.ContentBlockStartEvent = member
-			return nil
-		}
-		if member, err := decodeMember[ContentBlockDeltaEvent](data); err == nil && keepsEveryKey(raw, *member) {
-			u.ContentBlockDeltaEvent = member
-			return nil
-		}
-		if member, err := decodeMember[ContentBlockStopEvent](data); err == nil && keepsEveryKey(raw, *member) {
-			u.ContentBlockStopEvent = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(MessageStartEvent); closest.offer(member) {
+		*u = MessageStreamEvent{MessageStartEvent: member}
 	}
-	if member, err := decodeMember[MessageStartEvent](data); err == nil && hasContent(member) {
-		u.MessageStartEvent = member
+	if member := new(MessageDeltaEvent); closest.offer(member) {
+		*u = MessageStreamEvent{MessageDeltaEvent: member}
+	}
+	if member := new(MessageStopEvent); closest.offer(member) {
+		*u = MessageStreamEvent{MessageStopEvent: member}
+	}
+	if member := new(ContentBlockStartEvent); closest.offer(member) {
+		*u = MessageStreamEvent{ContentBlockStartEvent: member}
+	}
+	if member := new(ContentBlockDeltaEvent); closest.offer(member) {
+		*u = MessageStreamEvent{ContentBlockDeltaEvent: member}
+	}
+	if member := new(ContentBlockStopEvent); closest.offer(member) {
+		*u = MessageStreamEvent{ContentBlockStopEvent: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[MessageDeltaEvent](data); err == nil && hasContent(member) {
-		u.MessageDeltaEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[MessageStopEvent](data); err == nil && hasContent(member) {
-		u.MessageStopEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[ContentBlockStartEvent](data); err == nil && hasContent(member) {
-		u.ContentBlockStartEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[ContentBlockDeltaEvent](data); err == nil && hasContent(member) {
-		u.ContentBlockDeltaEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[ContentBlockStopEvent](data); err == nil && hasContent(member) {
-		u.ContentBlockStopEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

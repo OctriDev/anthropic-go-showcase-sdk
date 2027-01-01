@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsModelOverloadedError The model is currently overloaded. Emitted after automatic retries are exhausted.
 type BetaManagedAgentsModelOverloadedError struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsModelOverloadedErrorTypeEnum `json:"type"`
 	// Message Human-readable error description.
 	Message string `json:"message"`
@@ -50,12 +49,18 @@ func NewBetaManagedAgentsModelOverloadedError(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsModelOverloadedErrorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsModelOverloadedErrorTypeEnum string
 
 const (
 	BetaManagedAgentsModelOverloadedErrorTypeEnumModelOverloadedError BetaManagedAgentsModelOverloadedErrorTypeEnum = "model_overloaded_error"
 )
+
+func (value BetaManagedAgentsModelOverloadedErrorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsModelOverloadedErrorTypeEnumModelOverloadedError,
+	)
+}
 
 func (value *BetaManagedAgentsModelOverloadedErrorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

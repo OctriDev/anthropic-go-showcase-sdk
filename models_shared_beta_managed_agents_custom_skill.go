@@ -10,12 +10,9 @@ import (
 
 // BetaManagedAgentsCustomSkill A resolved user-created custom skill.
 type BetaManagedAgentsCustomSkill struct {
-	// Type Required enumerated value serialized in the `type` wire field.
-	Type BetaManagedAgentsCustomSkillTypeEnum `json:"type"`
-	// SkillId Required `string` value serialized in the `skill_id` wire field.
-	SkillId string `json:"skill_id"`
-	// Version Required `string` value serialized in the `version` wire field.
-	Version string `json:"version"`
+	Type    BetaManagedAgentsCustomSkillTypeEnum `json:"type"`
+	SkillId string                               `json:"skill_id"`
+	Version string                               `json:"version"`
 }
 
 func (value *BetaManagedAgentsCustomSkill) UnmarshalJSON(data []byte) error {
@@ -48,12 +45,18 @@ func NewBetaManagedAgentsCustomSkill(fields BetaManagedAgentsCustomSkill) (*Beta
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsCustomSkillTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsCustomSkillTypeEnum string
 
 const (
 	BetaManagedAgentsCustomSkillTypeEnumCustom BetaManagedAgentsCustomSkillTypeEnum = "custom"
 )
+
+func (value BetaManagedAgentsCustomSkillTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsCustomSkillTypeEnumCustom,
+	)
+}
 
 func (value *BetaManagedAgentsCustomSkillTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsRetryStatusTerminal The session encountered a terminal error and will transition to `terminated` state.
 type BetaManagedAgentsRetryStatusTerminal struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsRetryStatusTerminalTypeEnum `json:"type"`
 }
 
@@ -46,12 +45,18 @@ func NewBetaManagedAgentsRetryStatusTerminal(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsRetryStatusTerminalTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsRetryStatusTerminalTypeEnum string
 
 const (
 	BetaManagedAgentsRetryStatusTerminalTypeEnumTerminal BetaManagedAgentsRetryStatusTerminalTypeEnum = "terminal"
 )
+
+func (value BetaManagedAgentsRetryStatusTerminalTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsRetryStatusTerminalTypeEnumTerminal,
+	)
+}
 
 func (value *BetaManagedAgentsRetryStatusTerminalTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

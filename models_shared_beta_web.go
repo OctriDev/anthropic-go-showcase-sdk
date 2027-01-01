@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaWebFetchToolResultErrorCode Typed representation of the `BetaWebFetchToolResultErrorCode` API schema.
 type BetaWebFetchToolResultErrorCode string
 
 const (
@@ -20,9 +19,7 @@ const (
 	BetaWebFetchToolResultErrorCodeUnavailable            BetaWebFetchToolResultErrorCode = "unavailable"
 )
 
-// BetaWebFetchTool20250910 Typed representation of the `BetaWebFetchTool_20250910` API schema.
 type BetaWebFetchTool20250910 struct {
-	// AllowedCallers Optional array value serialized in the `allowed_callers` wire field.
 	AllowedCallers []BetaAllowedCaller `json:"allowed_callers,omitempty"`
 	// AllowedDomains List of domains to allow fetching from
 	AllowedDomains []string `json:"allowed_domains,omitempty"`
@@ -43,9 +40,8 @@ type BetaWebFetchTool20250910 struct {
 	// This is how the tool will be called by the model and in `tool_use` blocks.
 	Name string `json:"name"`
 	// Strict When true, guarantees schema validation on tool names and inputs
-	Strict *bool `json:"strict,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Strict *bool  `json:"strict,omitempty"`
+	Type   string `json:"type"`
 	// NullFields names the fields to send as null, such as "AllowedDomains".
 	NullFields []string `json:"-"`
 }
@@ -93,9 +89,7 @@ func NewBetaWebFetchTool20250910(fields BetaWebFetchTool20250910) (*BetaWebFetch
 	return ConstructModel(fields)
 }
 
-// BetaWebFetchTool20260209 Typed representation of the `BetaWebFetchTool_20260209` API schema.
 type BetaWebFetchTool20260209 struct {
-	// AllowedCallers Optional array value serialized in the `allowed_callers` wire field.
 	AllowedCallers []BetaAllowedCaller `json:"allowed_callers,omitempty"`
 	// AllowedDomains List of domains to allow fetching from
 	AllowedDomains []string `json:"allowed_domains,omitempty"`
@@ -116,9 +110,8 @@ type BetaWebFetchTool20260209 struct {
 	// This is how the tool will be called by the model and in `tool_use` blocks.
 	Name string `json:"name"`
 	// Strict When true, guarantees schema validation on tool names and inputs
-	Strict *bool `json:"strict,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Strict *bool  `json:"strict,omitempty"`
+	Type   string `json:"type"`
 	// NullFields names the fields to send as null, such as "AllowedDomains".
 	NullFields []string `json:"-"`
 }
@@ -168,7 +161,6 @@ func NewBetaWebFetchTool20260209(fields BetaWebFetchTool20260209) (*BetaWebFetch
 
 // BetaWebFetchTool20260309 Web fetch tool with use_cache parameter for bypassing cached content.
 type BetaWebFetchTool20260309 struct {
-	// AllowedCallers Optional array value serialized in the `allowed_callers` wire field.
 	AllowedCallers []BetaAllowedCaller `json:"allowed_callers,omitempty"`
 	// AllowedDomains List of domains to allow fetching from
 	AllowedDomains []string `json:"allowed_domains,omitempty"`
@@ -189,9 +181,8 @@ type BetaWebFetchTool20260309 struct {
 	// This is how the tool will be called by the model and in `tool_use` blocks.
 	Name string `json:"name"`
 	// Strict When true, guarantees schema validation on tool names and inputs
-	Strict *bool `json:"strict,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Strict *bool  `json:"strict,omitempty"`
+	Type   string `json:"type"`
 	// UseCache Whether to use cached content. Set to false to bypass the cache and fetch fresh content.
 	// Only set to false when the user explicitly requests fresh content or when fetching
 	// rapidly-changing sources.
@@ -243,9 +234,7 @@ func NewBetaWebFetchTool20260309(fields BetaWebFetchTool20260309) (*BetaWebFetch
 	return ConstructModel(fields)
 }
 
-// BetaWebFetchTool20260318 Typed representation of the `BetaWebFetchTool_20260318` API schema.
 type BetaWebFetchTool20260318 struct {
-	// AllowedCallers Optional array value serialized in the `allowed_callers` wire field.
 	AllowedCallers []BetaAllowedCaller `json:"allowed_callers,omitempty"`
 	// AllowedDomains List of domains to allow fetching from
 	AllowedDomains []string `json:"allowed_domains,omitempty"`
@@ -272,9 +261,8 @@ type BetaWebFetchTool20260318 struct {
 	// returned in full so they can be sent back on the next turn.
 	ResponseInclusion *BetaWebFetchTool20260318ResponseInclusionEnum `json:"response_inclusion,omitempty"`
 	// Strict When true, guarantees schema validation on tool names and inputs
-	Strict *bool `json:"strict,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Strict *bool  `json:"strict,omitempty"`
+	Type   string `json:"type"`
 	// UseCache Whether to use cached content. Set to false to bypass the cache and fetch fresh content.
 	// Only set to false when the user explicitly requests fresh content or when fetching
 	// rapidly-changing sources.
@@ -338,7 +326,6 @@ const (
 	BetaWebFetchTool20260318ResponseInclusionEnumExcluded BetaWebFetchTool20260318ResponseInclusionEnum = "excluded"
 )
 
-// BetaWebSearchToolResultErrorCode Typed representation of the `BetaWebSearchToolResultErrorCode` API schema.
 type BetaWebSearchToolResultErrorCode string
 
 const (
@@ -350,9 +337,7 @@ const (
 	BetaWebSearchToolResultErrorCodeRequestTooLarge  BetaWebSearchToolResultErrorCode = "request_too_large"
 )
 
-// BetaWebSearchTool20250305 Typed representation of the `BetaWebSearchTool_20250305` API schema.
 type BetaWebSearchTool20250305 struct {
-	// AllowedCallers Optional array value serialized in the `allowed_callers` wire field.
 	AllowedCallers []BetaAllowedCaller `json:"allowed_callers,omitempty"`
 	// AllowedDomains If provided, only these domains will be included in results. Cannot be used alongside `blocked_domains`.
 	AllowedDomains []string `json:"allowed_domains,omitempty"`
@@ -369,9 +354,8 @@ type BetaWebSearchTool20250305 struct {
 	// This is how the tool will be called by the model and in `tool_use` blocks.
 	Name string `json:"name"`
 	// Strict When true, guarantees schema validation on tool names and inputs
-	Strict *bool `json:"strict,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Strict *bool  `json:"strict,omitempty"`
+	Type   string `json:"type"`
 	// UserLocation Parameters for the user's location. Used to provide more relevant search results.
 	UserLocation *BetaUserLocation `json:"user_location,omitempty"`
 	// NullFields names the fields to send as null, such as "AllowedDomains".
@@ -420,9 +404,7 @@ func NewBetaWebSearchTool20250305(fields BetaWebSearchTool20250305) (*BetaWebSea
 	return ConstructModel(fields)
 }
 
-// BetaWebSearchTool20260209 Typed representation of the `BetaWebSearchTool_20260209` API schema.
 type BetaWebSearchTool20260209 struct {
-	// AllowedCallers Optional array value serialized in the `allowed_callers` wire field.
 	AllowedCallers []BetaAllowedCaller `json:"allowed_callers,omitempty"`
 	// AllowedDomains If provided, only these domains will be included in results. Cannot be used alongside `blocked_domains`.
 	AllowedDomains []string `json:"allowed_domains,omitempty"`
@@ -439,9 +421,8 @@ type BetaWebSearchTool20260209 struct {
 	// This is how the tool will be called by the model and in `tool_use` blocks.
 	Name string `json:"name"`
 	// Strict When true, guarantees schema validation on tool names and inputs
-	Strict *bool `json:"strict,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Strict *bool  `json:"strict,omitempty"`
+	Type   string `json:"type"`
 	// UserLocation Parameters for the user's location. Used to provide more relevant search results.
 	UserLocation *BetaUserLocation `json:"user_location,omitempty"`
 	// NullFields names the fields to send as null, such as "AllowedDomains".
@@ -490,9 +471,7 @@ func NewBetaWebSearchTool20260209(fields BetaWebSearchTool20260209) (*BetaWebSea
 	return ConstructModel(fields)
 }
 
-// BetaWebSearchTool20260318 Typed representation of the `BetaWebSearchTool_20260318` API schema.
 type BetaWebSearchTool20260318 struct {
-	// AllowedCallers Optional array value serialized in the `allowed_callers` wire field.
 	AllowedCallers []BetaAllowedCaller `json:"allowed_callers,omitempty"`
 	// AllowedDomains If provided, only these domains will be included in results. Cannot be used alongside `blocked_domains`.
 	AllowedDomains []string `json:"allowed_domains,omitempty"`
@@ -515,9 +494,8 @@ type BetaWebSearchTool20260318 struct {
 	// returned in full so they can be sent back on the next turn.
 	ResponseInclusion *BetaWebSearchTool20260318ResponseInclusionEnum `json:"response_inclusion,omitempty"`
 	// Strict When true, guarantees schema validation on tool names and inputs
-	Strict *bool `json:"strict,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Strict *bool  `json:"strict,omitempty"`
+	Type   string `json:"type"`
 	// UserLocation Parameters for the user's location. Used to provide more relevant search results.
 	UserLocation *BetaUserLocation `json:"user_location,omitempty"`
 	// NullFields names the fields to send as null, such as "AllowedDomains".

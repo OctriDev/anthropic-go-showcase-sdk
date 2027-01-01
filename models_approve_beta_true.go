@@ -5,14 +5,11 @@ package sdk
 
 import "encoding/json"
 
-// BetaApproveSpendLimitIncreaseRequestParams Typed representation of the `BetaApproveSpendLimitIncreaseRequestParams` API schema.
 type BetaApproveSpendLimitIncreaseRequestParams struct {
 	// Amount New per-user spend limit as a non-negative integer decimal string (minor units).
-	Amount string `json:"amount"`
-	// Period Optional API value serialized in the `period` wire field.
-	Period *BetaApproveSpendLimitIncreaseRequestParamsPeriodPresetEnum `json:"period,omitempty"`
-	// SuppressNotification Optional `boolean` value serialized in the `suppress_notification` wire field.
-	SuppressNotification *bool `json:"suppress_notification,omitempty"`
+	Amount               string                                                      `json:"amount"`
+	Period               *BetaApproveSpendLimitIncreaseRequestParamsPeriodPresetEnum `json:"period,omitempty"`
+	SuppressNotification *bool                                                       `json:"suppress_notification,omitempty"`
 	// NullFields names the fields to send as null, such as "Period".
 	NullFields []string `json:"-"`
 }
@@ -55,7 +52,6 @@ func NewBetaApproveSpendLimitIncreaseRequestParams(
 	return ConstructModel(fields)
 }
 
-// BetaApproveSpendLimitIncreaseRequestParamsPeriodPresetEnum Optional enumerated value serialized in the `period` wire field.
 type BetaApproveSpendLimitIncreaseRequestParamsPeriodPresetEnum string
 
 const (
@@ -64,30 +60,21 @@ const (
 	BetaApproveSpendLimitIncreaseRequestParamsPeriodPresetEnumWeekly  BetaApproveSpendLimitIncreaseRequestParamsPeriodPresetEnum = "weekly"
 )
 
-// BetaApproveSpendLimitIncreaseRequestResponse Typed representation of the `BetaApproveSpendLimitIncreaseRequestResponse` API schema.
 type BetaApproveSpendLimitIncreaseRequestResponse struct {
 	// Actor A user within the organization. `name` and `email_address` are
 	// null when the underlying account is unavailable or has been deleted;
 	// `deleted` is true only for deleted accounts.
-	Actor BetaUserActorSchema `json:"actor"`
-	// CreatedAt Required `date-time`-formatted value serialized in the `created_at` wire field.
-	CreatedAt string `json:"created_at"`
-	// Id Required `string` value serialized in the `id` wire field.
-	Id string `json:"id"`
-	// Period Required enumerated value serialized in the `period` wire field.
-	Period BetaApproveSpendLimitIncreaseRequestResponsePeriodEnum `json:"period"`
-	// ResolvedAt Required API value serialized in the `resolved_at` wire field.
-	ResolvedAt *string `json:"resolved_at"`
-	// ResolvedBy Required API value serialized in the `resolved_by` wire field.
+	Actor      BetaUserActorSchema                                     `json:"actor"`
+	CreatedAt  string                                                  `json:"created_at"`
+	Id         string                                                  `json:"id"`
+	Period     BetaApproveSpendLimitIncreaseRequestResponsePeriodEnum  `json:"period"`
+	ResolvedAt *string                                                 `json:"resolved_at"`
 	ResolvedBy *BetaApproveSpendLimitIncreaseRequestResponseResolvedBy `json:"resolved_by"`
 	// SpendLimit A configured spend limit: a cap on metered spend for one scope and period.
-	SpendLimit BetaSpendLimit `json:"spend_limit"`
-	// SpendSummary Required API value serialized in the `spend_summary` wire field.
-	SpendSummary *BetaSpendSummary `json:"spend_summary"`
-	// Status Required enumerated value serialized in the `status` wire field.
-	Status BetaApproveSpendLimitIncreaseRequestResponseStatusEnum `json:"status"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	SpendLimit   BetaSpendLimit                                         `json:"spend_limit"`
+	SpendSummary *BetaSpendSummary                                      `json:"spend_summary"`
+	Status       BetaApproveSpendLimitIncreaseRequestResponseStatusEnum `json:"status"`
+	Type         string                                                 `json:"type"`
 
 	resource *resourceState
 }
@@ -148,7 +135,6 @@ func (value *BetaApproveSpendLimitIncreaseRequestResponse) bindResource(state *r
 	value.resource = state
 }
 
-// BetaApproveSpendLimitIncreaseRequestResponsePeriodEnum Required enumerated value serialized in the `period` wire field.
 type BetaApproveSpendLimitIncreaseRequestResponsePeriodEnum string
 
 const (
@@ -157,7 +143,6 @@ const (
 	BetaApproveSpendLimitIncreaseRequestResponsePeriodEnumWeekly  BetaApproveSpendLimitIncreaseRequestResponsePeriodEnum = "weekly"
 )
 
-// BetaApproveSpendLimitIncreaseRequestResponseStatusEnum Required enumerated value serialized in the `status` wire field.
 type BetaApproveSpendLimitIncreaseRequestResponseStatusEnum string
 
 const (
@@ -166,7 +151,6 @@ const (
 	BetaApproveSpendLimitIncreaseRequestResponseStatusEnumPending  BetaApproveSpendLimitIncreaseRequestResponseStatusEnum = "pending"
 )
 
-// BetaApproveSpendLimitIncreaseRequestResponseResolvedBy represents a union type.
 type BetaApproveSpendLimitIncreaseRequestResponseResolvedBy struct {
 	BetaUserActorSchema         *BetaUserActorSchema
 	BetaScopedApiKeyActorSchema *BetaScopedApiKeyActorSchema
@@ -177,7 +161,6 @@ type BetaApproveSpendLimitIncreaseRequestResponseResolvedBy struct {
 
 func (u *BetaApproveSpendLimitIncreaseRequestResponseResolvedBy) UnmarshalJSON(data []byte) error {
 	*u = BetaApproveSpendLimitIncreaseRequestResponseResolvedBy{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -199,31 +182,18 @@ func (u *BetaApproveSpendLimitIncreaseRequestResponseResolvedBy) UnmarshalJSON(d
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaUserActorSchema](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaUserActorSchema = member
-			return nil
-		}
-		if member, err := decodeMember[BetaScopedApiKeyActorSchema](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaScopedApiKeyActorSchema = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaUserActorSchema); closest.offer(member) {
+		*u = BetaApproveSpendLimitIncreaseRequestResponseResolvedBy{BetaUserActorSchema: member}
 	}
-	if member, err := decodeMember[BetaUserActorSchema](data); err == nil && hasContent(member) {
-		u.BetaUserActorSchema = member
+	if member := new(BetaScopedApiKeyActorSchema); closest.offer(member) {
+		*u = BetaApproveSpendLimitIncreaseRequestResponseResolvedBy{BetaScopedApiKeyActorSchema: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaScopedApiKeyActorSchema](data); err == nil && hasContent(member) {
-		u.BetaScopedApiKeyActorSchema = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

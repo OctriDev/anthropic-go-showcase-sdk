@@ -10,14 +10,12 @@ import (
 
 // BetaManagedAgentsMcpOauthCreateParams Parameters for creating an MCP OAuth credential.
 type BetaManagedAgentsMcpOauthCreateParams struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsMcpOauthCreateParamsTypeEnum `json:"type"`
 	// McpServerUrl URL of the MCP server this credential authenticates against.
 	McpServerUrl string `json:"mcp_server_url"`
 	// AccessToken OAuth access token.
-	AccessToken string `json:"access_token"`
-	// ExpiresAt Optional API value serialized in the `expires_at` wire field.
-	ExpiresAt *string `json:"expires_at,omitempty"`
+	AccessToken string  `json:"access_token"`
+	ExpiresAt   *string `json:"expires_at,omitempty"`
 	// Refresh Refresh token configuration, if the credential supports token refresh.
 	Refresh *BetaManagedAgentsMcpOauthRefreshParams `json:"refresh,omitempty"`
 	// NullFields names the fields to send as null, such as "ExpiresAt".
@@ -79,12 +77,18 @@ func NewBetaManagedAgentsMcpOauthCreateParams(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsMcpOauthCreateParamsTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsMcpOauthCreateParamsTypeEnum string
 
 const (
 	BetaManagedAgentsMcpOauthCreateParamsTypeEnumMcpOauth BetaManagedAgentsMcpOauthCreateParamsTypeEnum = "mcp_oauth"
 )
+
+func (value BetaManagedAgentsMcpOauthCreateParamsTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsMcpOauthCreateParamsTypeEnumMcpOauth,
+	)
+}
 
 func (value *BetaManagedAgentsMcpOauthCreateParamsTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

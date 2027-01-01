@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsPermissionPolicy represents a union type.
 type BetaManagedAgentsPermissionPolicy struct {
 	BetaManagedAgentsAlwaysAllowPolicy *BetaManagedAgentsAlwaysAllowPolicy
 	BetaManagedAgentsAlwaysAskPolicy   *BetaManagedAgentsAlwaysAskPolicy
@@ -16,7 +15,6 @@ type BetaManagedAgentsPermissionPolicy struct {
 
 func (u *BetaManagedAgentsPermissionPolicy) UnmarshalJSON(data []byte) error {
 	*u = BetaManagedAgentsPermissionPolicy{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -38,33 +36,18 @@ func (u *BetaManagedAgentsPermissionPolicy) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaManagedAgentsAlwaysAllowPolicy](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsAlwaysAllowPolicy = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsAlwaysAskPolicy](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsAlwaysAskPolicy = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaManagedAgentsAlwaysAllowPolicy); closest.offer(member) {
+		*u = BetaManagedAgentsPermissionPolicy{BetaManagedAgentsAlwaysAllowPolicy: member}
 	}
-	if member, err := decodeMember[BetaManagedAgentsAlwaysAllowPolicy](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsAlwaysAllowPolicy = member
+	if member := new(BetaManagedAgentsAlwaysAskPolicy); closest.offer(member) {
+		*u = BetaManagedAgentsPermissionPolicy{BetaManagedAgentsAlwaysAskPolicy: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaManagedAgentsAlwaysAskPolicy](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsAlwaysAskPolicy = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

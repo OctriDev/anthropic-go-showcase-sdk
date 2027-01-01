@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsModelRequestFailedError A model request failed for a reason other than overload or rate-limiting.
 type BetaManagedAgentsModelRequestFailedError struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsModelRequestFailedErrorTypeEnum `json:"type"`
 	// Message Human-readable error description.
 	Message string `json:"message"`
@@ -50,12 +49,18 @@ func NewBetaManagedAgentsModelRequestFailedError(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsModelRequestFailedErrorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsModelRequestFailedErrorTypeEnum string
 
 const (
 	BetaManagedAgentsModelRequestFailedErrorTypeEnumModelRequestFailedError BetaManagedAgentsModelRequestFailedErrorTypeEnum = "model_request_failed_error"
 )
+
+func (value BetaManagedAgentsModelRequestFailedErrorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsModelRequestFailedErrorTypeEnumModelRequestFailedError,
+	)
+}
 
 func (value *BetaManagedAgentsModelRequestFailedErrorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

@@ -14,7 +14,6 @@ import (
 // produces no buffered event — its terminal span.model_request_end closes the preview. Only sent on
 // stream connections that opt in via event_deltas; never appears in event history.
 type BetaManagedAgentsEventDeltaEvent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsEventDeltaEventTypeEnum `json:"type"`
 	// EventId The id of the event being previewed. Matches event.id on the corresponding event_start and the buffered event that reconciles the preview.
 	EventId string `json:"event_id"`
@@ -56,12 +55,18 @@ func NewBetaManagedAgentsEventDeltaEvent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsEventDeltaEventTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsEventDeltaEventTypeEnum string
 
 const (
 	BetaManagedAgentsEventDeltaEventTypeEnumEventDelta BetaManagedAgentsEventDeltaEventTypeEnum = "event_delta"
 )
+
+func (value BetaManagedAgentsEventDeltaEventTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsEventDeltaEventTypeEnumEventDelta,
+	)
+}
 
 func (value *BetaManagedAgentsEventDeltaEventTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string
@@ -81,9 +86,7 @@ func (value *BetaManagedAgentsEventDeltaEventTypeEnum) UnmarshalJSON(data []byte
 	}
 }
 
-// BetaManagedAgentsEventDeltaEventContentDelta Typed representation of the `BetaManagedAgentsEventDeltaEvent_ContentDelta` API schema.
 type BetaManagedAgentsEventDeltaEventContentDelta struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsEventDeltaEventContentDeltaTypeEnum `json:"type"`
 	// Index Which entry in the previewed event's content array this fragment lands in. Insert content as that entry when the index is new; append to the existing entry otherwise.
 	Index *int64 `json:"index,omitempty"`
@@ -123,12 +126,18 @@ func NewBetaManagedAgentsEventDeltaEventContentDelta(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsEventDeltaEventContentDeltaTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsEventDeltaEventContentDeltaTypeEnum string
 
 const (
 	BetaManagedAgentsEventDeltaEventContentDeltaTypeEnumContentDelta BetaManagedAgentsEventDeltaEventContentDeltaTypeEnum = "content_delta"
 )
+
+func (value BetaManagedAgentsEventDeltaEventContentDeltaTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsEventDeltaEventContentDeltaTypeEnumContentDelta,
+	)
+}
 
 func (value *BetaManagedAgentsEventDeltaEventContentDeltaTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string
@@ -148,7 +157,6 @@ func (value *BetaManagedAgentsEventDeltaEventContentDeltaTypeEnum) UnmarshalJSON
 	}
 }
 
-// BetaManagedAgentsEventDeltaEventDelta represents a union type.
 type BetaManagedAgentsEventDeltaEventDelta struct {
 	BetaManagedAgentsEventDeltaEventContentDelta *BetaManagedAgentsEventDeltaEventContentDelta
 
@@ -228,7 +236,6 @@ const (
 // the preview. Only sent on stream connections that opt in via event_deltas; never appears in event
 // history.
 type BetaManagedAgentsEventStartEvent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsEventStartEventTypeEnum `json:"type"`
 	// Event The previewed event's type and id. The event type determines which delta types the
 	// preview's event_delta events carry: agent.message events stream content_delta fragments;
@@ -269,12 +276,18 @@ func NewBetaManagedAgentsEventStartEvent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsEventStartEventTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsEventStartEventTypeEnum string
 
 const (
 	BetaManagedAgentsEventStartEventTypeEnumEventStart BetaManagedAgentsEventStartEventTypeEnum = "event_start"
 )
+
+func (value BetaManagedAgentsEventStartEventTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsEventStartEventTypeEnumEventStart,
+	)
+}
 
 func (value *BetaManagedAgentsEventStartEventTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string
@@ -294,9 +307,7 @@ func (value *BetaManagedAgentsEventStartEventTypeEnum) UnmarshalJSON(data []byte
 	}
 }
 
-// BetaManagedAgentsEventStartEventAgentMessagePreview Typed representation of the `BetaManagedAgentsEventStartEvent_AgentMessagePreview` API schema.
 type BetaManagedAgentsEventStartEventAgentMessagePreview struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsEventStartEventAgentMessagePreviewTypeEnum `json:"type"`
 	// Id The id the buffered agent.message will carry if it is emitted. Matches the event_id on this preview's event_delta events.
 	Id string `json:"id"`
@@ -334,12 +345,18 @@ func NewBetaManagedAgentsEventStartEventAgentMessagePreview(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsEventStartEventAgentMessagePreviewTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsEventStartEventAgentMessagePreviewTypeEnum string
 
 const (
 	BetaManagedAgentsEventStartEventAgentMessagePreviewTypeEnumAgentMessage BetaManagedAgentsEventStartEventAgentMessagePreviewTypeEnum = "agent.message"
 )
+
+func (value BetaManagedAgentsEventStartEventAgentMessagePreviewTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsEventStartEventAgentMessagePreviewTypeEnumAgentMessage,
+	)
+}
 
 func (value *BetaManagedAgentsEventStartEventAgentMessagePreviewTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string
@@ -359,9 +376,7 @@ func (value *BetaManagedAgentsEventStartEventAgentMessagePreviewTypeEnum) Unmars
 	}
 }
 
-// BetaManagedAgentsEventStartEventAgentThinkingPreview Typed representation of the `BetaManagedAgentsEventStartEvent_AgentThinkingPreview` API schema.
 type BetaManagedAgentsEventStartEventAgentThinkingPreview struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsEventStartEventAgentThinkingPreviewTypeEnum `json:"type"`
 	// Id The id the buffered agent.thinking will carry if it is emitted. Start-only — no event_delta events follow.
 	Id string `json:"id"`
@@ -399,12 +414,18 @@ func NewBetaManagedAgentsEventStartEventAgentThinkingPreview(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsEventStartEventAgentThinkingPreviewTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsEventStartEventAgentThinkingPreviewTypeEnum string
 
 const (
 	BetaManagedAgentsEventStartEventAgentThinkingPreviewTypeEnumAgentThinking BetaManagedAgentsEventStartEventAgentThinkingPreviewTypeEnum = "agent.thinking"
 )
+
+func (value BetaManagedAgentsEventStartEventAgentThinkingPreviewTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsEventStartEventAgentThinkingPreviewTypeEnumAgentThinking,
+	)
+}
 
 func (value *BetaManagedAgentsEventStartEventAgentThinkingPreviewTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string
@@ -424,7 +445,6 @@ func (value *BetaManagedAgentsEventStartEventAgentThinkingPreviewTypeEnum) Unmar
 	}
 }
 
-// BetaManagedAgentsEventStartEventEvent represents a union type.
 type BetaManagedAgentsEventStartEventEvent struct {
 	BetaManagedAgentsEventStartEventAgentMessagePreview  *BetaManagedAgentsEventStartEventAgentMessagePreview
 	BetaManagedAgentsEventStartEventAgentThinkingPreview *BetaManagedAgentsEventStartEventAgentThinkingPreview
@@ -435,7 +455,6 @@ type BetaManagedAgentsEventStartEventEvent struct {
 
 func (u *BetaManagedAgentsEventStartEventEvent) UnmarshalJSON(data []byte) error {
 	*u = BetaManagedAgentsEventStartEventEvent{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -457,45 +476,18 @@ func (u *BetaManagedAgentsEventStartEventEvent) UnmarshalJSON(data []byte) error
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaManagedAgentsEventStartEventAgentMessagePreview](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsEventStartEventAgentMessagePreview = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsEventStartEventAgentThinkingPreview](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsEventStartEventAgentThinkingPreview = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaManagedAgentsEventStartEventAgentMessagePreview); closest.offer(member) {
+		*u = BetaManagedAgentsEventStartEventEvent{BetaManagedAgentsEventStartEventAgentMessagePreview: member}
 	}
-	if member, err := decodeMember[BetaManagedAgentsEventStartEventAgentMessagePreview](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsEventStartEventAgentMessagePreview = member
+	if member := new(BetaManagedAgentsEventStartEventAgentThinkingPreview); closest.offer(member) {
+		*u = BetaManagedAgentsEventStartEventEvent{BetaManagedAgentsEventStartEventAgentThinkingPreview: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaManagedAgentsEventStartEventAgentThinkingPreview](
-		data,
-	); err == nil && hasContent(
-		member,
-	) {
-		u.BetaManagedAgentsEventStartEventAgentThinkingPreview = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsCustomSkillParams A user-created custom skill.
 type BetaManagedAgentsCustomSkillParams struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsCustomSkillParamsTypeEnum `json:"type"`
 	// SkillId Tagged ID of the custom skill (e.g., "skill_01XJ5...").
 	SkillId string `json:"skill_id"`
@@ -64,12 +63,18 @@ func NewBetaManagedAgentsCustomSkillParams(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsCustomSkillParamsTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsCustomSkillParamsTypeEnum string
 
 const (
 	BetaManagedAgentsCustomSkillParamsTypeEnumCustom BetaManagedAgentsCustomSkillParamsTypeEnum = "custom"
 )
+
+func (value BetaManagedAgentsCustomSkillParamsTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsCustomSkillParamsTypeEnumCustom,
+	)
+}
 
 func (value *BetaManagedAgentsCustomSkillParamsTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

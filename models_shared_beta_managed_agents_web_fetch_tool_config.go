@@ -7,20 +7,14 @@ import "encoding/json"
 
 // BetaManagedAgentsWebFetchToolConfig Configuration for the web_fetch tool.
 type BetaManagedAgentsWebFetchToolConfig struct {
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
-	// Name Required `string` value serialized in the `name` wire field.
-	Name string `json:"name"`
-	// Enabled Required `boolean` value serialized in the `enabled` wire field.
-	Enabled bool `json:"enabled"`
+	Type    string `json:"type"`
+	Name    string `json:"name"`
+	Enabled bool   `json:"enabled"`
 	// PermissionPolicy Permission policy for tool execution.
 	PermissionPolicy BetaManagedAgentsPermissionPolicy `json:"permission_policy"`
-	// AllowedDomains Optional array value serialized in the `allowed_domains` wire field.
-	AllowedDomains []string `json:"allowed_domains,omitempty"`
-	// BlockedDomains Optional array value serialized in the `blocked_domains` wire field.
-	BlockedDomains []string `json:"blocked_domains,omitempty"`
-	// MaxContentTokens Optional API value serialized in the `max_content_tokens` wire field.
-	MaxContentTokens *int64 `json:"max_content_tokens,omitempty"`
+	AllowedDomains   []string                          `json:"allowed_domains,omitempty"`
+	BlockedDomains   []string                          `json:"blocked_domains,omitempty"`
+	MaxContentTokens *int64                            `json:"max_content_tokens,omitempty"`
 }
 
 func (value *BetaManagedAgentsWebFetchToolConfig) UnmarshalJSON(data []byte) error {

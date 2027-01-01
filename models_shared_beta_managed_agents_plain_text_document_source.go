@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsPlainTextDocumentSource Plain text document content.
 type BetaManagedAgentsPlainTextDocumentSource struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsPlainTextDocumentSourceTypeEnum `json:"type"`
 	// MediaType MIME type of the text content. Must be "text/plain".
 	MediaType BetaManagedAgentsPlainTextDocumentSourceMediaTypeEnum `json:"media_type"`
@@ -53,12 +52,18 @@ func NewBetaManagedAgentsPlainTextDocumentSource(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsPlainTextDocumentSourceTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsPlainTextDocumentSourceTypeEnum string
 
 const (
 	BetaManagedAgentsPlainTextDocumentSourceTypeEnumText BetaManagedAgentsPlainTextDocumentSourceTypeEnum = "text"
 )
+
+func (value BetaManagedAgentsPlainTextDocumentSourceTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsPlainTextDocumentSourceTypeEnumText,
+	)
+}
 
 func (value *BetaManagedAgentsPlainTextDocumentSourceTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string
@@ -84,3 +89,10 @@ type BetaManagedAgentsPlainTextDocumentSourceMediaTypeEnum string
 const (
 	BetaManagedAgentsPlainTextDocumentSourceMediaTypeEnumTextPlain BetaManagedAgentsPlainTextDocumentSourceMediaTypeEnum = "text/plain"
 )
+
+func (value BetaManagedAgentsPlainTextDocumentSourceMediaTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsPlainTextDocumentSourceMediaTypeEnumTextPlain,
+	)
+}

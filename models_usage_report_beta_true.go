@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaAnalyticsUsageBucketedResponse Typed representation of the `BetaAnalyticsUsageBucketedResponse` API schema.
 type BetaAnalyticsUsageBucketedResponse struct {
 	// Data Time buckets for this page, oldest first: one per `bucket_width` interval, including
 	// intervals with no data (their `results` list is empty). A page holds at most `limit` buckets.
@@ -75,7 +74,6 @@ func (value *BetaAnalyticsUsageBucketedResponse) bindResource(state *resourceSta
 	value.resource = state
 }
 
-// BetaAnalyticsUsageBucketedResult Typed representation of the `BetaAnalyticsUsageBucketedResult` API schema.
 type BetaAnalyticsUsageBucketedResult struct {
 	// CacheCreation The number of input tokens for cache creation.
 	CacheCreation BetaCacheCreation `json:"cache_creation"`
@@ -172,7 +170,6 @@ func NewBetaAnalyticsUsageBucketedResult(
 	return ConstructModel(fields)
 }
 
-// BetaAnalyticsUsageBucketedResultSpeedPresetEnum Required enumerated value serialized in the `speed` wire field.
 type BetaAnalyticsUsageBucketedResultSpeedPresetEnum string
 
 const (
@@ -180,7 +177,6 @@ const (
 	BetaAnalyticsUsageBucketedResultSpeedPresetEnumStandard BetaAnalyticsUsageBucketedResultSpeedPresetEnum = "standard"
 )
 
-// BetaAnalyticsUsageReportTimeBucket Typed representation of the `BetaAnalyticsUsageReportTimeBucket` API schema.
 type BetaAnalyticsUsageReportTimeBucket struct {
 	// EndingAt End of the time bucket (exclusive) in RFC 3339 format.
 	EndingAt string `json:"ending_at"`

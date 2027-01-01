@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsSessionResource represents a union type.
 type BetaManagedAgentsSessionResource struct {
 	BetaManagedAgentsGitHubRepositoryResource *BetaManagedAgentsGitHubRepositoryResource
 	BetaManagedAgentsFileResource             *BetaManagedAgentsFileResource
@@ -17,7 +16,6 @@ type BetaManagedAgentsSessionResource struct {
 
 func (u *BetaManagedAgentsSessionResource) UnmarshalJSON(data []byte) error {
 	*u = BetaManagedAgentsSessionResource{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -43,43 +41,21 @@ func (u *BetaManagedAgentsSessionResource) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaManagedAgentsGitHubRepositoryResource](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsGitHubRepositoryResource = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsFileResource](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsFileResource = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsMemoryStoreResource](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsMemoryStoreResource = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaManagedAgentsGitHubRepositoryResource); closest.offer(member) {
+		*u = BetaManagedAgentsSessionResource{BetaManagedAgentsGitHubRepositoryResource: member}
 	}
-	if member, err := decodeMember[BetaManagedAgentsGitHubRepositoryResource](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsGitHubRepositoryResource = member
+	if member := new(BetaManagedAgentsFileResource); closest.offer(member) {
+		*u = BetaManagedAgentsSessionResource{BetaManagedAgentsFileResource: member}
+	}
+	if member := new(BetaManagedAgentsMemoryStoreResource); closest.offer(member) {
+		*u = BetaManagedAgentsSessionResource{BetaManagedAgentsMemoryStoreResource: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaManagedAgentsFileResource](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsFileResource = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsMemoryStoreResource](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsMemoryStoreResource = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

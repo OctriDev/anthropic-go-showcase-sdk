@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaAnalyticsCostType Typed representation of the `BetaAnalyticsCostType` API schema.
 type BetaAnalyticsCostType string
 
 const (
@@ -27,7 +26,6 @@ const (
 	BetaAnalyticsProductFilterOfficeAgent    BetaAnalyticsProductFilter = "office_agent"
 )
 
-// BetaAnalyticsSortOrder Typed representation of the `BetaAnalyticsSortOrder` API schema.
 type BetaAnalyticsSortOrder string
 
 const (
@@ -72,7 +70,6 @@ func NewBetaAnalyticsUser(fields BetaAnalyticsUser) (*BetaAnalyticsUser, error) 
 	return ConstructModel(fields)
 }
 
-// BetaAnalyticsUserActor Typed representation of the `BetaAnalyticsUserActor` API schema.
 type BetaAnalyticsUserActor struct {
 	// Deleted True when the account has been deleted, or when the user is no longer a member of the
 	// organization or its associated organizations (for example, their membership was removed or they

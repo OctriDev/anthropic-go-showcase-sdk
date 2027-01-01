@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaCreateTunnelCertificateRequestBody Typed representation of the `BetaCreateTunnelCertificateRequestBody` API schema.
 type BetaCreateTunnelCertificateRequestBody struct {
 	// CaCertificatePem PEM-encoded X.509 CA certificate. Must contain exactly one certificate and no private-key material. Maximum 8KB.
 	CaCertificatePem string `json:"ca_certificate_pem"`
@@ -104,7 +103,6 @@ func (value *BetaListTunnelCertificatesResponse) bindResource(state *resourceSta
 	value.resource = state
 }
 
-// BetaCreateTunnelCertificateParams Typed representation of the `BetaCreateTunnelCertificateParams` API schema.
 type BetaCreateTunnelCertificateParams struct {
 	// CaCertificatePem PEM-encoded X.509 CA certificate. Must contain exactly one certificate and
 	// no private-key material.
@@ -147,9 +145,7 @@ func NewBetaCreateTunnelCertificateParams(
 	return ConstructModel(fields)
 }
 
-// BetaTunnelCertificateListResponse Typed representation of the `BetaTunnelCertificateListResponse` API schema.
 type BetaTunnelCertificateListResponse struct {
-	// Data Required array value serialized in the `data` wire field.
 	Data []BetaOrganizationTunnelCertificate `json:"data"`
 	// NextPage Opaque cursor for the next page, or `null` if there are no more results.
 	NextPage *string `json:"next_page"`

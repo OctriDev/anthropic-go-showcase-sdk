@@ -5,16 +5,12 @@ package sdk
 
 import "encoding/json"
 
-// BetaRequestToolSearchToolResultBlock Typed representation of the `BetaRequestToolSearchToolResultBlock` API schema.
 type BetaRequestToolSearchToolResultBlock struct {
 	// CacheControl Create a cache control breakpoint at this content block.
-	CacheControl *BetaCacheControlEphemeral `json:"cache_control,omitempty"`
-	// Content Required API value serialized in the `content` wire field.
-	Content BetaRequestToolSearchToolResultBlockContent `json:"content"`
-	// ToolUseId Required `string` value serialized in the `tool_use_id` wire field.
-	ToolUseId string `json:"tool_use_id"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	CacheControl *BetaCacheControlEphemeral                  `json:"cache_control,omitempty"`
+	Content      BetaRequestToolSearchToolResultBlockContent `json:"content"`
+	ToolUseId    string                                      `json:"tool_use_id"`
+	Type         string                                      `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }

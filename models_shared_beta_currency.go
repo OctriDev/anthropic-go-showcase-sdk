@@ -3,9 +3,10 @@
 
 package sdk
 
-// BetaCurrency Typed representation of the `BetaCurrency` API schema.
 type BetaCurrency string
 
 const (
 	BetaCurrencyUsd BetaCurrency = "USD"
 )
+
+func (value BetaCurrency) MarshalJSON() ([]byte, error) { return onlyValue(value, BetaCurrencyUsd) }

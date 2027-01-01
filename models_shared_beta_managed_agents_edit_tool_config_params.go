@@ -7,7 +7,6 @@ import "encoding/json"
 
 // BetaManagedAgentsEditToolConfigParams Configuration override for the edit tool.
 type BetaManagedAgentsEditToolConfigParams struct {
-	// Type Optional `string` value serialized in the `type` wire field.
 	Type *string `json:"type,omitempty"`
 	// Name Must be "edit".
 	Name string `json:"name"`

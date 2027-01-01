@@ -5,12 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// BetaSeatTierScope Typed representation of the `BetaSeatTierScope` API schema.
 type BetaSeatTierScope struct {
-	// SeatTier Required `string` value serialized in the `seat_tier` wire field.
 	SeatTier string `json:"seat_tier"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type     string `json:"type"`
 }
 
 func (value *BetaSeatTierScope) UnmarshalJSON(data []byte) error {

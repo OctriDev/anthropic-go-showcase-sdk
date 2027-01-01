@@ -310,7 +310,6 @@ func NewBetaAnalyticsConnectorOfficeProductMetrics(
 
 // BetaAnalyticsConnectorsResponse Response for GET /v1/organizations/analytics/connectors.
 type BetaAnalyticsConnectorsResponse struct {
-	// Data Required array value serialized in the `data` wire field.
 	Data []BetaAnalyticsConnectorActivity `json:"data"`
 	// NextPage Opaque cursor for the next page, or null if no more results
 	NextPage *string `json:"next_page"`

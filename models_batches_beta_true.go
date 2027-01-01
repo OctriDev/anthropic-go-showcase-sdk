@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaCreateMessageBatchParams Typed representation of the `BetaCreateMessageBatchParams` API schema.
 type BetaCreateMessageBatchParams struct {
 	// Requests List of requests for prompt completion. Each is an individual request to create a Message.
 	Requests []BetaMessageBatchIndividualRequestParams `json:"requests"`
@@ -45,9 +44,7 @@ func NewBetaCreateMessageBatchParams(fields BetaCreateMessageBatchParams) (*Beta
 	return ConstructModel(fields)
 }
 
-// BetaListResponseMessageBatch Typed representation of the `BetaListResponse_MessageBatch_` API schema.
 type BetaListResponseMessageBatch struct {
-	// Data Required array value serialized in the `data` wire field.
 	Data []BetaMessageBatch `json:"data"`
 	// FirstId First ID in the `data` list. Can be used as the `before_id` for the previous page.
 	FirstId *string `json:"first_id"`
@@ -104,7 +101,6 @@ func (value *BetaListResponseMessageBatch) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// BetaMessageBatchIndividualRequestParams Typed representation of the `BetaMessageBatchIndividualRequestParams` API schema.
 type BetaMessageBatchIndividualRequestParams struct {
 	// CustomId Developer-provided ID created for each request in a Message Batch. Useful for matching results to requests, as results may be given out of request order.
 	//

@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaGetMessagesUsageReportResponse Typed representation of the `BetaGetMessagesUsageReportResponse` API schema.
 type BetaGetMessagesUsageReportResponse struct {
 	// Data List of time buckets for this page, oldest first: one per `bucket_width` interval, including
 	// intervals with no usage (their `results` list is empty). A page holds at most `limit` buckets.
@@ -65,7 +64,6 @@ func (value *BetaGetMessagesUsageReportResponse) bindResource(state *resourceSta
 	value.resource = state
 }
 
-// BetaMessagesUsageReportGroupBy Typed representation of the `BetaMessagesUsageReportGroupBy` API schema.
 type BetaMessagesUsageReportGroupBy string
 
 const (
@@ -80,7 +78,6 @@ const (
 	BetaMessagesUsageReportGroupByWorkspaceId      BetaMessagesUsageReportGroupBy = "workspace_id"
 )
 
-// BetaMessagesUsageReportItem Typed representation of the `BetaMessagesUsageReportItem` API schema.
 type BetaMessagesUsageReportItem struct {
 	// UncachedInputTokens The number of uncached input tokens processed.
 	UncachedInputTokens int64 `json:"uncached_input_tokens"`
@@ -156,7 +153,6 @@ func NewBetaMessagesUsageReportItem(fields BetaMessagesUsageReportItem) (*BetaMe
 	return ConstructModel(fields)
 }
 
-// BetaMessagesUsageReportTimeBucket Typed representation of the `BetaMessagesUsageReportTimeBucket` API schema.
 type BetaMessagesUsageReportTimeBucket struct {
 	// StartingAt Start of the time bucket (inclusive) in RFC 3339 format.
 	StartingAt string `json:"starting_at"`
@@ -201,7 +197,6 @@ func NewBetaMessagesUsageReportTimeBucket(
 	return ConstructModel(fields)
 }
 
-// BetaMessagesUsageReportTimeBucketWidth Typed representation of the `BetaMessagesUsageReportTimeBucketWidth` API schema.
 type BetaMessagesUsageReportTimeBucketWidth string
 
 const (
@@ -210,7 +205,6 @@ const (
 	BetaMessagesUsageReportTimeBucketWidthV1m BetaMessagesUsageReportTimeBucketWidth = "1m"
 )
 
-// BetaUsageReportServiceTier Typed representation of the `BetaUsageReportServiceTier` API schema.
 type BetaUsageReportServiceTier string
 
 const (

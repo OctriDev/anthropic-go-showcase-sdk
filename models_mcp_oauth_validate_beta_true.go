@@ -17,7 +17,6 @@ const (
 
 // BetaManagedAgentsCredentialValidation Result of live-probing a credential against its configured MCP server.
 type BetaManagedAgentsCredentialValidation struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsCredentialValidationTypeEnum `json:"type"`
 	// CredentialId Unique identifier of the credential that was validated.
 	CredentialId string `json:"credential_id"`
@@ -90,12 +89,18 @@ func (value *BetaManagedAgentsCredentialValidation) bindResource(state *resource
 	value.resource = state
 }
 
-// BetaManagedAgentsCredentialValidationTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsCredentialValidationTypeEnum string
 
 const (
 	BetaManagedAgentsCredentialValidationTypeEnumVaultCredentialValidation BetaManagedAgentsCredentialValidationTypeEnum = "vault_credential_validation"
 )
+
+func (value BetaManagedAgentsCredentialValidationTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsCredentialValidationTypeEnumVaultCredentialValidation,
+	)
+}
 
 // BetaManagedAgentsCredentialValidationStatus Overall verdict of a credential validation probe.
 type BetaManagedAgentsCredentialValidationStatus string

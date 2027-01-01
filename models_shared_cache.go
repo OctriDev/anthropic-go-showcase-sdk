@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// CacheControlEphemeral Typed representation of the `CacheControlEphemeral` API schema.
 type CacheControlEphemeral struct {
 	// Ttl The time-to-live for the cache control breakpoint.
 	//
@@ -14,9 +13,8 @@ type CacheControlEphemeral struct {
 	// - `1h`: 1 hour
 	//
 	// Defaults to `5m`. See [prompt caching pricing](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) for details.
-	Ttl *CacheControlEphemeralTtlEnum `json:"ttl,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Ttl  *CacheControlEphemeralTtlEnum `json:"ttl,omitempty"`
+	Type string                        `json:"type"`
 }
 
 func (value *CacheControlEphemeral) UnmarshalJSON(data []byte) error {
@@ -60,7 +58,6 @@ const (
 	CacheControlEphemeralTtlEnumV1h CacheControlEphemeralTtlEnum = "1h"
 )
 
-// CacheCreation Typed representation of the `CacheCreation` API schema.
 type CacheCreation struct {
 	// Ephemeral1hInputTokens The number of input tokens used to create the 1 hour cache entry.
 	Ephemeral1hInputTokens int64 `json:"ephemeral_1h_input_tokens"`

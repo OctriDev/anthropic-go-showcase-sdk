@@ -20,7 +20,6 @@ const (
 	BetaAllowedCallerCodeExecution20260521 BetaAllowedCaller = "code_execution_20260521"
 )
 
-// BetaAllowedInferenceGeo Typed representation of the `BetaAllowedInferenceGeo` API schema.
 type BetaAllowedInferenceGeo string
 
 const (

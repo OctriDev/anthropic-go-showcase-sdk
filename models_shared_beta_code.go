@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaCodeExecutionToolResultErrorCode Typed representation of the `BetaCodeExecutionToolResultErrorCode` API schema.
 type BetaCodeExecutionToolResultErrorCode string
 
 const (
@@ -15,9 +14,7 @@ const (
 	BetaCodeExecutionToolResultErrorCodeExecutionTimeExceeded BetaCodeExecutionToolResultErrorCode = "execution_time_exceeded"
 )
 
-// BetaCodeExecutionTool20250522 Typed representation of the `BetaCodeExecutionTool_20250522` API schema.
 type BetaCodeExecutionTool20250522 struct {
-	// AllowedCallers Optional array value serialized in the `allowed_callers` wire field.
 	AllowedCallers []BetaAllowedCaller `json:"allowed_callers,omitempty"`
 	// CacheControl Create a cache control breakpoint at this content block.
 	CacheControl *BetaCacheControlEphemeral `json:"cache_control,omitempty"`
@@ -28,9 +25,8 @@ type BetaCodeExecutionTool20250522 struct {
 	// This is how the tool will be called by the model and in `tool_use` blocks.
 	Name string `json:"name"`
 	// Strict When true, guarantees schema validation on tool names and inputs
-	Strict *bool `json:"strict,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Strict *bool  `json:"strict,omitempty"`
+	Type   string `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }
@@ -71,9 +67,7 @@ func NewBetaCodeExecutionTool20250522(fields BetaCodeExecutionTool20250522) (*Be
 	return ConstructModel(fields)
 }
 
-// BetaCodeExecutionTool20250825 Typed representation of the `BetaCodeExecutionTool_20250825` API schema.
 type BetaCodeExecutionTool20250825 struct {
-	// AllowedCallers Optional array value serialized in the `allowed_callers` wire field.
 	AllowedCallers []BetaAllowedCaller `json:"allowed_callers,omitempty"`
 	// CacheControl Create a cache control breakpoint at this content block.
 	CacheControl *BetaCacheControlEphemeral `json:"cache_control,omitempty"`
@@ -84,9 +78,8 @@ type BetaCodeExecutionTool20250825 struct {
 	// This is how the tool will be called by the model and in `tool_use` blocks.
 	Name string `json:"name"`
 	// Strict When true, guarantees schema validation on tool names and inputs
-	Strict *bool `json:"strict,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Strict *bool  `json:"strict,omitempty"`
+	Type   string `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }
@@ -129,7 +122,6 @@ func NewBetaCodeExecutionTool20250825(fields BetaCodeExecutionTool20250825) (*Be
 
 // BetaCodeExecutionTool20260120 Code execution tool with REPL state persistence (daemon mode + gVisor checkpoint).
 type BetaCodeExecutionTool20260120 struct {
-	// AllowedCallers Optional array value serialized in the `allowed_callers` wire field.
 	AllowedCallers []BetaAllowedCaller `json:"allowed_callers,omitempty"`
 	// CacheControl Create a cache control breakpoint at this content block.
 	CacheControl *BetaCacheControlEphemeral `json:"cache_control,omitempty"`
@@ -140,9 +132,8 @@ type BetaCodeExecutionTool20260120 struct {
 	// This is how the tool will be called by the model and in `tool_use` blocks.
 	Name string `json:"name"`
 	// Strict When true, guarantees schema validation on tool names and inputs
-	Strict *bool `json:"strict,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Strict *bool  `json:"strict,omitempty"`
+	Type   string `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }
@@ -185,7 +176,6 @@ func NewBetaCodeExecutionTool20260120(fields BetaCodeExecutionTool20260120) (*Be
 
 // BetaCodeExecutionTool20260521 Code execution tool with REPL state persistence.
 type BetaCodeExecutionTool20260521 struct {
-	// AllowedCallers Optional array value serialized in the `allowed_callers` wire field.
 	AllowedCallers []BetaAllowedCaller `json:"allowed_callers,omitempty"`
 	// CacheControl Create a cache control breakpoint at this content block.
 	CacheControl *BetaCacheControlEphemeral `json:"cache_control,omitempty"`
@@ -196,9 +186,8 @@ type BetaCodeExecutionTool20260521 struct {
 	// This is how the tool will be called by the model and in `tool_use` blocks.
 	Name string `json:"name"`
 	// Strict When true, guarantees schema validation on tool names and inputs
-	Strict *bool `json:"strict,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Strict *bool  `json:"strict,omitempty"`
+	Type   string `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }

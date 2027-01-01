@@ -8,7 +8,6 @@ import (
 	"fmt"
 )
 
-// BetaManagedAgentsCredentialUpdateAuth represents a union type.
 type BetaManagedAgentsCredentialUpdateAuth struct {
 	BetaManagedAgentsMcpOauthUpdateParams            *BetaManagedAgentsMcpOauthUpdateParams
 	BetaManagedAgentsStaticBearerUpdateParams        *BetaManagedAgentsStaticBearerUpdateParams
@@ -20,7 +19,6 @@ type BetaManagedAgentsCredentialUpdateAuth struct {
 
 func (u *BetaManagedAgentsCredentialUpdateAuth) UnmarshalJSON(data []byte) error {
 	*u = BetaManagedAgentsCredentialUpdateAuth{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -46,48 +44,21 @@ func (u *BetaManagedAgentsCredentialUpdateAuth) UnmarshalJSON(data []byte) error
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaManagedAgentsMcpOauthUpdateParams](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsMcpOauthUpdateParams = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsStaticBearerUpdateParams](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsStaticBearerUpdateParams = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsEnvironmentVariableUpdateParams](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsEnvironmentVariableUpdateParams = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaManagedAgentsMcpOauthUpdateParams); closest.offer(member) {
+		*u = BetaManagedAgentsCredentialUpdateAuth{BetaManagedAgentsMcpOauthUpdateParams: member}
 	}
-	if member, err := decodeMember[BetaManagedAgentsMcpOauthUpdateParams](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsMcpOauthUpdateParams = member
+	if member := new(BetaManagedAgentsStaticBearerUpdateParams); closest.offer(member) {
+		*u = BetaManagedAgentsCredentialUpdateAuth{BetaManagedAgentsStaticBearerUpdateParams: member}
+	}
+	if member := new(BetaManagedAgentsEnvironmentVariableUpdateParams); closest.offer(member) {
+		*u = BetaManagedAgentsCredentialUpdateAuth{BetaManagedAgentsEnvironmentVariableUpdateParams: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaManagedAgentsStaticBearerUpdateParams](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsStaticBearerUpdateParams = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsEnvironmentVariableUpdateParams](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsEnvironmentVariableUpdateParams = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil
@@ -123,9 +94,77 @@ func UnmarshalBetaManagedAgentsCredentialUpdateAuth(v any) BetaManagedAgentsCred
 	return result
 }
 
+// BetaManagedAgentsDeletedCredential Confirmation of a deleted credential.
+type BetaManagedAgentsDeletedCredential struct {
+	Type BetaManagedAgentsDeletedCredentialTypeEnum `json:"type"`
+	// Id Unique identifier of the deleted credential.
+	Id string `json:"id"`
+
+	resource *resourceState
+}
+
+func (value *BetaManagedAgentsDeletedCredential) UnmarshalJSON(data []byte) error {
+	type BetaManagedAgentsDeletedCredentialAlias BetaManagedAgentsDeletedCredential
+	var decoded BetaManagedAgentsDeletedCredentialAlias
+	if err := json.Unmarshal(data, &decoded); err != nil {
+		return err
+	}
+	*value = BetaManagedAgentsDeletedCredential(decoded)
+	var rawFields map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawFields); err != nil {
+		return err
+	}
+	if err := ValidateRequired(rawFields, []string{"type", "id"}); err != nil {
+		return err
+	}
+	if err := ValidateNotNull(rawFields, []string{"type", "id"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+// NewBetaManagedAgentsDeletedCredential returns a validated BetaManagedAgentsDeletedCredential built from named fields.
+// Optional fields may be left unset; a value that violates the schema is
+// reported as *SdkValidationError.
+func NewBetaManagedAgentsDeletedCredential(
+	fields BetaManagedAgentsDeletedCredential,
+) (*BetaManagedAgentsDeletedCredential, error) {
+	return ConstructModel(fields)
+}
+
+// ToMap returns the BetaManagedAgentsDeletedCredential keyed by wire name as the API sent it, fields
+// this SDK does not declare included. A BetaManagedAgentsDeletedCredential built in code reports
+// its fields.
+func (value BetaManagedAgentsDeletedCredential) ToMap() (map[string]any, error) {
+	return resourceMap(value.resource, value)
+}
+
+// ToJSON returns the BetaManagedAgentsDeletedCredential as the API sent it. A BetaManagedAgentsDeletedCredential built in
+// code is encoded from its fields.
+func (value BetaManagedAgentsDeletedCredential) ToJSON() (string, error) {
+	data, err := resourceJSON(value.resource, value)
+	return string(data), err
+}
+
+func (value *BetaManagedAgentsDeletedCredential) bindResource(state *resourceState) {
+	value.resource = state
+}
+
+type BetaManagedAgentsDeletedCredentialTypeEnum string
+
+const (
+	BetaManagedAgentsDeletedCredentialTypeEnumVaultCredentialDeleted BetaManagedAgentsDeletedCredentialTypeEnum = "vault_credential_deleted"
+)
+
+func (value BetaManagedAgentsDeletedCredentialTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsDeletedCredentialTypeEnumVaultCredentialDeleted,
+	)
+}
+
 // BetaManagedAgentsEnvironmentVariableUpdateParams Parameters for updating an environment variable credential. `secret_name` is immutable.
 type BetaManagedAgentsEnvironmentVariableUpdateParams struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsEnvironmentVariableUpdateParamsTypeEnum `json:"type"`
 	// SecretValue Updated secret value.
 	SecretValue *string `json:"secret_value,omitempty"`
@@ -178,12 +217,18 @@ func NewBetaManagedAgentsEnvironmentVariableUpdateParams(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsEnvironmentVariableUpdateParamsTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsEnvironmentVariableUpdateParamsTypeEnum string
 
 const (
 	BetaManagedAgentsEnvironmentVariableUpdateParamsTypeEnumEnvironmentVariable BetaManagedAgentsEnvironmentVariableUpdateParamsTypeEnum = "environment_variable"
 )
+
+func (value BetaManagedAgentsEnvironmentVariableUpdateParamsTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsEnvironmentVariableUpdateParamsTypeEnumEnvironmentVariable,
+	)
+}
 
 func (value *BetaManagedAgentsEnvironmentVariableUpdateParamsTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string
@@ -225,8 +270,7 @@ type BetaManagedAgentsMcpOauthRefreshUpdateParams struct {
 	// RefreshToken Updated OAuth refresh token.
 	RefreshToken *string `json:"refresh_token,omitempty"`
 	// Scope Updated OAuth scope for the refresh request.
-	Scope *string `json:"scope,omitempty"`
-	// TokenEndpointAuth Optional object value serialized in the `token_endpoint_auth` wire field.
+	Scope             *string                                                        `json:"scope,omitempty"`
 	TokenEndpointAuth *BetaManagedAgentsMcpOauthRefreshUpdateParamsTokenEndpointAuth `json:"token_endpoint_auth,omitempty"`
 	// NullFields names the fields to send as null, such as "RefreshToken".
 	NullFields []string `json:"-"`
@@ -252,12 +296,10 @@ func NewBetaManagedAgentsMcpOauthRefreshUpdateParams(
 
 // BetaManagedAgentsMcpOauthUpdateParams Parameters for updating an MCP OAuth credential. The `mcp_server_url` is immutable.
 type BetaManagedAgentsMcpOauthUpdateParams struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsMcpOauthUpdateParamsTypeEnum `json:"type"`
 	// AccessToken Updated OAuth access token.
 	AccessToken *string `json:"access_token,omitempty"`
-	// ExpiresAt Optional API value serialized in the `expires_at` wire field.
-	ExpiresAt *string `json:"expires_at,omitempty"`
+	ExpiresAt   *string `json:"expires_at,omitempty"`
 	// Refresh Updated refresh token configuration.
 	Refresh *BetaManagedAgentsMcpOauthRefreshUpdateParams `json:"refresh,omitempty"`
 	// NullFields names the fields to send as null, such as "AccessToken".
@@ -305,12 +347,18 @@ func NewBetaManagedAgentsMcpOauthUpdateParams(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsMcpOauthUpdateParamsTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsMcpOauthUpdateParamsTypeEnum string
 
 const (
 	BetaManagedAgentsMcpOauthUpdateParamsTypeEnumMcpOauth BetaManagedAgentsMcpOauthUpdateParamsTypeEnum = "mcp_oauth"
 )
+
+func (value BetaManagedAgentsMcpOauthUpdateParamsTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsMcpOauthUpdateParamsTypeEnumMcpOauth,
+	)
+}
 
 func (value *BetaManagedAgentsMcpOauthUpdateParamsTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string
@@ -332,7 +380,6 @@ func (value *BetaManagedAgentsMcpOauthUpdateParamsTypeEnum) UnmarshalJSON(data [
 
 // BetaManagedAgentsStaticBearerUpdateParams Parameters for updating a static bearer token credential. The `mcp_server_url` is immutable.
 type BetaManagedAgentsStaticBearerUpdateParams struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsStaticBearerUpdateParamsTypeEnum `json:"type"`
 	// Token Updated static bearer token value.
 	Token *string `json:"token,omitempty"`
@@ -381,12 +428,18 @@ func NewBetaManagedAgentsStaticBearerUpdateParams(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsStaticBearerUpdateParamsTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsStaticBearerUpdateParamsTypeEnum string
 
 const (
 	BetaManagedAgentsStaticBearerUpdateParamsTypeEnumStaticBearer BetaManagedAgentsStaticBearerUpdateParamsTypeEnum = "static_bearer"
 )
+
+func (value BetaManagedAgentsStaticBearerUpdateParamsTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsStaticBearerUpdateParamsTypeEnumStaticBearer,
+	)
+}
 
 func (value *BetaManagedAgentsStaticBearerUpdateParamsTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string
@@ -408,7 +461,6 @@ func (value *BetaManagedAgentsStaticBearerUpdateParamsTypeEnum) UnmarshalJSON(da
 
 // BetaManagedAgentsTokenEndpointAuthBasicUpdateParam Updated HTTP Basic authentication parameters for the token endpoint.
 type BetaManagedAgentsTokenEndpointAuthBasicUpdateParam struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsTokenEndpointAuthBasicUpdateParamTypeEnum `json:"type"`
 	// ClientSecret Updated OAuth client secret.
 	ClientSecret *string `json:"client_secret,omitempty"`
@@ -457,12 +509,18 @@ func NewBetaManagedAgentsTokenEndpointAuthBasicUpdateParam(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsTokenEndpointAuthBasicUpdateParamTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsTokenEndpointAuthBasicUpdateParamTypeEnum string
 
 const (
 	BetaManagedAgentsTokenEndpointAuthBasicUpdateParamTypeEnumClientSecretBasic BetaManagedAgentsTokenEndpointAuthBasicUpdateParamTypeEnum = "client_secret_basic"
 )
+
+func (value BetaManagedAgentsTokenEndpointAuthBasicUpdateParamTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsTokenEndpointAuthBasicUpdateParamTypeEnumClientSecretBasic,
+	)
+}
 
 func (value *BetaManagedAgentsTokenEndpointAuthBasicUpdateParamTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string
@@ -484,7 +542,6 @@ func (value *BetaManagedAgentsTokenEndpointAuthBasicUpdateParamTypeEnum) Unmarsh
 
 // BetaManagedAgentsTokenEndpointAuthPostUpdateParam Updated POST body authentication parameters for the token endpoint.
 type BetaManagedAgentsTokenEndpointAuthPostUpdateParam struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsTokenEndpointAuthPostUpdateParamTypeEnum `json:"type"`
 	// ClientSecret Updated OAuth client secret.
 	ClientSecret *string `json:"client_secret,omitempty"`
@@ -533,12 +590,18 @@ func NewBetaManagedAgentsTokenEndpointAuthPostUpdateParam(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsTokenEndpointAuthPostUpdateParamTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsTokenEndpointAuthPostUpdateParamTypeEnum string
 
 const (
 	BetaManagedAgentsTokenEndpointAuthPostUpdateParamTypeEnumClientSecretPost BetaManagedAgentsTokenEndpointAuthPostUpdateParamTypeEnum = "client_secret_post"
 )
+
+func (value BetaManagedAgentsTokenEndpointAuthPostUpdateParamTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsTokenEndpointAuthPostUpdateParamTypeEnumClientSecretPost,
+	)
+}
 
 func (value *BetaManagedAgentsTokenEndpointAuthPostUpdateParamTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string
@@ -558,7 +621,6 @@ func (value *BetaManagedAgentsTokenEndpointAuthPostUpdateParamTypeEnum) Unmarsha
 	}
 }
 
-// BetaManagedAgentsUpdateCredentialRequestBody Typed representation of the `BetaManagedAgentsUpdateCredentialRequestBody` API schema.
 type BetaManagedAgentsUpdateCredentialRequestBody struct {
 	// DisplayName Updated human-readable name for the credential. 1-255 characters.
 	DisplayName *string `json:"display_name,omitempty"`
@@ -588,7 +650,6 @@ func NewBetaManagedAgentsUpdateCredentialRequestBody(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsMcpOauthRefreshUpdateParamsTokenEndpointAuth represents a union type.
 type BetaManagedAgentsMcpOauthRefreshUpdateParamsTokenEndpointAuth struct {
 	BetaManagedAgentsTokenEndpointAuthBasicUpdateParam *BetaManagedAgentsTokenEndpointAuthBasicUpdateParam
 	BetaManagedAgentsTokenEndpointAuthPostUpdateParam  *BetaManagedAgentsTokenEndpointAuthPostUpdateParam
@@ -599,7 +660,6 @@ type BetaManagedAgentsMcpOauthRefreshUpdateParamsTokenEndpointAuth struct {
 
 func (u *BetaManagedAgentsMcpOauthRefreshUpdateParamsTokenEndpointAuth) UnmarshalJSON(data []byte) error {
 	*u = BetaManagedAgentsMcpOauthRefreshUpdateParamsTokenEndpointAuth{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -621,41 +681,22 @@ func (u *BetaManagedAgentsMcpOauthRefreshUpdateParamsTokenEndpointAuth) Unmarsha
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaManagedAgentsTokenEndpointAuthBasicUpdateParam](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsTokenEndpointAuthBasicUpdateParam = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsTokenEndpointAuthPostUpdateParam](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsTokenEndpointAuthPostUpdateParam = member
-			return nil
+	closest := newMemberChoice(data)
+	if member := new(BetaManagedAgentsTokenEndpointAuthBasicUpdateParam); closest.offer(member) {
+		*u = BetaManagedAgentsMcpOauthRefreshUpdateParamsTokenEndpointAuth{
+			BetaManagedAgentsTokenEndpointAuthBasicUpdateParam: member,
 		}
 	}
-	if member, err := decodeMember[BetaManagedAgentsTokenEndpointAuthBasicUpdateParam](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsTokenEndpointAuthBasicUpdateParam = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
+	if member := new(BetaManagedAgentsTokenEndpointAuthPostUpdateParam); closest.offer(member) {
+		*u = BetaManagedAgentsMcpOauthRefreshUpdateParamsTokenEndpointAuth{
+			BetaManagedAgentsTokenEndpointAuthPostUpdateParam: member,
+		}
 	}
-	if member, err := decodeMember[BetaManagedAgentsTokenEndpointAuthPostUpdateParam](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsTokenEndpointAuthPostUpdateParam = member
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

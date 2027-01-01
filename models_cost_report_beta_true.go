@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaAnalyticsCostBucketedResponse Typed representation of the `BetaAnalyticsCostBucketedResponse` API schema.
 type BetaAnalyticsCostBucketedResponse struct {
 	// Data Time buckets for this page, oldest first: one per `bucket_width` interval, including
 	// intervals with no data (their `results` list is empty). A page holds at most `limit` buckets.
@@ -75,7 +74,6 @@ func (value *BetaAnalyticsCostBucketedResponse) bindResource(state *resourceStat
 	value.resource = state
 }
 
-// BetaAnalyticsCostBucketedResult Typed representation of the `BetaAnalyticsCostBucketedResult` API schema.
 type BetaAnalyticsCostBucketedResult struct {
 	// Amount Amount (post-discount, pre-credit) in fractional cents.
 	Amount string `json:"amount"`
@@ -156,7 +154,6 @@ func NewBetaAnalyticsCostBucketedResult(
 	return ConstructModel(fields)
 }
 
-// BetaAnalyticsCostBucketedResultSpeedPresetEnum Required enumerated value serialized in the `speed` wire field.
 type BetaAnalyticsCostBucketedResultSpeedPresetEnum string
 
 const (
@@ -164,7 +161,6 @@ const (
 	BetaAnalyticsCostBucketedResultSpeedPresetEnumStandard BetaAnalyticsCostBucketedResultSpeedPresetEnum = "standard"
 )
 
-// BetaAnalyticsCostReportTimeBucket Typed representation of the `BetaAnalyticsCostReportTimeBucket` API schema.
 type BetaAnalyticsCostReportTimeBucket struct {
 	// EndingAt End of the time bucket (exclusive) in RFC 3339 format.
 	EndingAt string `json:"ending_at"`
@@ -211,7 +207,6 @@ func NewBetaAnalyticsCostReportTimeBucket(
 	return ConstructModel(fields)
 }
 
-// BetaCostReportGroupBy Typed representation of the `BetaCostReportGroupBy` API schema.
 type BetaCostReportGroupBy string
 
 const (
@@ -219,7 +214,6 @@ const (
 	BetaCostReportGroupByWorkspaceId BetaCostReportGroupBy = "workspace_id"
 )
 
-// BetaCostReportItem Typed representation of the `BetaCostReportItem` API schema.
 type BetaCostReportItem struct {
 	// Currency Currency code for the cost amount. Currently always `"USD"`.
 	Currency string `json:"currency"`
@@ -271,7 +265,6 @@ func NewBetaCostReportItem(fields BetaCostReportItem) (*BetaCostReportItem, erro
 	return ConstructModel(fields)
 }
 
-// BetaCostReportServiceTier Typed representation of the `BetaCostReportServiceTier` API schema.
 type BetaCostReportServiceTier string
 
 const (
@@ -279,7 +272,6 @@ const (
 	BetaCostReportServiceTierStandard BetaCostReportServiceTier = "standard"
 )
 
-// BetaCostReportTimeBucket Typed representation of the `BetaCostReportTimeBucket` API schema.
 type BetaCostReportTimeBucket struct {
 	// StartingAt Start of the time bucket (inclusive) in RFC 3339 format.
 	StartingAt string `json:"starting_at"`
@@ -322,14 +314,19 @@ func NewBetaCostReportTimeBucket(fields BetaCostReportTimeBucket) (*BetaCostRepo
 	return ConstructModel(fields)
 }
 
-// BetaCostReportTimeBucketWidth Typed representation of the `BetaCostReportTimeBucketWidth` API schema.
 type BetaCostReportTimeBucketWidth string
 
 const (
 	BetaCostReportTimeBucketWidthV1d BetaCostReportTimeBucketWidth = "1d"
 )
 
-// BetaCostType Typed representation of the `BetaCostType` API schema.
+func (value BetaCostReportTimeBucketWidth) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaCostReportTimeBucketWidthV1d,
+	)
+}
+
 type BetaCostType string
 
 const (
@@ -339,7 +336,6 @@ const (
 	BetaCostTypeWebSearch     BetaCostType = "web_search"
 )
 
-// BetaGetCostReportResponse Typed representation of the `BetaGetCostReportResponse` API schema.
 type BetaGetCostReportResponse struct {
 	// Data List of time buckets for this page, oldest first: one per `bucket_width` interval, including
 	// intervals with no costs (their `results` list is empty). A page holds at most `limit` buckets.

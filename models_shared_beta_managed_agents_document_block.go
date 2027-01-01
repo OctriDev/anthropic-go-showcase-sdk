@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsDocumentBlock Document content, either specified directly as base64 data, as text, or as a reference via a URL.
 type BetaManagedAgentsDocumentBlock struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsDocumentBlockTypeEnum `json:"type"`
 	// Source The source of the document data.
 	Source BetaManagedAgentsDocumentSource `json:"source"`
@@ -61,12 +60,18 @@ func NewBetaManagedAgentsDocumentBlock(fields BetaManagedAgentsDocumentBlock) (*
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsDocumentBlockTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsDocumentBlockTypeEnum string
 
 const (
 	BetaManagedAgentsDocumentBlockTypeEnumDocument BetaManagedAgentsDocumentBlockTypeEnum = "document"
 )
+
+func (value BetaManagedAgentsDocumentBlockTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsDocumentBlockTypeEnumDocument,
+	)
+}
 
 func (value *BetaManagedAgentsDocumentBlockTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

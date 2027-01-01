@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsStreamSessionThreadEvents represents a union type.
 type BetaManagedAgentsStreamSessionThreadEvents struct {
 	BetaManagedAgentsUserMessageEvent                    *BetaManagedAgentsUserMessageEvent
 	BetaManagedAgentsUserInterruptEvent                  *BetaManagedAgentsUserInterruptEvent
@@ -51,7 +50,6 @@ type BetaManagedAgentsStreamSessionThreadEvents struct {
 
 func (u *BetaManagedAgentsStreamSessionThreadEvents) UnmarshalJSON(data []byte) error {
 	*u = BetaManagedAgentsStreamSessionThreadEvents{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -213,466 +211,123 @@ func (u *BetaManagedAgentsStreamSessionThreadEvents) UnmarshalJSON(data []byte) 
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaManagedAgentsUserMessageEvent](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsUserMessageEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsUserInterruptEvent](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsUserInterruptEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsUserToolConfirmationEvent](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsUserToolConfirmationEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsUserCustomToolResultEvent](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsUserCustomToolResultEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsAgentCustomToolUseEvent](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsAgentCustomToolUseEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsAgentMessageEvent](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsAgentMessageEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsAgentThinkingEvent](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsAgentThinkingEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsAgentMcpToolUseEvent](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsAgentMcpToolUseEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsAgentMcpToolResultEvent](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsAgentMcpToolResultEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsAgentToolUseEvent](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsAgentToolUseEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsAgentToolResultEvent](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsAgentToolResultEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsAgentThreadMessageReceivedEvent](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsAgentThreadMessageReceivedEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsAgentThreadMessageSentEvent](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsAgentThreadMessageSentEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsAgentThreadContextCompactedEvent](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsAgentThreadContextCompactedEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsSessionErrorEvent](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsSessionErrorEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsSessionStatusRescheduledEvent](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsSessionStatusRescheduledEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsSessionStatusRunningEvent](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsSessionStatusRunningEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsSessionStatusIdleEvent](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsSessionStatusIdleEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsSessionStatusTerminatedEvent](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsSessionStatusTerminatedEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsSessionThreadCreatedEvent](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsSessionThreadCreatedEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsSpanOutcomeEvaluationStartEvent](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsSpanOutcomeEvaluationStartEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsSpanOutcomeEvaluationEndEvent](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsSpanOutcomeEvaluationEndEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsSpanModelRequestStartEvent](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsSpanModelRequestStartEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsSpanModelRequestEndEvent](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsSpanModelRequestEndEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsUserDefineOutcomeEvent](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsUserDefineOutcomeEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsSessionDeletedEvent](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsSessionDeletedEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsSessionThreadStatusRunningEvent](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsSessionThreadStatusRunningEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsSessionThreadStatusIdleEvent](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsSessionThreadStatusIdleEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsSessionThreadStatusTerminatedEvent](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsSessionThreadStatusTerminatedEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsUserToolResultEvent](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsUserToolResultEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsSessionThreadStatusRescheduledEvent](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsSessionThreadStatusRescheduledEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsSessionUpdatedEvent](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsSessionUpdatedEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsEventStartEvent](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsEventStartEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsEventDeltaEvent](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsEventDeltaEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsSystemMessageEvent](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsSystemMessageEvent = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsSessionUsageEvent](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsSessionUsageEvent = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaManagedAgentsUserMessageEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsUserMessageEvent: member}
 	}
-	if member, err := decodeMember[BetaManagedAgentsUserMessageEvent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsUserMessageEvent = member
+	if member := new(BetaManagedAgentsUserInterruptEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsUserInterruptEvent: member}
+	}
+	if member := new(BetaManagedAgentsUserToolConfirmationEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsUserToolConfirmationEvent: member}
+	}
+	if member := new(BetaManagedAgentsUserCustomToolResultEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsUserCustomToolResultEvent: member}
+	}
+	if member := new(BetaManagedAgentsAgentCustomToolUseEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsAgentCustomToolUseEvent: member}
+	}
+	if member := new(BetaManagedAgentsAgentMessageEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsAgentMessageEvent: member}
+	}
+	if member := new(BetaManagedAgentsAgentThinkingEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsAgentThinkingEvent: member}
+	}
+	if member := new(BetaManagedAgentsAgentMcpToolUseEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsAgentMcpToolUseEvent: member}
+	}
+	if member := new(BetaManagedAgentsAgentMcpToolResultEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsAgentMcpToolResultEvent: member}
+	}
+	if member := new(BetaManagedAgentsAgentToolUseEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsAgentToolUseEvent: member}
+	}
+	if member := new(BetaManagedAgentsAgentToolResultEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsAgentToolResultEvent: member}
+	}
+	if member := new(BetaManagedAgentsAgentThreadMessageReceivedEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsAgentThreadMessageReceivedEvent: member}
+	}
+	if member := new(BetaManagedAgentsAgentThreadMessageSentEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsAgentThreadMessageSentEvent: member}
+	}
+	if member := new(BetaManagedAgentsAgentThreadContextCompactedEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsAgentThreadContextCompactedEvent: member}
+	}
+	if member := new(BetaManagedAgentsSessionErrorEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsSessionErrorEvent: member}
+	}
+	if member := new(BetaManagedAgentsSessionStatusRescheduledEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsSessionStatusRescheduledEvent: member}
+	}
+	if member := new(BetaManagedAgentsSessionStatusRunningEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsSessionStatusRunningEvent: member}
+	}
+	if member := new(BetaManagedAgentsSessionStatusIdleEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsSessionStatusIdleEvent: member}
+	}
+	if member := new(BetaManagedAgentsSessionStatusTerminatedEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsSessionStatusTerminatedEvent: member}
+	}
+	if member := new(BetaManagedAgentsSessionThreadCreatedEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsSessionThreadCreatedEvent: member}
+	}
+	if member := new(BetaManagedAgentsSpanOutcomeEvaluationStartEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsSpanOutcomeEvaluationStartEvent: member}
+	}
+	if member := new(BetaManagedAgentsSpanOutcomeEvaluationEndEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsSpanOutcomeEvaluationEndEvent: member}
+	}
+	if member := new(BetaManagedAgentsSpanModelRequestStartEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsSpanModelRequestStartEvent: member}
+	}
+	if member := new(BetaManagedAgentsSpanModelRequestEndEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsSpanModelRequestEndEvent: member}
+	}
+	if member := new(BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent: member}
+	}
+	if member := new(BetaManagedAgentsUserDefineOutcomeEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsUserDefineOutcomeEvent: member}
+	}
+	if member := new(BetaManagedAgentsSessionDeletedEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsSessionDeletedEvent: member}
+	}
+	if member := new(BetaManagedAgentsSessionThreadStatusRunningEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsSessionThreadStatusRunningEvent: member}
+	}
+	if member := new(BetaManagedAgentsSessionThreadStatusIdleEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsSessionThreadStatusIdleEvent: member}
+	}
+	if member := new(BetaManagedAgentsSessionThreadStatusTerminatedEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsSessionThreadStatusTerminatedEvent: member}
+	}
+	if member := new(BetaManagedAgentsUserToolResultEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsUserToolResultEvent: member}
+	}
+	if member := new(BetaManagedAgentsSessionThreadStatusRescheduledEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsSessionThreadStatusRescheduledEvent: member}
+	}
+	if member := new(BetaManagedAgentsSessionUpdatedEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsSessionUpdatedEvent: member}
+	}
+	if member := new(BetaManagedAgentsEventStartEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsEventStartEvent: member}
+	}
+	if member := new(BetaManagedAgentsEventDeltaEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsEventDeltaEvent: member}
+	}
+	if member := new(BetaManagedAgentsSystemMessageEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsSystemMessageEvent: member}
+	}
+	if member := new(BetaManagedAgentsSessionUsageEvent); closest.offer(member) {
+		*u = BetaManagedAgentsStreamSessionThreadEvents{BetaManagedAgentsSessionUsageEvent: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaManagedAgentsUserInterruptEvent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsUserInterruptEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsUserToolConfirmationEvent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsUserToolConfirmationEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsUserCustomToolResultEvent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsUserCustomToolResultEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsAgentCustomToolUseEvent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsAgentCustomToolUseEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsAgentMessageEvent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsAgentMessageEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsAgentThinkingEvent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsAgentThinkingEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsAgentMcpToolUseEvent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsAgentMcpToolUseEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsAgentMcpToolResultEvent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsAgentMcpToolResultEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsAgentToolUseEvent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsAgentToolUseEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsAgentToolResultEvent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsAgentToolResultEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsAgentThreadMessageReceivedEvent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsAgentThreadMessageReceivedEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsAgentThreadMessageSentEvent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsAgentThreadMessageSentEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsAgentThreadContextCompactedEvent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsAgentThreadContextCompactedEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsSessionErrorEvent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsSessionErrorEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsSessionStatusRescheduledEvent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsSessionStatusRescheduledEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsSessionStatusRunningEvent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsSessionStatusRunningEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsSessionStatusIdleEvent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsSessionStatusIdleEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsSessionStatusTerminatedEvent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsSessionStatusTerminatedEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsSessionThreadCreatedEvent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsSessionThreadCreatedEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsSpanOutcomeEvaluationStartEvent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsSpanOutcomeEvaluationStartEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsSpanOutcomeEvaluationEndEvent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsSpanOutcomeEvaluationEndEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsSpanModelRequestStartEvent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsSpanModelRequestStartEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsSpanModelRequestEndEvent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsSpanModelRequestEndEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsUserDefineOutcomeEvent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsUserDefineOutcomeEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsSessionDeletedEvent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsSessionDeletedEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsSessionThreadStatusRunningEvent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsSessionThreadStatusRunningEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsSessionThreadStatusIdleEvent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsSessionThreadStatusIdleEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsSessionThreadStatusTerminatedEvent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsSessionThreadStatusTerminatedEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsUserToolResultEvent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsUserToolResultEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsSessionThreadStatusRescheduledEvent](
-		data,
-	); err == nil && hasContent(
-		member,
-	) {
-		u.BetaManagedAgentsSessionThreadStatusRescheduledEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsSessionUpdatedEvent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsSessionUpdatedEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsEventStartEvent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsEventStartEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsEventDeltaEvent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsEventDeltaEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsSystemMessageEvent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsSystemMessageEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsSessionUsageEvent](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsSessionUsageEvent = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

@@ -3,7 +3,6 @@
 
 package sdk
 
-// BetaCostReportTokenType Typed representation of the `BetaCostReportTokenType` API schema.
 type BetaCostReportTokenType string
 
 const (

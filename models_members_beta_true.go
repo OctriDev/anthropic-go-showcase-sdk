@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaAddRbacGroupMemberParams Typed representation of the `BetaAddRbacGroupMemberParams` API schema.
 type BetaAddRbacGroupMemberParams struct {
 	// UserId ID of the User.
 	UserId string `json:"user_id"`
@@ -38,7 +37,6 @@ func NewBetaAddRbacGroupMemberParams(fields BetaAddRbacGroupMemberParams) (*Beta
 	return ConstructModel(fields)
 }
 
-// BetaCreateWorkspaceMemberParams Typed representation of the `BetaCreateWorkspaceMemberParams` API schema.
 type BetaCreateWorkspaceMemberParams struct {
 	// UserId ID of the User.
 	UserId string `json:"user_id"`
@@ -75,9 +73,7 @@ func NewBetaCreateWorkspaceMemberParams(
 	return ConstructModel(fields)
 }
 
-// BetaListResponseWorkspaceMemberSchema Typed representation of the `BetaListResponse_WorkspaceMemberSchema_` API schema.
 type BetaListResponseWorkspaceMemberSchema struct {
-	// Data Required array value serialized in the `data` wire field.
 	Data []BetaWorkspaceMemberSchema `json:"data"`
 	// FirstId First ID in the `data` list. Can be used as the `before_id` for the previous page.
 	FirstId *string `json:"first_id"`
@@ -136,7 +132,6 @@ func (value *BetaListResponseWorkspaceMemberSchema) bindResource(state *resource
 	value.resource = state
 }
 
-// BetaRbacGroupMember Typed representation of the `BetaRbacGroupMember` API schema.
 type BetaRbacGroupMember struct {
 	// CreatedAt RFC 3339 timestamp of when the User was added to the RBAC Group.
 	CreatedAt string `json:"created_at"`
@@ -202,9 +197,7 @@ func (value *BetaRbacGroupMember) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// BetaRbacGroupMemberList Typed representation of the `BetaRbacGroupMemberList` API schema.
 type BetaRbacGroupMemberList struct {
-	// Data Required array value serialized in the `data` wire field.
 	Data []BetaRbacGroupMember `json:"data"`
 	// HasMore Indicates if there are more results in the requested page direction.
 	HasMore bool `json:"has_more"`

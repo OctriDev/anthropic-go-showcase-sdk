@@ -5,20 +5,14 @@ package sdk
 
 import "encoding/json"
 
-// RequestServerToolUseBlock Typed representation of the `RequestServerToolUseBlock` API schema.
 type RequestServerToolUseBlock struct {
 	// CacheControl Create a cache control breakpoint at this content block.
-	CacheControl *CacheControlEphemeral `json:"cache_control,omitempty"`
-	// Caller Optional API value serialized in the `caller` wire field.
-	Caller *RequestServerToolUseBlockCaller `json:"caller,omitempty"`
-	// Id Required `string` value serialized in the `id` wire field.
-	Id string `json:"id"`
-	// Input Required object value serialized in the `input` wire field.
-	Input map[string]any `json:"input"`
-	// Name Required enumerated value serialized in the `name` wire field.
-	Name RequestServerToolUseBlockNameEnum `json:"name"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	CacheControl *CacheControlEphemeral            `json:"cache_control,omitempty"`
+	Caller       *RequestServerToolUseBlockCaller  `json:"caller,omitempty"`
+	Id           string                            `json:"id"`
+	Input        map[string]any                    `json:"input"`
+	Name         RequestServerToolUseBlockNameEnum `json:"name"`
+	Type         string                            `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }
@@ -62,7 +56,6 @@ func NewRequestServerToolUseBlock(fields RequestServerToolUseBlock) (*RequestSer
 	return ConstructModel(fields)
 }
 
-// RequestServerToolUseBlockNameEnum Required enumerated value serialized in the `name` wire field.
 type RequestServerToolUseBlockNameEnum string
 
 const (
@@ -75,7 +68,6 @@ const (
 	RequestServerToolUseBlockNameEnumToolSearchToolBm25      RequestServerToolUseBlockNameEnum = "tool_search_tool_bm25"
 )
 
-// RequestServerToolUseBlockCaller represents a union type.
 type RequestServerToolUseBlockCaller struct {
 	DirectCaller             *DirectCaller
 	ServerToolCaller         *ServerToolCaller
@@ -87,7 +79,6 @@ type RequestServerToolUseBlockCaller struct {
 
 func (u *RequestServerToolUseBlockCaller) UnmarshalJSON(data []byte) error {
 	*u = RequestServerToolUseBlockCaller{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -113,41 +104,21 @@ func (u *RequestServerToolUseBlockCaller) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[DirectCaller](data); err == nil && keepsEveryKey(raw, *member) {
-			u.DirectCaller = member
-			return nil
-		}
-		if member, err := decodeMember[ServerToolCaller](data); err == nil && keepsEveryKey(raw, *member) {
-			u.ServerToolCaller = member
-			return nil
-		}
-		if member, err := decodeMember[ServerToolCaller20260120](data); err == nil && keepsEveryKey(raw, *member) {
-			u.ServerToolCaller20260120 = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(DirectCaller); closest.offer(member) {
+		*u = RequestServerToolUseBlockCaller{DirectCaller: member}
 	}
-	if member, err := decodeMember[DirectCaller](data); err == nil && hasContent(member) {
-		u.DirectCaller = member
+	if member := new(ServerToolCaller); closest.offer(member) {
+		*u = RequestServerToolUseBlockCaller{ServerToolCaller: member}
+	}
+	if member := new(ServerToolCaller20260120); closest.offer(member) {
+		*u = RequestServerToolUseBlockCaller{ServerToolCaller20260120: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[ServerToolCaller](data); err == nil && hasContent(member) {
-		u.ServerToolCaller = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[ServerToolCaller20260120](data); err == nil && hasContent(member) {
-		u.ServerToolCaller20260120 = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

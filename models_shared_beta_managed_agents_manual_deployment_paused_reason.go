@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsManualDeploymentPausedReason The caller invoked the pause endpoint on the deployment.
 type BetaManagedAgentsManualDeploymentPausedReason struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsManualDeploymentPausedReasonTypeEnum `json:"type"`
 }
 
@@ -46,12 +45,18 @@ func NewBetaManagedAgentsManualDeploymentPausedReason(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsManualDeploymentPausedReasonTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsManualDeploymentPausedReasonTypeEnum string
 
 const (
 	BetaManagedAgentsManualDeploymentPausedReasonTypeEnumManual BetaManagedAgentsManualDeploymentPausedReasonTypeEnum = "manual"
 )
+
+func (value BetaManagedAgentsManualDeploymentPausedReasonTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsManualDeploymentPausedReasonTypeEnumManual,
+	)
+}
 
 func (value *BetaManagedAgentsManualDeploymentPausedReasonTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

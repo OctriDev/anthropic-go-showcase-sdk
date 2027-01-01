@@ -3,7 +3,6 @@
 
 package sdk
 
-// BetaMessagesUsageReportContextWindow Typed representation of the `BetaMessagesUsageReportContextWindow` API schema.
 type BetaMessagesUsageReportContextWindow string
 
 const (

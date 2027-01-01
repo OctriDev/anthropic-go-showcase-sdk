@@ -12,7 +12,6 @@ import (
 // user-input events (tool confirmation, custom tool result, etc.). Resolving all of them
 // transitions the session back to running.
 type BetaManagedAgentsSessionRequiresAction struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSessionRequiresActionTypeEnum `json:"type"`
 	// EventIds The ids of events the agent is blocked on. Resolving fewer than all re-emits `session.status_idle` with the remainder.
 	EventIds []string `json:"event_ids"`
@@ -50,12 +49,18 @@ func NewBetaManagedAgentsSessionRequiresAction(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSessionRequiresActionTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSessionRequiresActionTypeEnum string
 
 const (
 	BetaManagedAgentsSessionRequiresActionTypeEnumRequiresAction BetaManagedAgentsSessionRequiresActionTypeEnum = "requires_action"
 )
+
+func (value BetaManagedAgentsSessionRequiresActionTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSessionRequiresActionTypeEnumRequiresAction,
+	)
+}
 
 func (value *BetaManagedAgentsSessionRequiresActionTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

@@ -7,7 +7,6 @@ import "encoding/json"
 
 // BetaAnalyticsActivitySummaryResponse Response for GET /v1/organizations/analytics/summaries.
 type BetaAnalyticsActivitySummaryResponse struct {
-	// Summaries Required array value serialized in the `summaries` wire field.
 	Summaries []BetaAnalyticsSingleDayActivitySummary `json:"summaries"`
 
 	resource *resourceState

@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsCronScheduleParams 5-field POSIX cron schedule. Literal wall-clock matching in the configured timezone.
 type BetaManagedAgentsCronScheduleParams struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsCronScheduleParamsTypeEnum `json:"type"`
 	// Expression 5-field POSIX cron expression: minute hour day-of-month month day-of-week (e.g., "0
 	// 9 * * 1-5" for weekdays at 9am). Day-of-week is 0-7 where 0 and 7 both mean Sunday. Extended cron
@@ -63,12 +62,18 @@ func NewBetaManagedAgentsCronScheduleParams(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsCronScheduleParamsTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsCronScheduleParamsTypeEnum string
 
 const (
 	BetaManagedAgentsCronScheduleParamsTypeEnumCron BetaManagedAgentsCronScheduleParamsTypeEnum = "cron"
 )
+
+func (value BetaManagedAgentsCronScheduleParamsTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsCronScheduleParamsTypeEnumCron,
+	)
+}
 
 func (value *BetaManagedAgentsCronScheduleParamsTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

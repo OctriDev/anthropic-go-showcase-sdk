@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsAgentThreadMessageReceivedEvent Delivery event written to the target thread's input stream when an agent-to-agent message arrives.
 type BetaManagedAgentsAgentThreadMessageReceivedEvent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsAgentThreadMessageReceivedEventTypeEnum `json:"type"`
 	// Id Unique identifier for this event.
 	Id string `json:"id"`
@@ -62,12 +61,18 @@ func NewBetaManagedAgentsAgentThreadMessageReceivedEvent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsAgentThreadMessageReceivedEventTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsAgentThreadMessageReceivedEventTypeEnum string
 
 const (
 	BetaManagedAgentsAgentThreadMessageReceivedEventTypeEnumAgentThreadMessageReceived BetaManagedAgentsAgentThreadMessageReceivedEventTypeEnum = "agent.thread_message_received"
 )
+
+func (value BetaManagedAgentsAgentThreadMessageReceivedEventTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsAgentThreadMessageReceivedEventTypeEnumAgentThreadMessageReceived,
+	)
+}
 
 func (value *BetaManagedAgentsAgentThreadMessageReceivedEventTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

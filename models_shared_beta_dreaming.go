@@ -5,11 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// BetaDreamingErrorResponse Typed representation of the `BetaDreamingErrorResponse` API schema.
 type BetaDreamingErrorResponse struct {
 	// Type Always "error" for error responses
-	Type string `json:"type"`
-	// Error Required API value serialized in the `error` wire field.
+	Type  string            `json:"type"`
 	Error BetaDreamingError `json:"error"`
 }
 
@@ -40,7 +38,6 @@ func NewBetaDreamingErrorResponse(fields BetaDreamingErrorResponse) (*BetaDreami
 	return ConstructModel(fields)
 }
 
-// BetaDreamingError represents a union type.
 type BetaDreamingError struct {
 	BetaInvalidRequestError  *BetaInvalidRequestError
 	BetaAuthenticationError  *BetaAuthenticationError
@@ -59,7 +56,6 @@ type BetaDreamingError struct {
 
 func (u *BetaDreamingError) UnmarshalJSON(data []byte) error {
 	*u = BetaDreamingError{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -113,111 +109,42 @@ func (u *BetaDreamingError) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaInvalidRequestError](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaInvalidRequestError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaAuthenticationError](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaAuthenticationError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaBillingError](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaBillingError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaPermissionError](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaPermissionError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaNotFoundError](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaNotFoundError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaRateLimitError](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaRateLimitError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaGatewayTimeoutError](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaGatewayTimeoutError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaAPIError](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaAPIError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaOverloadedError](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaOverloadedError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaTargetStoreHeldError](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaTargetStoreHeldError = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaInvalidRequestError); closest.offer(member) {
+		*u = BetaDreamingError{BetaInvalidRequestError: member}
 	}
-	if member, err := decodeMember[BetaInvalidRequestError](data); err == nil && hasContent(member) {
-		u.BetaInvalidRequestError = member
+	if member := new(BetaAuthenticationError); closest.offer(member) {
+		*u = BetaDreamingError{BetaAuthenticationError: member}
+	}
+	if member := new(BetaBillingError); closest.offer(member) {
+		*u = BetaDreamingError{BetaBillingError: member}
+	}
+	if member := new(BetaPermissionError); closest.offer(member) {
+		*u = BetaDreamingError{BetaPermissionError: member}
+	}
+	if member := new(BetaNotFoundError); closest.offer(member) {
+		*u = BetaDreamingError{BetaNotFoundError: member}
+	}
+	if member := new(BetaRateLimitError); closest.offer(member) {
+		*u = BetaDreamingError{BetaRateLimitError: member}
+	}
+	if member := new(BetaGatewayTimeoutError); closest.offer(member) {
+		*u = BetaDreamingError{BetaGatewayTimeoutError: member}
+	}
+	if member := new(BetaAPIError); closest.offer(member) {
+		*u = BetaDreamingError{BetaAPIError: member}
+	}
+	if member := new(BetaOverloadedError); closest.offer(member) {
+		*u = BetaDreamingError{BetaOverloadedError: member}
+	}
+	if member := new(BetaTargetStoreHeldError); closest.offer(member) {
+		*u = BetaDreamingError{BetaTargetStoreHeldError: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaAuthenticationError](data); err == nil && hasContent(member) {
-		u.BetaAuthenticationError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaBillingError](data); err == nil && hasContent(member) {
-		u.BetaBillingError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaPermissionError](data); err == nil && hasContent(member) {
-		u.BetaPermissionError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaNotFoundError](data); err == nil && hasContent(member) {
-		u.BetaNotFoundError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaRateLimitError](data); err == nil && hasContent(member) {
-		u.BetaRateLimitError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaGatewayTimeoutError](data); err == nil && hasContent(member) {
-		u.BetaGatewayTimeoutError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaAPIError](data); err == nil && hasContent(member) {
-		u.BetaAPIError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaOverloadedError](data); err == nil && hasContent(member) {
-		u.BetaOverloadedError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaTargetStoreHeldError](data); err == nil && hasContent(member) {
-		u.BetaTargetStoreHeldError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

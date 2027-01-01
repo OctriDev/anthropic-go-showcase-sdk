@@ -16,8 +16,7 @@ type BetaManagedAgentsMcpOauthRefreshParams struct {
 	// Scope OAuth scope for the refresh request.
 	Scope *string `json:"scope,omitempty"`
 	// Resource OAuth resource indicator.
-	Resource *string `json:"resource,omitempty"`
-	// TokenEndpointAuth Required object value serialized in the `token_endpoint_auth` wire field.
+	Resource          *string                                                 `json:"resource,omitempty"`
 	TokenEndpointAuth BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth `json:"token_endpoint_auth"`
 	// NullFields names the fields to send as null, such as "Scope".
 	NullFields []string `json:"-"`

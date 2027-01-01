@@ -5,14 +5,11 @@ package sdk
 
 import "encoding/json"
 
-// BetaRequestAdvisorRedactedResultBlock Typed representation of the `BetaRequestAdvisorRedactedResultBlock` API schema.
 type BetaRequestAdvisorRedactedResultBlock struct {
 	// EncryptedContent Opaque blob produced by a prior response; must be round-tripped verbatim.
-	EncryptedContent string `json:"encrypted_content"`
-	// StopReason Optional `string` value serialized in the `stop_reason` wire field.
-	StopReason *string `json:"stop_reason,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	EncryptedContent string  `json:"encrypted_content"`
+	StopReason       *string `json:"stop_reason,omitempty"`
+	Type             string  `json:"type"`
 	// NullFields names the fields to send as null, such as "StopReason".
 	NullFields []string `json:"-"`
 }
@@ -55,14 +52,10 @@ func NewBetaRequestAdvisorRedactedResultBlock(
 	return ConstructModel(fields)
 }
 
-// BetaRequestAdvisorResultBlock Typed representation of the `BetaRequestAdvisorResultBlock` API schema.
 type BetaRequestAdvisorResultBlock struct {
-	// StopReason Optional `string` value serialized in the `stop_reason` wire field.
 	StopReason *string `json:"stop_reason,omitempty"`
-	// Text Required `string` value serialized in the `text` wire field.
-	Text string `json:"text"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Text       string  `json:"text"`
+	Type       string  `json:"type"`
 	// NullFields names the fields to send as null, such as "StopReason".
 	NullFields []string `json:"-"`
 }
@@ -103,16 +96,12 @@ func NewBetaRequestAdvisorResultBlock(fields BetaRequestAdvisorResultBlock) (*Be
 	return ConstructModel(fields)
 }
 
-// BetaRequestAdvisorToolResultBlock Typed representation of the `BetaRequestAdvisorToolResultBlock` API schema.
 type BetaRequestAdvisorToolResultBlock struct {
 	// CacheControl Create a cache control breakpoint at this content block.
-	CacheControl *BetaCacheControlEphemeral `json:"cache_control,omitempty"`
-	// Content Required API value serialized in the `content` wire field.
-	Content BetaRequestAdvisorToolResultBlockContent `json:"content"`
-	// ToolUseId Required `string` value serialized in the `tool_use_id` wire field.
-	ToolUseId string `json:"tool_use_id"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	CacheControl *BetaCacheControlEphemeral               `json:"cache_control,omitempty"`
+	Content      BetaRequestAdvisorToolResultBlockContent `json:"content"`
+	ToolUseId    string                                   `json:"tool_use_id"`
+	Type         string                                   `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }
@@ -158,12 +147,9 @@ func NewBetaRequestAdvisorToolResultBlock(
 	return ConstructModel(fields)
 }
 
-// BetaRequestAdvisorToolResultError Typed representation of the `BetaRequestAdvisorToolResultError` API schema.
 type BetaRequestAdvisorToolResultError struct {
-	// ErrorCode Required enumerated value serialized in the `error_code` wire field.
 	ErrorCode BetaAdvisorToolResultErrorCode `json:"error_code"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type      string                         `json:"type"`
 }
 
 func (value *BetaRequestAdvisorToolResultError) UnmarshalJSON(data []byte) error {
@@ -195,7 +181,6 @@ func NewBetaRequestAdvisorToolResultError(
 	return ConstructModel(fields)
 }
 
-// BetaRequestAdvisorToolResultBlockContent represents a union type.
 type BetaRequestAdvisorToolResultBlockContent struct {
 	BetaRequestAdvisorToolResultError     *BetaRequestAdvisorToolResultError
 	BetaRequestAdvisorResultBlock         *BetaRequestAdvisorResultBlock
@@ -207,7 +192,6 @@ type BetaRequestAdvisorToolResultBlockContent struct {
 
 func (u *BetaRequestAdvisorToolResultBlockContent) UnmarshalJSON(data []byte) error {
 	*u = BetaRequestAdvisorToolResultBlockContent{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -233,43 +217,21 @@ func (u *BetaRequestAdvisorToolResultBlockContent) UnmarshalJSON(data []byte) er
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaRequestAdvisorToolResultError](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaRequestAdvisorToolResultError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaRequestAdvisorResultBlock](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaRequestAdvisorResultBlock = member
-			return nil
-		}
-		if member, err := decodeMember[BetaRequestAdvisorRedactedResultBlock](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaRequestAdvisorRedactedResultBlock = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaRequestAdvisorToolResultError); closest.offer(member) {
+		*u = BetaRequestAdvisorToolResultBlockContent{BetaRequestAdvisorToolResultError: member}
 	}
-	if member, err := decodeMember[BetaRequestAdvisorToolResultError](data); err == nil && hasContent(member) {
-		u.BetaRequestAdvisorToolResultError = member
+	if member := new(BetaRequestAdvisorResultBlock); closest.offer(member) {
+		*u = BetaRequestAdvisorToolResultBlockContent{BetaRequestAdvisorResultBlock: member}
+	}
+	if member := new(BetaRequestAdvisorRedactedResultBlock); closest.offer(member) {
+		*u = BetaRequestAdvisorToolResultBlockContent{BetaRequestAdvisorRedactedResultBlock: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaRequestAdvisorResultBlock](data); err == nil && hasContent(member) {
-		u.BetaRequestAdvisorResultBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaRequestAdvisorRedactedResultBlock](data); err == nil && hasContent(member) {
-		u.BetaRequestAdvisorRedactedResultBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

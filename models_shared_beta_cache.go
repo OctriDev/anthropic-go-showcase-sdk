@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaCacheControlEphemeral Typed representation of the `BetaCacheControlEphemeral` API schema.
 type BetaCacheControlEphemeral struct {
 	// Ttl The time-to-live for the cache control breakpoint.
 	//
@@ -14,9 +13,8 @@ type BetaCacheControlEphemeral struct {
 	// - `1h`: 1 hour
 	//
 	// Defaults to `5m`. See [prompt caching pricing](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) for details.
-	Ttl *BetaCacheControlEphemeralTtlEnum `json:"ttl,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Ttl  *BetaCacheControlEphemeralTtlEnum `json:"ttl,omitempty"`
+	Type string                            `json:"type"`
 }
 
 func (value *BetaCacheControlEphemeral) UnmarshalJSON(data []byte) error {
@@ -60,7 +58,6 @@ const (
 	BetaCacheControlEphemeralTtlEnumV1h BetaCacheControlEphemeralTtlEnum = "1h"
 )
 
-// BetaCacheCreation Typed representation of the `BetaCacheCreation` API schema.
 type BetaCacheCreation struct {
 	// Ephemeral1hInputTokens The number of input tokens used to create the 1 hour cache entry.
 	Ephemeral1hInputTokens int64 `json:"ephemeral_1h_input_tokens"`
@@ -115,12 +112,10 @@ func NewBetaCacheCreation(fields BetaCacheCreation) (*BetaCacheCreation, error) 
 	return ConstructModel(fields)
 }
 
-// BetaCacheMissMessagesChanged Typed representation of the `BetaCacheMissMessagesChanged` API schema.
 type BetaCacheMissMessagesChanged struct {
 	// CacheMissedInputTokens Approximate number of input tokens that would have been read from cache had the prefix matched the previous request.
-	CacheMissedInputTokens int64 `json:"cache_missed_input_tokens"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	CacheMissedInputTokens int64  `json:"cache_missed_input_tokens"`
+	Type                   string `json:"type"`
 }
 
 func (value *BetaCacheMissMessagesChanged) UnmarshalJSON(data []byte) error {
@@ -150,12 +145,10 @@ func NewBetaCacheMissMessagesChanged(fields BetaCacheMissMessagesChanged) (*Beta
 	return ConstructModel(fields)
 }
 
-// BetaCacheMissModelChanged Typed representation of the `BetaCacheMissModelChanged` API schema.
 type BetaCacheMissModelChanged struct {
 	// CacheMissedInputTokens Approximate number of input tokens that would have been read from cache had the prefix matched the previous request.
-	CacheMissedInputTokens int64 `json:"cache_missed_input_tokens"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	CacheMissedInputTokens int64  `json:"cache_missed_input_tokens"`
+	Type                   string `json:"type"`
 }
 
 func (value *BetaCacheMissModelChanged) UnmarshalJSON(data []byte) error {
@@ -185,9 +178,7 @@ func NewBetaCacheMissModelChanged(fields BetaCacheMissModelChanged) (*BetaCacheM
 	return ConstructModel(fields)
 }
 
-// BetaCacheMissPreviousMessageNotFound Typed representation of the `BetaCacheMissPreviousMessageNotFound` API schema.
 type BetaCacheMissPreviousMessageNotFound struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 }
 
@@ -220,12 +211,10 @@ func NewBetaCacheMissPreviousMessageNotFound(
 	return ConstructModel(fields)
 }
 
-// BetaCacheMissSystemChanged Typed representation of the `BetaCacheMissSystemChanged` API schema.
 type BetaCacheMissSystemChanged struct {
 	// CacheMissedInputTokens Approximate number of input tokens that would have been read from cache had the prefix matched the previous request.
-	CacheMissedInputTokens int64 `json:"cache_missed_input_tokens"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	CacheMissedInputTokens int64  `json:"cache_missed_input_tokens"`
+	Type                   string `json:"type"`
 }
 
 func (value *BetaCacheMissSystemChanged) UnmarshalJSON(data []byte) error {
@@ -255,12 +244,10 @@ func NewBetaCacheMissSystemChanged(fields BetaCacheMissSystemChanged) (*BetaCach
 	return ConstructModel(fields)
 }
 
-// BetaCacheMissToolsChanged Typed representation of the `BetaCacheMissToolsChanged` API schema.
 type BetaCacheMissToolsChanged struct {
 	// CacheMissedInputTokens Approximate number of input tokens that would have been read from cache had the prefix matched the previous request.
-	CacheMissedInputTokens int64 `json:"cache_missed_input_tokens"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	CacheMissedInputTokens int64  `json:"cache_missed_input_tokens"`
+	Type                   string `json:"type"`
 }
 
 func (value *BetaCacheMissToolsChanged) UnmarshalJSON(data []byte) error {
@@ -290,9 +277,7 @@ func NewBetaCacheMissToolsChanged(fields BetaCacheMissToolsChanged) (*BetaCacheM
 	return ConstructModel(fields)
 }
 
-// BetaCacheMissUnavailable Typed representation of the `BetaCacheMissUnavailable` API schema.
 type BetaCacheMissUnavailable struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 }
 

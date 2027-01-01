@@ -9,10 +9,8 @@ import "encoding/json"
 type RequestToolReferenceBlock struct {
 	// CacheControl Create a cache control breakpoint at this content block.
 	CacheControl *CacheControlEphemeral `json:"cache_control,omitempty"`
-	// ToolName Required `string` value serialized in the `tool_name` wire field.
-	ToolName string `json:"tool_name"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	ToolName     string                 `json:"tool_name"`
+	Type         string                 `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }
@@ -63,20 +61,15 @@ func NewRequestToolReferenceBlock(fields RequestToolReferenceBlock) (*RequestToo
 	return ConstructModel(fields)
 }
 
-// RequestToolResultBlock Typed representation of the `RequestToolResultBlock` API schema.
 type RequestToolResultBlock struct {
 	// CacheControl Create a cache control breakpoint at this content block.
-	CacheControl *CacheControlEphemeral `json:"cache_control,omitempty"`
-	// Content Optional API value serialized in the `content` wire field.
-	Content *RequestToolResultBlockContent `json:"content,omitempty"`
-	// IsError Optional `boolean` value serialized in the `is_error` wire field.
-	IsError *bool `json:"is_error,omitempty"`
-	// ToolUseId Required `string` value serialized in the `tool_use_id` wire field.
-	ToolUseId string `json:"tool_use_id"`
+	CacheControl *CacheControlEphemeral         `json:"cache_control,omitempty"`
+	Content      *RequestToolResultBlockContent `json:"content,omitempty"`
+	IsError      *bool                          `json:"is_error,omitempty"`
+	ToolUseId    string                         `json:"tool_use_id"`
 	// ToolsetName For a toolset member tool_result, the toolset family of the paired tool_use.
 	ToolsetName *string `json:"toolset_name,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type        string  `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }
@@ -120,7 +113,6 @@ func NewRequestToolResultBlock(fields RequestToolResultBlock) (*RequestToolResul
 	return ConstructModel(fields)
 }
 
-// RequestToolResultBlockContent represents a union type.
 type RequestToolResultBlockContent struct {
 	String                                  *string
 	ListOfRequestToolResultBlockContentItem *[]RequestToolResultBlockContentItem
@@ -180,16 +172,12 @@ func UnmarshalRequestToolResultBlockContent(v any) RequestToolResultBlockContent
 	return result
 }
 
-// RequestToolSearchToolResultBlock Typed representation of the `RequestToolSearchToolResultBlock` API schema.
 type RequestToolSearchToolResultBlock struct {
 	// CacheControl Create a cache control breakpoint at this content block.
-	CacheControl *CacheControlEphemeral `json:"cache_control,omitempty"`
-	// Content Required API value serialized in the `content` wire field.
-	Content RequestToolSearchToolResultBlockContent `json:"content"`
-	// ToolUseId Required `string` value serialized in the `tool_use_id` wire field.
-	ToolUseId string `json:"tool_use_id"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	CacheControl *CacheControlEphemeral                  `json:"cache_control,omitempty"`
+	Content      RequestToolSearchToolResultBlockContent `json:"content"`
+	ToolUseId    string                                  `json:"tool_use_id"`
+	Type         string                                  `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }
@@ -235,14 +223,10 @@ func NewRequestToolSearchToolResultBlock(
 	return ConstructModel(fields)
 }
 
-// RequestToolSearchToolResultError Typed representation of the `RequestToolSearchToolResultError` API schema.
 type RequestToolSearchToolResultError struct {
-	// ErrorCode Required enumerated value serialized in the `error_code` wire field.
-	ErrorCode ToolSearchToolResultErrorCode `json:"error_code"`
-	// ErrorMessage Optional `string` value serialized in the `error_message` wire field.
-	ErrorMessage *string `json:"error_message,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	ErrorCode    ToolSearchToolResultErrorCode `json:"error_code"`
+	ErrorMessage *string                       `json:"error_message,omitempty"`
+	Type         string                        `json:"type"`
 	// NullFields names the fields to send as null, such as "ErrorMessage".
 	NullFields []string `json:"-"`
 }
@@ -285,12 +269,9 @@ func NewRequestToolSearchToolResultError(
 	return ConstructModel(fields)
 }
 
-// RequestToolSearchToolSearchResultBlock Typed representation of the `RequestToolSearchToolSearchResultBlock` API schema.
 type RequestToolSearchToolSearchResultBlock struct {
-	// ToolReferences Required array value serialized in the `tool_references` wire field.
 	ToolReferences []RequestToolReferenceBlock `json:"tool_references"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type           string                      `json:"type"`
 }
 
 func (value *RequestToolSearchToolSearchResultBlock) UnmarshalJSON(data []byte) error {
@@ -322,22 +303,16 @@ func NewRequestToolSearchToolSearchResultBlock(
 	return ConstructModel(fields)
 }
 
-// RequestToolUseBlock Typed representation of the `RequestToolUseBlock` API schema.
 type RequestToolUseBlock struct {
 	// CacheControl Create a cache control breakpoint at this content block.
-	CacheControl *CacheControlEphemeral `json:"cache_control,omitempty"`
-	// Caller Optional API value serialized in the `caller` wire field.
-	Caller *RequestToolUseBlockCaller `json:"caller,omitempty"`
-	// Id Required `string` value serialized in the `id` wire field.
-	Id string `json:"id"`
-	// Input Required object value serialized in the `input` wire field.
-	Input map[string]any `json:"input"`
-	// Name Required `string` value serialized in the `name` wire field.
-	Name string `json:"name"`
+	CacheControl *CacheControlEphemeral     `json:"cache_control,omitempty"`
+	Caller       *RequestToolUseBlockCaller `json:"caller,omitempty"`
+	Id           string                     `json:"id"`
+	Input        map[string]any             `json:"input"`
+	Name         string                     `json:"name"`
 	// ToolsetName For a toolset member tool_use, the toolset family this member belongs to.
 	ToolsetName *string `json:"toolset_name,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type        string  `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }
@@ -384,7 +359,6 @@ func NewRequestToolUseBlock(fields RequestToolUseBlock) (*RequestToolUseBlock, e
 	return ConstructModel(fields)
 }
 
-// RequestToolUseBlockCaller represents a union type.
 type RequestToolUseBlockCaller struct {
 	DirectCaller             *DirectCaller
 	ServerToolCaller         *ServerToolCaller
@@ -396,7 +370,6 @@ type RequestToolUseBlockCaller struct {
 
 func (u *RequestToolUseBlockCaller) UnmarshalJSON(data []byte) error {
 	*u = RequestToolUseBlockCaller{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -422,41 +395,21 @@ func (u *RequestToolUseBlockCaller) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[DirectCaller](data); err == nil && keepsEveryKey(raw, *member) {
-			u.DirectCaller = member
-			return nil
-		}
-		if member, err := decodeMember[ServerToolCaller](data); err == nil && keepsEveryKey(raw, *member) {
-			u.ServerToolCaller = member
-			return nil
-		}
-		if member, err := decodeMember[ServerToolCaller20260120](data); err == nil && keepsEveryKey(raw, *member) {
-			u.ServerToolCaller20260120 = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(DirectCaller); closest.offer(member) {
+		*u = RequestToolUseBlockCaller{DirectCaller: member}
 	}
-	if member, err := decodeMember[DirectCaller](data); err == nil && hasContent(member) {
-		u.DirectCaller = member
+	if member := new(ServerToolCaller); closest.offer(member) {
+		*u = RequestToolUseBlockCaller{ServerToolCaller: member}
+	}
+	if member := new(ServerToolCaller20260120); closest.offer(member) {
+		*u = RequestToolUseBlockCaller{ServerToolCaller20260120: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[ServerToolCaller](data); err == nil && hasContent(member) {
-		u.ServerToolCaller = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[ServerToolCaller20260120](data); err == nil && hasContent(member) {
-		u.ServerToolCaller20260120 = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil
@@ -492,7 +445,6 @@ func UnmarshalRequestToolUseBlockCaller(v any) RequestToolUseBlockCaller {
 	return result
 }
 
-// RequestToolResultBlockContentItem represents a union type.
 type RequestToolResultBlockContentItem struct {
 	RequestTextBlock          *RequestTextBlock
 	RequestImageBlock         *RequestImageBlock
@@ -507,7 +459,6 @@ type RequestToolResultBlockContentItem struct {
 
 func (u *RequestToolResultBlockContentItem) UnmarshalJSON(data []byte) error {
 	*u = RequestToolResultBlockContentItem{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -545,71 +496,30 @@ func (u *RequestToolResultBlockContentItem) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[RequestTextBlock](data); err == nil && keepsEveryKey(raw, *member) {
-			u.RequestTextBlock = member
-			return nil
-		}
-		if member, err := decodeMember[RequestImageBlock](data); err == nil && keepsEveryKey(raw, *member) {
-			u.RequestImageBlock = member
-			return nil
-		}
-		if member, err := decodeMember[RequestSearchResultBlock](data); err == nil && keepsEveryKey(raw, *member) {
-			u.RequestSearchResultBlock = member
-			return nil
-		}
-		if member, err := decodeMember[RequestDocumentBlock](data); err == nil && keepsEveryKey(raw, *member) {
-			u.RequestDocumentBlock = member
-			return nil
-		}
-		if member, err := decodeMember[RequestToolReferenceBlock](data); err == nil && keepsEveryKey(raw, *member) {
-			u.RequestToolReferenceBlock = member
-			return nil
-		}
-		if member, err := decodeMember[RequestBrowserStateBlock](data); err == nil && keepsEveryKey(raw, *member) {
-			u.RequestBrowserStateBlock = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(RequestTextBlock); closest.offer(member) {
+		*u = RequestToolResultBlockContentItem{RequestTextBlock: member}
 	}
-	if member, err := decodeMember[RequestTextBlock](data); err == nil && hasContent(member) {
-		u.RequestTextBlock = member
+	if member := new(RequestImageBlock); closest.offer(member) {
+		*u = RequestToolResultBlockContentItem{RequestImageBlock: member}
+	}
+	if member := new(RequestSearchResultBlock); closest.offer(member) {
+		*u = RequestToolResultBlockContentItem{RequestSearchResultBlock: member}
+	}
+	if member := new(RequestDocumentBlock); closest.offer(member) {
+		*u = RequestToolResultBlockContentItem{RequestDocumentBlock: member}
+	}
+	if member := new(RequestToolReferenceBlock); closest.offer(member) {
+		*u = RequestToolResultBlockContentItem{RequestToolReferenceBlock: member}
+	}
+	if member := new(RequestBrowserStateBlock); closest.offer(member) {
+		*u = RequestToolResultBlockContentItem{RequestBrowserStateBlock: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[RequestImageBlock](data); err == nil && hasContent(member) {
-		u.RequestImageBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[RequestSearchResultBlock](data); err == nil && hasContent(member) {
-		u.RequestSearchResultBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[RequestDocumentBlock](data); err == nil && hasContent(member) {
-		u.RequestDocumentBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[RequestToolReferenceBlock](data); err == nil && hasContent(member) {
-		u.RequestToolReferenceBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[RequestBrowserStateBlock](data); err == nil && hasContent(member) {
-		u.RequestBrowserStateBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil
@@ -654,7 +564,6 @@ func UnmarshalRequestToolResultBlockContentItem(v any) RequestToolResultBlockCon
 	return result
 }
 
-// RequestToolSearchToolResultBlockContent represents a union type.
 type RequestToolSearchToolResultBlockContent struct {
 	RequestToolSearchToolResultError       *RequestToolSearchToolResultError
 	RequestToolSearchToolSearchResultBlock *RequestToolSearchToolSearchResultBlock
@@ -665,7 +574,6 @@ type RequestToolSearchToolResultBlockContent struct {
 
 func (u *RequestToolSearchToolResultBlockContent) UnmarshalJSON(data []byte) error {
 	*u = RequestToolSearchToolResultBlockContent{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -687,33 +595,18 @@ func (u *RequestToolSearchToolResultBlockContent) UnmarshalJSON(data []byte) err
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[RequestToolSearchToolResultError](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.RequestToolSearchToolResultError = member
-			return nil
-		}
-		if member, err := decodeMember[RequestToolSearchToolSearchResultBlock](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.RequestToolSearchToolSearchResultBlock = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(RequestToolSearchToolResultError); closest.offer(member) {
+		*u = RequestToolSearchToolResultBlockContent{RequestToolSearchToolResultError: member}
 	}
-	if member, err := decodeMember[RequestToolSearchToolResultError](data); err == nil && hasContent(member) {
-		u.RequestToolSearchToolResultError = member
+	if member := new(RequestToolSearchToolSearchResultBlock); closest.offer(member) {
+		*u = RequestToolSearchToolResultBlockContent{RequestToolSearchToolSearchResultBlock: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[RequestToolSearchToolSearchResultBlock](data); err == nil && hasContent(member) {
-		u.RequestToolSearchToolSearchResultBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

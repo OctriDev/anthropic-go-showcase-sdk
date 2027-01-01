@@ -19,8 +19,7 @@ type RequestBrowserStateBlock struct {
 	StateChanges []RequestBrowserStateBlockStateChangesItem `json:"state_changes,omitempty"`
 	// Tabs All tabs open in the browser after this call — the full inventory, not a delta. May be empty. Whenever non-empty, exactly one entry carries `active: true`.
 	Tabs []BrowserStateTabEntry `json:"tabs"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type string                 `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }
@@ -73,7 +72,6 @@ func NewRequestBrowserStateBlock(fields RequestBrowserStateBlock) (*RequestBrows
 	return ConstructModel(fields)
 }
 
-// RequestBrowserStateBlockStateChangesItem represents a union type.
 type RequestBrowserStateBlockStateChangesItem struct {
 	BrowserStateChangeTabOpened         *BrowserStateChangeTabOpened
 	BrowserStateChangeDownloadStarted   *BrowserStateChangeDownloadStarted
@@ -86,7 +84,6 @@ type RequestBrowserStateBlockStateChangesItem struct {
 
 func (u *RequestBrowserStateBlockStateChangesItem) UnmarshalJSON(data []byte) error {
 	*u = RequestBrowserStateBlockStateChangesItem{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -116,54 +113,24 @@ func (u *RequestBrowserStateBlockStateChangesItem) UnmarshalJSON(data []byte) er
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BrowserStateChangeTabOpened](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BrowserStateChangeTabOpened = member
-			return nil
-		}
-		if member, err := decodeMember[BrowserStateChangeDownloadStarted](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BrowserStateChangeDownloadStarted = member
-			return nil
-		}
-		if member, err := decodeMember[BrowserStateChangeDownloadCompleted](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BrowserStateChangeDownloadCompleted = member
-			return nil
-		}
-		if member, err := decodeMember[BrowserStateChangeDownloadFailed](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BrowserStateChangeDownloadFailed = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BrowserStateChangeTabOpened); closest.offer(member) {
+		*u = RequestBrowserStateBlockStateChangesItem{BrowserStateChangeTabOpened: member}
 	}
-	if member, err := decodeMember[BrowserStateChangeTabOpened](data); err == nil && hasContent(member) {
-		u.BrowserStateChangeTabOpened = member
+	if member := new(BrowserStateChangeDownloadStarted); closest.offer(member) {
+		*u = RequestBrowserStateBlockStateChangesItem{BrowserStateChangeDownloadStarted: member}
+	}
+	if member := new(BrowserStateChangeDownloadCompleted); closest.offer(member) {
+		*u = RequestBrowserStateBlockStateChangesItem{BrowserStateChangeDownloadCompleted: member}
+	}
+	if member := new(BrowserStateChangeDownloadFailed); closest.offer(member) {
+		*u = RequestBrowserStateBlockStateChangesItem{BrowserStateChangeDownloadFailed: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BrowserStateChangeDownloadStarted](data); err == nil && hasContent(member) {
-		u.BrowserStateChangeDownloadStarted = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BrowserStateChangeDownloadCompleted](data); err == nil && hasContent(member) {
-		u.BrowserStateChangeDownloadCompleted = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BrowserStateChangeDownloadFailed](data); err == nil && hasContent(member) {
-		u.BrowserStateChangeDownloadFailed = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

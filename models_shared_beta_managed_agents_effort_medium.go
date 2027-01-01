@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsEffortMedium Medium effort. Balances latency and reasoning depth.
 type BetaManagedAgentsEffortMedium struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsEffortMediumTypeEnum `json:"type"`
 }
 
@@ -44,12 +43,18 @@ func NewBetaManagedAgentsEffortMedium(fields BetaManagedAgentsEffortMedium) (*Be
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsEffortMediumTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsEffortMediumTypeEnum string
 
 const (
 	BetaManagedAgentsEffortMediumTypeEnumMedium BetaManagedAgentsEffortMediumTypeEnum = "medium"
 )
+
+func (value BetaManagedAgentsEffortMediumTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsEffortMediumTypeEnumMedium,
+	)
+}
 
 func (value *BetaManagedAgentsEffortMediumTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

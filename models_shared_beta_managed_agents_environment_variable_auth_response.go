@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsEnvironmentVariableAuthResponse Environment variable credential details. The secret value is never returned.
 type BetaManagedAgentsEnvironmentVariableAuthResponse struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsEnvironmentVariableAuthResponseTypeEnum `json:"type"`
 	// SecretName Name of the environment variable.
 	SecretName string `json:"secret_name"`
@@ -58,12 +57,18 @@ func NewBetaManagedAgentsEnvironmentVariableAuthResponse(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsEnvironmentVariableAuthResponseTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsEnvironmentVariableAuthResponseTypeEnum string
 
 const (
 	BetaManagedAgentsEnvironmentVariableAuthResponseTypeEnumEnvironmentVariable BetaManagedAgentsEnvironmentVariableAuthResponseTypeEnum = "environment_variable"
 )
+
+func (value BetaManagedAgentsEnvironmentVariableAuthResponseTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsEnvironmentVariableAuthResponseTypeEnumEnvironmentVariable,
+	)
+}
 
 func (value *BetaManagedAgentsEnvironmentVariableAuthResponseTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

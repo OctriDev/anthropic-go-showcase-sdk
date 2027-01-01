@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaServiceAccountCreateParams Typed representation of the `BetaServiceAccountCreateParams` API schema.
 type BetaServiceAccountCreateParams struct {
 	// Description Optional free-text description.
 	Description *string `json:"description,omitempty"`
@@ -64,9 +63,7 @@ const (
 	BetaServiceAccountCreateParamsOrganizationRoleEnumDeveloper BetaServiceAccountCreateParamsOrganizationRoleEnum = "developer"
 )
 
-// BetaServiceAccountListResponse Typed representation of the `BetaServiceAccountListResponse` API schema.
 type BetaServiceAccountListResponse struct {
-	// Data Required array value serialized in the `data` wire field.
 	Data []BetaServiceAccount `json:"data"`
 	// NextPage Opaque cursor for the next page, or null if no more results.
 	NextPage *string `json:"next_page"`
@@ -119,7 +116,6 @@ func (value *BetaServiceAccountListResponse) bindResource(state *resourceState) 
 	value.resource = state
 }
 
-// BetaServiceAccountWorkspaceMemberCreateParams Typed representation of the `BetaServiceAccountWorkspaceMemberCreateParams` API schema.
 type BetaServiceAccountWorkspaceMemberCreateParams struct {
 	// ServiceAccountId Tagged service account ID to add.
 	ServiceAccountId string `json:"service_account_id"`

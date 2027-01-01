@@ -3,7 +3,6 @@
 
 package sdk
 
-// BetaApiKeyUpdateParams Typed representation of the `BetaApiKeyUpdateParams` API schema.
 type BetaApiKeyUpdateParams struct {
 	// Name Name of the API key.
 	Name *string `json:"name,omitempty"`
@@ -29,7 +28,6 @@ func NewBetaApiKeyUpdateParams(fields BetaApiKeyUpdateParams) (*BetaApiKeyUpdate
 	return ConstructModel(fields)
 }
 
-// BetaApiKeyUpdateParamsStatusPresetEnum Optional enumerated value serialized in the `status` wire field.
 type BetaApiKeyUpdateParamsStatusPresetEnum string
 
 const (

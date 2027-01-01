@@ -10,12 +10,9 @@ import (
 
 // BetaManagedAgentsAgentReference A resolved agent reference with a concrete version.
 type BetaManagedAgentsAgentReference struct {
-	// Type Required enumerated value serialized in the `type` wire field.
-	Type BetaManagedAgentsAgentReferenceTypeEnum `json:"type"`
-	// Id Required `string` value serialized in the `id` wire field.
-	Id string `json:"id"`
-	// Version Required `int32`-formatted value serialized in the `version` wire field.
-	Version int64 `json:"version"`
+	Type    BetaManagedAgentsAgentReferenceTypeEnum `json:"type"`
+	Id      string                                  `json:"id"`
+	Version int64                                   `json:"version"`
 }
 
 func (value *BetaManagedAgentsAgentReference) UnmarshalJSON(data []byte) error {
@@ -50,12 +47,18 @@ func NewBetaManagedAgentsAgentReference(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsAgentReferenceTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsAgentReferenceTypeEnum string
 
 const (
 	BetaManagedAgentsAgentReferenceTypeEnumAgent BetaManagedAgentsAgentReferenceTypeEnum = "agent"
 )
+
+func (value BetaManagedAgentsAgentReferenceTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsAgentReferenceTypeEnumAgent,
+	)
+}
 
 func (value *BetaManagedAgentsAgentReferenceTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

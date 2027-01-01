@@ -7,7 +7,6 @@ import "encoding/json"
 
 // BetaManagedAgentsWebSearchToolConfigParams Configuration override for the web_search tool.
 type BetaManagedAgentsWebSearchToolConfigParams struct {
-	// Type Optional `string` value serialized in the `type` wire field.
 	Type *string `json:"type,omitempty"`
 	// Name Must be "web_search".
 	Name string `json:"name"`

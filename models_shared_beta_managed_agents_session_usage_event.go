@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsSessionUsageEvent Periodic snapshot of the session's cumulative usage and tracked list cost.
 type BetaManagedAgentsSessionUsageEvent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSessionUsageEventTypeEnum `json:"type"`
 	// Id Unique identifier for this event.
 	Id string `json:"id"`
@@ -54,12 +53,18 @@ func NewBetaManagedAgentsSessionUsageEvent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSessionUsageEventTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSessionUsageEventTypeEnum string
 
 const (
 	BetaManagedAgentsSessionUsageEventTypeEnumSessionUsage BetaManagedAgentsSessionUsageEventTypeEnum = "session.usage"
 )
+
+func (value BetaManagedAgentsSessionUsageEventTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSessionUsageEventTypeEnumSessionUsage,
+	)
+}
 
 func (value *BetaManagedAgentsSessionUsageEventTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsAgentParams Specification for an Agent. Provide a specific `version` or use the short-form `agent="agent_id"` for the most recent version
 type BetaManagedAgentsAgentParams struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsAgentParamsTypeEnum `json:"type"`
 	// Id The `agent` ID.
 	Id string `json:"id"`
@@ -51,12 +50,18 @@ func NewBetaManagedAgentsAgentParams(fields BetaManagedAgentsAgentParams) (*Beta
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsAgentParamsTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsAgentParamsTypeEnum string
 
 const (
 	BetaManagedAgentsAgentParamsTypeEnumAgent BetaManagedAgentsAgentParamsTypeEnum = "agent"
 )
+
+func (value BetaManagedAgentsAgentParamsTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsAgentParamsTypeEnumAgent,
+	)
+}
 
 func (value *BetaManagedAgentsAgentParamsTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

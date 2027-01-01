@@ -7,7 +7,6 @@ import "encoding/json"
 
 // BetaManagedAgentsServiceAccountActor Attribution for a write made by a workload authenticated as a service account, for example via Workload Identity Federation.
 type BetaManagedAgentsServiceAccountActor struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 	// ServiceAccountId ID of the service account that performed the write (a `svac_...` value).
 	ServiceAccountId string `json:"service_account_id"`

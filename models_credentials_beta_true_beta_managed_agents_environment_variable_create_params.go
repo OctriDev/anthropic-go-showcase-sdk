@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsEnvironmentVariableCreateParams Parameters for creating an environment variable credential.
 type BetaManagedAgentsEnvironmentVariableCreateParams struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsEnvironmentVariableCreateParamsTypeEnum `json:"type"`
 	// SecretName Name of the environment variable. Immutable after create.
 	SecretName string `json:"secret_name"`
@@ -68,12 +67,18 @@ func NewBetaManagedAgentsEnvironmentVariableCreateParams(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsEnvironmentVariableCreateParamsTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsEnvironmentVariableCreateParamsTypeEnum string
 
 const (
 	BetaManagedAgentsEnvironmentVariableCreateParamsTypeEnumEnvironmentVariable BetaManagedAgentsEnvironmentVariableCreateParamsTypeEnum = "environment_variable"
 )
+
+func (value BetaManagedAgentsEnvironmentVariableCreateParamsTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsEnvironmentVariableCreateParamsTypeEnumEnvironmentVariable,
+	)
+}
 
 func (value *BetaManagedAgentsEnvironmentVariableCreateParamsTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

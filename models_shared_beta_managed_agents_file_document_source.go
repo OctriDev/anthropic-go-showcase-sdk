@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsFileDocumentSource Document referenced by file ID.
 type BetaManagedAgentsFileDocumentSource struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsFileDocumentSourceTypeEnum `json:"type"`
 	// FileId ID of a previously uploaded file.
 	FileId string `json:"file_id"`
@@ -51,12 +50,18 @@ func NewBetaManagedAgentsFileDocumentSource(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsFileDocumentSourceTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsFileDocumentSourceTypeEnum string
 
 const (
 	BetaManagedAgentsFileDocumentSourceTypeEnumFile BetaManagedAgentsFileDocumentSourceTypeEnum = "file"
 )
+
+func (value BetaManagedAgentsFileDocumentSourceTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsFileDocumentSourceTypeEnumFile,
+	)
+}
 
 func (value *BetaManagedAgentsFileDocumentSourceTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

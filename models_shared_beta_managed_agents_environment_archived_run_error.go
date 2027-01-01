@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsEnvironmentArchivedRunError The deployment's environment was archived.
 type BetaManagedAgentsEnvironmentArchivedRunError struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsEnvironmentArchivedRunErrorTypeEnum `json:"type"`
 	// Message Human-readable error description.
 	Message string `json:"message"`
@@ -48,12 +47,18 @@ func NewBetaManagedAgentsEnvironmentArchivedRunError(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsEnvironmentArchivedRunErrorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsEnvironmentArchivedRunErrorTypeEnum string
 
 const (
 	BetaManagedAgentsEnvironmentArchivedRunErrorTypeEnumEnvironmentArchivedError BetaManagedAgentsEnvironmentArchivedRunErrorTypeEnum = "environment_archived_error"
 )
+
+func (value BetaManagedAgentsEnvironmentArchivedRunErrorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsEnvironmentArchivedRunErrorTypeEnumEnvironmentArchivedError,
+	)
+}
 
 func (value *BetaManagedAgentsEnvironmentArchivedRunErrorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

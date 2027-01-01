@@ -5,14 +5,10 @@ package sdk
 
 import "encoding/json"
 
-// BetaContentBlockDeltaEvent Typed representation of the `BetaContentBlockDeltaEvent` API schema.
 type BetaContentBlockDeltaEvent struct {
-	// Delta Required API value serialized in the `delta` wire field.
 	Delta BetaContentBlockDeltaEventDelta `json:"delta"`
-	// Index Required `integer` value serialized in the `index` wire field.
-	Index int64 `json:"index"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Index int64                           `json:"index"`
+	Type  string                          `json:"type"`
 }
 
 func (value *BetaContentBlockDeltaEvent) UnmarshalJSON(data []byte) error {
@@ -42,14 +38,10 @@ func NewBetaContentBlockDeltaEvent(fields BetaContentBlockDeltaEvent) (*BetaCont
 	return ConstructModel(fields)
 }
 
-// BetaContentBlockStartEvent Typed representation of the `BetaContentBlockStartEvent` API schema.
 type BetaContentBlockStartEvent struct {
-	// ContentBlock Required API value serialized in the `content_block` wire field.
 	ContentBlock BetaContentBlockStartEventContentBlock `json:"content_block"`
-	// Index Required `integer` value serialized in the `index` wire field.
-	Index int64 `json:"index"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Index        int64                                  `json:"index"`
+	Type         string                                 `json:"type"`
 }
 
 func (value *BetaContentBlockStartEvent) UnmarshalJSON(data []byte) error {
@@ -79,12 +71,9 @@ func NewBetaContentBlockStartEvent(fields BetaContentBlockStartEvent) (*BetaCont
 	return ConstructModel(fields)
 }
 
-// BetaContentBlockStopEvent Typed representation of the `BetaContentBlockStopEvent` API schema.
 type BetaContentBlockStopEvent struct {
-	// Index Required `integer` value serialized in the `index` wire field.
-	Index int64 `json:"index"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Index int64  `json:"index"`
+	Type  string `json:"type"`
 }
 
 func (value *BetaContentBlockStopEvent) UnmarshalJSON(data []byte) error {
@@ -114,7 +103,6 @@ func NewBetaContentBlockStopEvent(fields BetaContentBlockStopEvent) (*BetaConten
 	return ConstructModel(fields)
 }
 
-// BetaContentBlockDeltaEventDelta represents a union type.
 type BetaContentBlockDeltaEventDelta struct {
 	BetaTextContentBlockDelta       *BetaTextContentBlockDelta
 	BetaInputJsonContentBlockDelta  *BetaInputJsonContentBlockDelta
@@ -129,7 +117,6 @@ type BetaContentBlockDeltaEventDelta struct {
 
 func (u *BetaContentBlockDeltaEventDelta) UnmarshalJSON(data []byte) error {
 	*u = BetaContentBlockDeltaEventDelta{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -167,74 +154,30 @@ func (u *BetaContentBlockDeltaEventDelta) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaTextContentBlockDelta](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaTextContentBlockDelta = member
-			return nil
-		}
-		if member, err := decodeMember[BetaInputJsonContentBlockDelta](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaInputJsonContentBlockDelta = member
-			return nil
-		}
-		if member, err := decodeMember[BetaCitationsDelta](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaCitationsDelta = member
-			return nil
-		}
-		if member, err := decodeMember[BetaThinkingContentBlockDelta](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaThinkingContentBlockDelta = member
-			return nil
-		}
-		if member, err := decodeMember[BetaSignatureContentBlockDelta](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaSignatureContentBlockDelta = member
-			return nil
-		}
-		if member, err := decodeMember[BetaCompactionContentBlockDelta](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaCompactionContentBlockDelta = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaTextContentBlockDelta); closest.offer(member) {
+		*u = BetaContentBlockDeltaEventDelta{BetaTextContentBlockDelta: member}
 	}
-	if member, err := decodeMember[BetaTextContentBlockDelta](data); err == nil && hasContent(member) {
-		u.BetaTextContentBlockDelta = member
+	if member := new(BetaInputJsonContentBlockDelta); closest.offer(member) {
+		*u = BetaContentBlockDeltaEventDelta{BetaInputJsonContentBlockDelta: member}
+	}
+	if member := new(BetaCitationsDelta); closest.offer(member) {
+		*u = BetaContentBlockDeltaEventDelta{BetaCitationsDelta: member}
+	}
+	if member := new(BetaThinkingContentBlockDelta); closest.offer(member) {
+		*u = BetaContentBlockDeltaEventDelta{BetaThinkingContentBlockDelta: member}
+	}
+	if member := new(BetaSignatureContentBlockDelta); closest.offer(member) {
+		*u = BetaContentBlockDeltaEventDelta{BetaSignatureContentBlockDelta: member}
+	}
+	if member := new(BetaCompactionContentBlockDelta); closest.offer(member) {
+		*u = BetaContentBlockDeltaEventDelta{BetaCompactionContentBlockDelta: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaInputJsonContentBlockDelta](data); err == nil && hasContent(member) {
-		u.BetaInputJsonContentBlockDelta = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaCitationsDelta](data); err == nil && hasContent(member) {
-		u.BetaCitationsDelta = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaThinkingContentBlockDelta](data); err == nil && hasContent(member) {
-		u.BetaThinkingContentBlockDelta = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaSignatureContentBlockDelta](data); err == nil && hasContent(member) {
-		u.BetaSignatureContentBlockDelta = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaCompactionContentBlockDelta](data); err == nil && hasContent(member) {
-		u.BetaCompactionContentBlockDelta = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil
@@ -279,7 +222,6 @@ func UnmarshalBetaContentBlockDeltaEventDelta(v any) BetaContentBlockDeltaEventD
 	return result
 }
 
-// BetaContentBlockStartEventContentBlock represents a union type.
 type BetaContentBlockStartEventContentBlock struct {
 	BetaResponseTextBlock                              *BetaResponseTextBlock
 	BetaResponseThinkingBlock                          *BetaResponseThinkingBlock
@@ -305,7 +247,6 @@ type BetaContentBlockStartEventContentBlock struct {
 
 func (u *BetaContentBlockStartEventContentBlock) UnmarshalJSON(data []byte) error {
 	*u = BetaContentBlockStartEventContentBlock{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -387,196 +328,63 @@ func (u *BetaContentBlockStartEventContentBlock) UnmarshalJSON(data []byte) erro
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaResponseTextBlock](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaResponseTextBlock = member
-			return nil
-		}
-		if member, err := decodeMember[BetaResponseThinkingBlock](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaResponseThinkingBlock = member
-			return nil
-		}
-		if member, err := decodeMember[BetaResponseRedactedThinkingBlock](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaResponseRedactedThinkingBlock = member
-			return nil
-		}
-		if member, err := decodeMember[BetaResponseToolUseBlock](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaResponseToolUseBlock = member
-			return nil
-		}
-		if member, err := decodeMember[BetaResponseServerToolUseBlock](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaResponseServerToolUseBlock = member
-			return nil
-		}
-		if member, err := decodeMember[BetaResponseWebSearchToolResultBlock](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaResponseWebSearchToolResultBlock = member
-			return nil
-		}
-		if member, err := decodeMember[BetaResponseWebFetchToolResultBlock](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaResponseWebFetchToolResultBlock = member
-			return nil
-		}
-		if member, err := decodeMember[BetaResponseAdvisorToolResultBlock](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaResponseAdvisorToolResultBlock = member
-			return nil
-		}
-		if member, err := decodeMember[BetaResponseCodeExecutionToolResultBlock](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaResponseCodeExecutionToolResultBlock = member
-			return nil
-		}
-		if member, err := decodeMember[BetaResponseBashCodeExecutionToolResultBlock](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaResponseBashCodeExecutionToolResultBlock = member
-			return nil
-		}
-		if member, err := decodeMember[BetaResponseTextEditorCodeExecutionToolResultBlock](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaResponseTextEditorCodeExecutionToolResultBlock = member
-			return nil
-		}
-		if member, err := decodeMember[BetaResponseToolSearchToolResultBlock](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaResponseToolSearchToolResultBlock = member
-			return nil
-		}
-		if member, err := decodeMember[BetaResponseMCPToolUseBlock](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaResponseMCPToolUseBlock = member
-			return nil
-		}
-		if member, err := decodeMember[BetaResponseMCPToolResultBlock](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaResponseMCPToolResultBlock = member
-			return nil
-		}
-		if member, err := decodeMember[BetaResponseContainerUploadBlock](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaResponseContainerUploadBlock = member
-			return nil
-		}
-		if member, err := decodeMember[BetaResponseCompactionBlock](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaResponseCompactionBlock = member
-			return nil
-		}
-		if member, err := decodeMember[BetaResponseFallbackBlock](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaResponseFallbackBlock = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaResponseTextBlock); closest.offer(member) {
+		*u = BetaContentBlockStartEventContentBlock{BetaResponseTextBlock: member}
 	}
-	if member, err := decodeMember[BetaResponseTextBlock](data); err == nil && hasContent(member) {
-		u.BetaResponseTextBlock = member
+	if member := new(BetaResponseThinkingBlock); closest.offer(member) {
+		*u = BetaContentBlockStartEventContentBlock{BetaResponseThinkingBlock: member}
+	}
+	if member := new(BetaResponseRedactedThinkingBlock); closest.offer(member) {
+		*u = BetaContentBlockStartEventContentBlock{BetaResponseRedactedThinkingBlock: member}
+	}
+	if member := new(BetaResponseToolUseBlock); closest.offer(member) {
+		*u = BetaContentBlockStartEventContentBlock{BetaResponseToolUseBlock: member}
+	}
+	if member := new(BetaResponseServerToolUseBlock); closest.offer(member) {
+		*u = BetaContentBlockStartEventContentBlock{BetaResponseServerToolUseBlock: member}
+	}
+	if member := new(BetaResponseWebSearchToolResultBlock); closest.offer(member) {
+		*u = BetaContentBlockStartEventContentBlock{BetaResponseWebSearchToolResultBlock: member}
+	}
+	if member := new(BetaResponseWebFetchToolResultBlock); closest.offer(member) {
+		*u = BetaContentBlockStartEventContentBlock{BetaResponseWebFetchToolResultBlock: member}
+	}
+	if member := new(BetaResponseAdvisorToolResultBlock); closest.offer(member) {
+		*u = BetaContentBlockStartEventContentBlock{BetaResponseAdvisorToolResultBlock: member}
+	}
+	if member := new(BetaResponseCodeExecutionToolResultBlock); closest.offer(member) {
+		*u = BetaContentBlockStartEventContentBlock{BetaResponseCodeExecutionToolResultBlock: member}
+	}
+	if member := new(BetaResponseBashCodeExecutionToolResultBlock); closest.offer(member) {
+		*u = BetaContentBlockStartEventContentBlock{BetaResponseBashCodeExecutionToolResultBlock: member}
+	}
+	if member := new(BetaResponseTextEditorCodeExecutionToolResultBlock); closest.offer(member) {
+		*u = BetaContentBlockStartEventContentBlock{BetaResponseTextEditorCodeExecutionToolResultBlock: member}
+	}
+	if member := new(BetaResponseToolSearchToolResultBlock); closest.offer(member) {
+		*u = BetaContentBlockStartEventContentBlock{BetaResponseToolSearchToolResultBlock: member}
+	}
+	if member := new(BetaResponseMCPToolUseBlock); closest.offer(member) {
+		*u = BetaContentBlockStartEventContentBlock{BetaResponseMCPToolUseBlock: member}
+	}
+	if member := new(BetaResponseMCPToolResultBlock); closest.offer(member) {
+		*u = BetaContentBlockStartEventContentBlock{BetaResponseMCPToolResultBlock: member}
+	}
+	if member := new(BetaResponseContainerUploadBlock); closest.offer(member) {
+		*u = BetaContentBlockStartEventContentBlock{BetaResponseContainerUploadBlock: member}
+	}
+	if member := new(BetaResponseCompactionBlock); closest.offer(member) {
+		*u = BetaContentBlockStartEventContentBlock{BetaResponseCompactionBlock: member}
+	}
+	if member := new(BetaResponseFallbackBlock); closest.offer(member) {
+		*u = BetaContentBlockStartEventContentBlock{BetaResponseFallbackBlock: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaResponseThinkingBlock](data); err == nil && hasContent(member) {
-		u.BetaResponseThinkingBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaResponseRedactedThinkingBlock](data); err == nil && hasContent(member) {
-		u.BetaResponseRedactedThinkingBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaResponseToolUseBlock](data); err == nil && hasContent(member) {
-		u.BetaResponseToolUseBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaResponseServerToolUseBlock](data); err == nil && hasContent(member) {
-		u.BetaResponseServerToolUseBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaResponseWebSearchToolResultBlock](data); err == nil && hasContent(member) {
-		u.BetaResponseWebSearchToolResultBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaResponseWebFetchToolResultBlock](data); err == nil && hasContent(member) {
-		u.BetaResponseWebFetchToolResultBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaResponseAdvisorToolResultBlock](data); err == nil && hasContent(member) {
-		u.BetaResponseAdvisorToolResultBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaResponseCodeExecutionToolResultBlock](data); err == nil && hasContent(member) {
-		u.BetaResponseCodeExecutionToolResultBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaResponseBashCodeExecutionToolResultBlock](data); err == nil && hasContent(member) {
-		u.BetaResponseBashCodeExecutionToolResultBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaResponseTextEditorCodeExecutionToolResultBlock](data); err == nil && hasContent(member) {
-		u.BetaResponseTextEditorCodeExecutionToolResultBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaResponseToolSearchToolResultBlock](data); err == nil && hasContent(member) {
-		u.BetaResponseToolSearchToolResultBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaResponseMCPToolUseBlock](data); err == nil && hasContent(member) {
-		u.BetaResponseMCPToolUseBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaResponseMCPToolResultBlock](data); err == nil && hasContent(member) {
-		u.BetaResponseMCPToolResultBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaResponseContainerUploadBlock](data); err == nil && hasContent(member) {
-		u.BetaResponseContainerUploadBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaResponseCompactionBlock](data); err == nil && hasContent(member) {
-		u.BetaResponseCompactionBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaResponseFallbackBlock](data); err == nil && hasContent(member) {
-		u.BetaResponseFallbackBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

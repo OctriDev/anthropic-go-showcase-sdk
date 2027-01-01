@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsMCPToolsetParams Configuration for tools from an MCP server defined in `mcp_servers`.
 type BetaManagedAgentsMCPToolsetParams struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsMCPToolsetParamsTypeEnum `json:"type"`
 	// McpServerName Name of the MCP server. Must match a server name from the mcp_servers array. 1-255 characters.
 	McpServerName string `json:"mcp_server_name"`
@@ -70,12 +69,18 @@ func NewBetaManagedAgentsMCPToolsetParams(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsMCPToolsetParamsTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsMCPToolsetParamsTypeEnum string
 
 const (
 	BetaManagedAgentsMCPToolsetParamsTypeEnumMcpToolset BetaManagedAgentsMCPToolsetParamsTypeEnum = "mcp_toolset"
 )
+
+func (value BetaManagedAgentsMCPToolsetParamsTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsMCPToolsetParamsTypeEnumMcpToolset,
+	)
+}
 
 func (value *BetaManagedAgentsMCPToolsetParamsTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

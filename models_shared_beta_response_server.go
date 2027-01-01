@@ -5,18 +5,12 @@ package sdk
 
 import "encoding/json"
 
-// BetaResponseServerToolUseBlock Typed representation of the `BetaResponseServerToolUseBlock` API schema.
 type BetaResponseServerToolUseBlock struct {
-	// Caller Optional API value serialized in the `caller` wire field.
-	Caller *BetaResponseServerToolUseBlockCaller `json:"caller,omitempty"`
-	// Id Required `string` value serialized in the `id` wire field.
-	Id string `json:"id"`
-	// Input Required object value serialized in the `input` wire field.
-	Input map[string]any `json:"input"`
-	// Name Required enumerated value serialized in the `name` wire field.
-	Name BetaResponseServerToolUseBlockNameEnum `json:"name"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Caller *BetaResponseServerToolUseBlockCaller  `json:"caller,omitempty"`
+	Id     string                                 `json:"id"`
+	Input  map[string]any                         `json:"input"`
+	Name   BetaResponseServerToolUseBlockNameEnum `json:"name"`
+	Type   string                                 `json:"type"`
 }
 
 func (value *BetaResponseServerToolUseBlock) UnmarshalJSON(data []byte) error {
@@ -49,7 +43,6 @@ func NewBetaResponseServerToolUseBlock(fields BetaResponseServerToolUseBlock) (*
 	return ConstructModel(fields)
 }
 
-// BetaResponseServerToolUseBlockNameEnum Required enumerated value serialized in the `name` wire field.
 type BetaResponseServerToolUseBlockNameEnum string
 
 const (
@@ -63,7 +56,6 @@ const (
 	BetaResponseServerToolUseBlockNameEnumToolSearchToolBm25      BetaResponseServerToolUseBlockNameEnum = "tool_search_tool_bm25"
 )
 
-// BetaResponseServerToolUseBlockCaller represents a union type.
 type BetaResponseServerToolUseBlockCaller struct {
 	BetaDirectCaller             *BetaDirectCaller
 	BetaServerToolCaller         *BetaServerToolCaller
@@ -75,7 +67,6 @@ type BetaResponseServerToolUseBlockCaller struct {
 
 func (u *BetaResponseServerToolUseBlockCaller) UnmarshalJSON(data []byte) error {
 	*u = BetaResponseServerToolUseBlockCaller{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -101,41 +92,21 @@ func (u *BetaResponseServerToolUseBlockCaller) UnmarshalJSON(data []byte) error 
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaDirectCaller](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaDirectCaller = member
-			return nil
-		}
-		if member, err := decodeMember[BetaServerToolCaller](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaServerToolCaller = member
-			return nil
-		}
-		if member, err := decodeMember[BetaServerToolCaller20260120](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaServerToolCaller20260120 = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaDirectCaller); closest.offer(member) {
+		*u = BetaResponseServerToolUseBlockCaller{BetaDirectCaller: member}
 	}
-	if member, err := decodeMember[BetaDirectCaller](data); err == nil && hasContent(member) {
-		u.BetaDirectCaller = member
+	if member := new(BetaServerToolCaller); closest.offer(member) {
+		*u = BetaResponseServerToolUseBlockCaller{BetaServerToolCaller: member}
+	}
+	if member := new(BetaServerToolCaller20260120); closest.offer(member) {
+		*u = BetaResponseServerToolUseBlockCaller{BetaServerToolCaller20260120: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaServerToolCaller](data); err == nil && hasContent(member) {
-		u.BetaServerToolCaller = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaServerToolCaller20260120](data); err == nil && hasContent(member) {
-		u.BetaServerToolCaller20260120 = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

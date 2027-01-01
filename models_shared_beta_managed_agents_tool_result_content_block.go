@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsToolResultContentBlock represents a union type.
 type BetaManagedAgentsToolResultContentBlock struct {
 	BetaManagedAgentsTextBlock         *BetaManagedAgentsTextBlock
 	BetaManagedAgentsImageBlock        *BetaManagedAgentsImageBlock
@@ -18,7 +17,6 @@ type BetaManagedAgentsToolResultContentBlock struct {
 
 func (u *BetaManagedAgentsToolResultContentBlock) UnmarshalJSON(data []byte) error {
 	*u = BetaManagedAgentsToolResultContentBlock{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -48,53 +46,24 @@ func (u *BetaManagedAgentsToolResultContentBlock) UnmarshalJSON(data []byte) err
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaManagedAgentsTextBlock](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsTextBlock = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsImageBlock](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsImageBlock = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsDocumentBlock](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsDocumentBlock = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsSearchResultBlock](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsSearchResultBlock = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaManagedAgentsTextBlock); closest.offer(member) {
+		*u = BetaManagedAgentsToolResultContentBlock{BetaManagedAgentsTextBlock: member}
 	}
-	if member, err := decodeMember[BetaManagedAgentsTextBlock](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsTextBlock = member
+	if member := new(BetaManagedAgentsImageBlock); closest.offer(member) {
+		*u = BetaManagedAgentsToolResultContentBlock{BetaManagedAgentsImageBlock: member}
+	}
+	if member := new(BetaManagedAgentsDocumentBlock); closest.offer(member) {
+		*u = BetaManagedAgentsToolResultContentBlock{BetaManagedAgentsDocumentBlock: member}
+	}
+	if member := new(BetaManagedAgentsSearchResultBlock); closest.offer(member) {
+		*u = BetaManagedAgentsToolResultContentBlock{BetaManagedAgentsSearchResultBlock: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaManagedAgentsImageBlock](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsImageBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsDocumentBlock](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsDocumentBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsSearchResultBlock](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsSearchResultBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

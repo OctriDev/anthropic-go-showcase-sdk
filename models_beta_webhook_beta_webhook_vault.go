@@ -5,16 +5,12 @@ package sdk
 
 import "encoding/json"
 
-// BetaWebhookVaultArchivedEventData Typed representation of the `BetaWebhookVaultArchivedEventData` API schema.
 type BetaWebhookVaultArchivedEventData struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 	// Id ID of the vault that triggered the event.
-	Id string `json:"id"`
-	// OrganizationId Required `string` value serialized in the `organization_id` wire field.
+	Id             string `json:"id"`
 	OrganizationId string `json:"organization_id"`
-	// WorkspaceId Required `string` value serialized in the `workspace_id` wire field.
-	WorkspaceId string `json:"workspace_id"`
+	WorkspaceId    string `json:"workspace_id"`
 }
 
 func (value *BetaWebhookVaultArchivedEventData) UnmarshalJSON(data []byte) error {
@@ -46,16 +42,12 @@ func NewBetaWebhookVaultArchivedEventData(
 	return ConstructModel(fields)
 }
 
-// BetaWebhookVaultCreatedEventData Typed representation of the `BetaWebhookVaultCreatedEventData` API schema.
 type BetaWebhookVaultCreatedEventData struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 	// Id ID of the vault that triggered the event.
-	Id string `json:"id"`
-	// OrganizationId Required `string` value serialized in the `organization_id` wire field.
+	Id             string `json:"id"`
 	OrganizationId string `json:"organization_id"`
-	// WorkspaceId Required `string` value serialized in the `workspace_id` wire field.
-	WorkspaceId string `json:"workspace_id"`
+	WorkspaceId    string `json:"workspace_id"`
 }
 
 func (value *BetaWebhookVaultCreatedEventData) UnmarshalJSON(data []byte) error {
@@ -87,16 +79,12 @@ func NewBetaWebhookVaultCreatedEventData(
 	return ConstructModel(fields)
 }
 
-// BetaWebhookVaultCredentialArchivedEventData Typed representation of the `BetaWebhookVaultCredentialArchivedEventData` API schema.
 type BetaWebhookVaultCredentialArchivedEventData struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 	// Id ID of the vault credential that triggered the event.
-	Id string `json:"id"`
-	// OrganizationId Required `string` value serialized in the `organization_id` wire field.
+	Id             string `json:"id"`
 	OrganizationId string `json:"organization_id"`
-	// WorkspaceId Required `string` value serialized in the `workspace_id` wire field.
-	WorkspaceId string `json:"workspace_id"`
+	WorkspaceId    string `json:"workspace_id"`
 	// VaultId ID of the vault that owns this credential.
 	VaultId string `json:"vault_id"`
 }
@@ -136,16 +124,12 @@ func NewBetaWebhookVaultCredentialArchivedEventData(
 	return ConstructModel(fields)
 }
 
-// BetaWebhookVaultCredentialCreatedEventData Typed representation of the `BetaWebhookVaultCredentialCreatedEventData` API schema.
 type BetaWebhookVaultCredentialCreatedEventData struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 	// Id ID of the vault credential that triggered the event.
-	Id string `json:"id"`
-	// OrganizationId Required `string` value serialized in the `organization_id` wire field.
+	Id             string `json:"id"`
 	OrganizationId string `json:"organization_id"`
-	// WorkspaceId Required `string` value serialized in the `workspace_id` wire field.
-	WorkspaceId string `json:"workspace_id"`
+	WorkspaceId    string `json:"workspace_id"`
 	// VaultId ID of the vault that owns this credential.
 	VaultId string `json:"vault_id"`
 }
@@ -185,16 +169,12 @@ func NewBetaWebhookVaultCredentialCreatedEventData(
 	return ConstructModel(fields)
 }
 
-// BetaWebhookVaultCredentialDeletedEventData Typed representation of the `BetaWebhookVaultCredentialDeletedEventData` API schema.
 type BetaWebhookVaultCredentialDeletedEventData struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 	// Id ID of the vault credential that triggered the event.
-	Id string `json:"id"`
-	// OrganizationId Required `string` value serialized in the `organization_id` wire field.
+	Id             string `json:"id"`
 	OrganizationId string `json:"organization_id"`
-	// WorkspaceId Required `string` value serialized in the `workspace_id` wire field.
-	WorkspaceId string `json:"workspace_id"`
+	WorkspaceId    string `json:"workspace_id"`
 	// VaultId ID of the vault that owns this credential.
 	VaultId string `json:"vault_id"`
 }
@@ -234,16 +214,12 @@ func NewBetaWebhookVaultCredentialDeletedEventData(
 	return ConstructModel(fields)
 }
 
-// BetaWebhookVaultCredentialRefreshFailedEventData Typed representation of the `BetaWebhookVaultCredentialRefreshFailedEventData` API schema.
 type BetaWebhookVaultCredentialRefreshFailedEventData struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 	// Id ID of the vault credential that triggered the event.
-	Id string `json:"id"`
-	// OrganizationId Required `string` value serialized in the `organization_id` wire field.
+	Id             string `json:"id"`
 	OrganizationId string `json:"organization_id"`
-	// WorkspaceId Required `string` value serialized in the `workspace_id` wire field.
-	WorkspaceId string `json:"workspace_id"`
+	WorkspaceId    string `json:"workspace_id"`
 	// VaultId ID of the vault that owns this credential.
 	VaultId string `json:"vault_id"`
 }
@@ -283,16 +259,12 @@ func NewBetaWebhookVaultCredentialRefreshFailedEventData(
 	return ConstructModel(fields)
 }
 
-// BetaWebhookVaultDeletedEventData Typed representation of the `BetaWebhookVaultDeletedEventData` API schema.
 type BetaWebhookVaultDeletedEventData struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 	// Id ID of the vault that triggered the event.
-	Id string `json:"id"`
-	// OrganizationId Required `string` value serialized in the `organization_id` wire field.
+	Id             string `json:"id"`
 	OrganizationId string `json:"organization_id"`
-	// WorkspaceId Required `string` value serialized in the `workspace_id` wire field.
-	WorkspaceId string `json:"workspace_id"`
+	WorkspaceId    string `json:"workspace_id"`
 }
 
 func (value *BetaWebhookVaultDeletedEventData) UnmarshalJSON(data []byte) error {

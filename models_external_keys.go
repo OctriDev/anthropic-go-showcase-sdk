@@ -5,11 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// BetaDeleteExternalKeyResponse Typed representation of the `BetaDeleteExternalKeyResponse` API schema.
 type BetaDeleteExternalKeyResponse struct {
 	// Id ID of the deleted External Key.
-	Id string `json:"id"`
-	// Type Required `string` value serialized in the `type` wire field.
+	Id   string `json:"id"`
 	Type string `json:"type"`
 
 	resource *resourceState
@@ -91,7 +89,6 @@ func NewBetaExternalKeyUpdateParams(fields BetaExternalKeyUpdateParams) (*BetaEx
 	return ConstructModel(fields)
 }
 
-// BetaExternalKeyUpdateParamsProviderConfig represents a union type.
 type BetaExternalKeyUpdateParamsProviderConfig struct {
 	BetaAwsExternalKeyConfig         *BetaAwsExternalKeyConfig
 	BetaGcpExternalKeyConfig         *BetaGcpExternalKeyConfig
@@ -103,7 +100,6 @@ type BetaExternalKeyUpdateParamsProviderConfig struct {
 
 func (u *BetaExternalKeyUpdateParamsProviderConfig) UnmarshalJSON(data []byte) error {
 	*u = BetaExternalKeyUpdateParamsProviderConfig{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -129,42 +125,21 @@ func (u *BetaExternalKeyUpdateParamsProviderConfig) UnmarshalJSON(data []byte) e
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaAwsExternalKeyConfig](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaAwsExternalKeyConfig = member
-			return nil
-		}
-		if member, err := decodeMember[BetaGcpExternalKeyConfig](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaGcpExternalKeyConfig = member
-			return nil
-		}
-		if member, err := decodeMember[BetaAzureExternalKeyConfigParams](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaAzureExternalKeyConfigParams = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaAwsExternalKeyConfig); closest.offer(member) {
+		*u = BetaExternalKeyUpdateParamsProviderConfig{BetaAwsExternalKeyConfig: member}
 	}
-	if member, err := decodeMember[BetaAwsExternalKeyConfig](data); err == nil && hasContent(member) {
-		u.BetaAwsExternalKeyConfig = member
+	if member := new(BetaGcpExternalKeyConfig); closest.offer(member) {
+		*u = BetaExternalKeyUpdateParamsProviderConfig{BetaGcpExternalKeyConfig: member}
+	}
+	if member := new(BetaAzureExternalKeyConfigParams); closest.offer(member) {
+		*u = BetaExternalKeyUpdateParamsProviderConfig{BetaAzureExternalKeyConfigParams: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaGcpExternalKeyConfig](data); err == nil && hasContent(member) {
-		u.BetaGcpExternalKeyConfig = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaAzureExternalKeyConfigParams](data); err == nil && hasContent(member) {
-		u.BetaAzureExternalKeyConfigParams = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

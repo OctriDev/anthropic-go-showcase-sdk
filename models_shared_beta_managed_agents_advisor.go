@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsAdvisor Platform advisor roster entry: a model the session's primary thread may consult mid-turn.
 type BetaManagedAgentsAdvisor struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsAdvisorTypeEnum `json:"type"`
 	// Model The advisor model id.
 	Model string `json:"model"`
@@ -46,12 +45,18 @@ func NewBetaManagedAgentsAdvisor(fields BetaManagedAgentsAdvisor) (*BetaManagedA
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsAdvisorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsAdvisorTypeEnum string
 
 const (
 	BetaManagedAgentsAdvisorTypeEnumAdvisor BetaManagedAgentsAdvisorTypeEnum = "advisor"
 )
+
+func (value BetaManagedAgentsAdvisorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsAdvisorTypeEnumAdvisor,
+	)
+}
 
 func (value *BetaManagedAgentsAdvisorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

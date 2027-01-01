@@ -5,12 +5,10 @@ package sdk
 
 import "encoding/json"
 
-// BetaClearThinking20251015 Typed representation of the `BetaClearThinking20251015` API schema.
 type BetaClearThinking20251015 struct {
 	// Keep Number of most recent assistant turns to keep thinking blocks for. Older turns will have their thinking blocks removed.
 	Keep *BetaClearThinking20251015Keep `json:"keep,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type string                         `json:"type"`
 }
 
 func (value *BetaClearThinking20251015) UnmarshalJSON(data []byte) error {
@@ -40,7 +38,6 @@ func NewBetaClearThinking20251015(fields BetaClearThinking20251015) (*BetaClearT
 	return ConstructModel(fields)
 }
 
-// BetaClearThinking20251015KeepChoice represents a union type.
 type BetaClearThinking20251015KeepChoice struct {
 	BetaThinkingTurns    *BetaThinkingTurns
 	BetaAllThinkingTurns *BetaAllThinkingTurns
@@ -51,32 +48,18 @@ type BetaClearThinking20251015KeepChoice struct {
 
 func (u *BetaClearThinking20251015KeepChoice) UnmarshalJSON(data []byte) error {
 	*u = BetaClearThinking20251015KeepChoice{}
-	var refusal error
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaThinkingTurns](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaThinkingTurns = member
-			return nil
-		}
-		if member, err := decodeMember[BetaAllThinkingTurns](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaAllThinkingTurns = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaThinkingTurns); closest.offer(member) {
+		*u = BetaClearThinking20251015KeepChoice{BetaThinkingTurns: member}
 	}
-	if member, err := decodeMember[BetaThinkingTurns](data); err == nil && hasContent(member) {
-		u.BetaThinkingTurns = member
+	if member := new(BetaAllThinkingTurns); closest.offer(member) {
+		*u = BetaClearThinking20251015KeepChoice{BetaAllThinkingTurns: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaAllThinkingTurns](data); err == nil && hasContent(member) {
-		u.BetaAllThinkingTurns = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil
@@ -109,7 +92,6 @@ func UnmarshalBetaClearThinking20251015KeepChoice(v any) BetaClearThinking202510
 	return result
 }
 
-// BetaClearThinking20251015Keep represents a union type.
 type BetaClearThinking20251015Keep struct {
 	BetaClearThinking20251015KeepChoice *BetaClearThinking20251015KeepChoice
 	String                              *string
@@ -169,7 +151,6 @@ func UnmarshalBetaClearThinking20251015Keep(v any) BetaClearThinking20251015Keep
 	return result
 }
 
-// BetaClearToolUses20250919 Typed representation of the `BetaClearToolUses20250919` API schema.
 type BetaClearToolUses20250919 struct {
 	// ClearAtLeast Minimum number of tokens that must be cleared when triggered. Context will only be modified if at least this many tokens can be removed.
 	ClearAtLeast *BetaInputTokensClearAtLeast `json:"clear_at_least,omitempty"`
@@ -181,8 +162,7 @@ type BetaClearToolUses20250919 struct {
 	Keep *BetaToolUsesKeep `json:"keep,omitempty"`
 	// Trigger Condition that triggers the context management strategy
 	Trigger *BetaClearToolUses20250919Trigger `json:"trigger,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type    string                            `json:"type"`
 	// NullFields names the fields to send as null, such as "ClearAtLeast".
 	NullFields []string `json:"-"`
 }
@@ -227,7 +207,6 @@ func NewBetaClearToolUses20250919(fields BetaClearToolUses20250919) (*BetaClearT
 	return ConstructModel(fields)
 }
 
-// BetaClearToolUses20250919ClearToolInputs represents a union type.
 type BetaClearToolUses20250919ClearToolInputs struct {
 	Bool         *bool
 	ListOfString *[]string
@@ -287,7 +266,6 @@ func UnmarshalBetaClearToolUses20250919ClearToolInputs(v any) BetaClearToolUses2
 	return result
 }
 
-// BetaClearToolUses20250919Trigger represents a union type.
 type BetaClearToolUses20250919Trigger struct {
 	BetaInputTokensTrigger *BetaInputTokensTrigger
 	BetaToolUsesTrigger    *BetaToolUsesTrigger
@@ -298,7 +276,6 @@ type BetaClearToolUses20250919Trigger struct {
 
 func (u *BetaClearToolUses20250919Trigger) UnmarshalJSON(data []byte) error {
 	*u = BetaClearToolUses20250919Trigger{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -320,31 +297,18 @@ func (u *BetaClearToolUses20250919Trigger) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaInputTokensTrigger](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaInputTokensTrigger = member
-			return nil
-		}
-		if member, err := decodeMember[BetaToolUsesTrigger](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaToolUsesTrigger = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaInputTokensTrigger); closest.offer(member) {
+		*u = BetaClearToolUses20250919Trigger{BetaInputTokensTrigger: member}
 	}
-	if member, err := decodeMember[BetaInputTokensTrigger](data); err == nil && hasContent(member) {
-		u.BetaInputTokensTrigger = member
+	if member := new(BetaToolUsesTrigger); closest.offer(member) {
+		*u = BetaClearToolUses20250919Trigger{BetaToolUsesTrigger: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaToolUsesTrigger](data); err == nil && hasContent(member) {
-		u.BetaToolUsesTrigger = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil
