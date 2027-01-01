@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// MessageDelta Typed representation of the `MessageDelta` API schema.
 type MessageDelta struct {
 	// Container Information about the container used in this request.
 	//
@@ -14,11 +13,9 @@ type MessageDelta struct {
 	// StopDetails Structured information about why model output stopped.
 	//
 	// This is `null` when the `stop_reason` has no additional detail to report.
-	StopDetails *RefusalStopDetails `json:"stop_details"`
-	// StopReason Required API value serialized in the `stop_reason` wire field.
-	StopReason *StopReason `json:"stop_reason"`
-	// StopSequence Required `string` value serialized in the `stop_sequence` wire field.
-	StopSequence *string `json:"stop_sequence"`
+	StopDetails  *RefusalStopDetails `json:"stop_details"`
+	StopReason   *StopReason         `json:"stop_reason"`
+	StopSequence *string             `json:"stop_sequence"`
 }
 
 func (value *MessageDelta) UnmarshalJSON(data []byte) error {

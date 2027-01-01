@@ -100,7 +100,6 @@ func NewBetaAnalyticsArtifactActivity(fields BetaAnalyticsArtifactActivity) (*Be
 // `user_id` / `rbac_group_id`) multiply the cube and paginate like the other
 // analytics list endpoints.
 type BetaAnalyticsArtifactsResponse struct {
-	// Data Required array value serialized in the `data` wire field.
 	Data []BetaAnalyticsArtifactActivity `json:"data"`
 	// NextPage Cursor for the next page of a grouped query; always null for the ungrouped artifact-type cube, which is returned in full.
 	NextPage *string `json:"next_page"`

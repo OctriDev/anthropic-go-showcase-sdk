@@ -5,12 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// BetaRequestToolSearchToolSearchResultBlock Typed representation of the `BetaRequestToolSearchToolSearchResultBlock` API schema.
 type BetaRequestToolSearchToolSearchResultBlock struct {
-	// ToolReferences Required array value serialized in the `tool_references` wire field.
 	ToolReferences []BetaRequestToolReferenceBlock `json:"tool_references"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type           string                          `json:"type"`
 }
 
 func (value *BetaRequestToolSearchToolSearchResultBlock) UnmarshalJSON(data []byte) error {

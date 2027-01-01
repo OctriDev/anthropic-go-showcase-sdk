@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsTokenEndpointAuthBasicResponse Token endpoint uses HTTP Basic authentication with client credentials.
 type BetaManagedAgentsTokenEndpointAuthBasicResponse struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsTokenEndpointAuthBasicResponseTypeEnum `json:"type"`
 }
 
@@ -46,12 +45,18 @@ func NewBetaManagedAgentsTokenEndpointAuthBasicResponse(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsTokenEndpointAuthBasicResponseTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsTokenEndpointAuthBasicResponseTypeEnum string
 
 const (
 	BetaManagedAgentsTokenEndpointAuthBasicResponseTypeEnumClientSecretBasic BetaManagedAgentsTokenEndpointAuthBasicResponseTypeEnum = "client_secret_basic"
 )
+
+func (value BetaManagedAgentsTokenEndpointAuthBasicResponseTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsTokenEndpointAuthBasicResponseTypeEnumClientSecretBasic,
+	)
+}
 
 func (value *BetaManagedAgentsTokenEndpointAuthBasicResponseTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

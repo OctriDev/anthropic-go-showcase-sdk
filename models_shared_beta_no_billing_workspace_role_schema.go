@@ -3,7 +3,6 @@
 
 package sdk
 
-// BetaNoBillingWorkspaceRoleSchema Typed representation of the `BetaNoBillingWorkspaceRoleSchema` API schema.
 type BetaNoBillingWorkspaceRoleSchema string
 
 const (

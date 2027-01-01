@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsAgentThinkingEvent Indicates the agent is making forward progress via extended thinking. A progress signal, not a content carrier.
 type BetaManagedAgentsAgentThinkingEvent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsAgentThinkingEventTypeEnum `json:"type"`
 	// Id Unique identifier for this event.
 	Id string `json:"id"`
@@ -50,12 +49,18 @@ func NewBetaManagedAgentsAgentThinkingEvent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsAgentThinkingEventTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsAgentThinkingEventTypeEnum string
 
 const (
 	BetaManagedAgentsAgentThinkingEventTypeEnumAgentThinking BetaManagedAgentsAgentThinkingEventTypeEnum = "agent.thinking"
 )
+
+func (value BetaManagedAgentsAgentThinkingEventTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsAgentThinkingEventTypeEnumAgentThinking,
+	)
+}
 
 func (value *BetaManagedAgentsAgentThinkingEventTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

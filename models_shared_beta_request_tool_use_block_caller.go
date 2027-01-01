@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaRequestToolUseBlockCaller represents a union type.
 type BetaRequestToolUseBlockCaller struct {
 	BetaDirectCaller             *BetaDirectCaller
 	BetaServerToolCaller         *BetaServerToolCaller
@@ -17,7 +16,6 @@ type BetaRequestToolUseBlockCaller struct {
 
 func (u *BetaRequestToolUseBlockCaller) UnmarshalJSON(data []byte) error {
 	*u = BetaRequestToolUseBlockCaller{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -43,41 +41,21 @@ func (u *BetaRequestToolUseBlockCaller) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaDirectCaller](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaDirectCaller = member
-			return nil
-		}
-		if member, err := decodeMember[BetaServerToolCaller](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaServerToolCaller = member
-			return nil
-		}
-		if member, err := decodeMember[BetaServerToolCaller20260120](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaServerToolCaller20260120 = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaDirectCaller); closest.offer(member) {
+		*u = BetaRequestToolUseBlockCaller{BetaDirectCaller: member}
 	}
-	if member, err := decodeMember[BetaDirectCaller](data); err == nil && hasContent(member) {
-		u.BetaDirectCaller = member
+	if member := new(BetaServerToolCaller); closest.offer(member) {
+		*u = BetaRequestToolUseBlockCaller{BetaServerToolCaller: member}
+	}
+	if member := new(BetaServerToolCaller20260120); closest.offer(member) {
+		*u = BetaRequestToolUseBlockCaller{BetaServerToolCaller20260120: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaServerToolCaller](data); err == nil && hasContent(member) {
-		u.BetaServerToolCaller = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaServerToolCaller20260120](data); err == nil && hasContent(member) {
-		u.BetaServerToolCaller20260120 = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonError The deployment's environment was archived.
 type BetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonError struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonErrorTypeEnum `json:"type"`
 }
 
@@ -46,12 +45,18 @@ func NewBetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonError(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonErrorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonErrorTypeEnum string
 
 const (
 	BetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonErrorTypeEnumEnvironmentArchivedError BetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonErrorTypeEnum = "environment_archived_error"
 )
+
+func (value BetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonErrorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonErrorTypeEnumEnvironmentArchivedError,
+	)
+}
 
 func (value *BetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonErrorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

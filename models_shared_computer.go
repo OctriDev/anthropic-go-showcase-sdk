@@ -363,40 +363,23 @@ func NewComputerScrollConfig(fields ComputerScrollConfig) (*ComputerScrollConfig
 // absent. Unknown keys are rejected: the field set is this toolset
 // version's complete member set.
 type ComputerToolsetConfigs struct {
-	// CursorPosition Optional API value serialized in the `cursor_position` wire field.
 	CursorPosition *ComputerCursorPositionConfig `json:"cursor_position,omitempty"`
-	// DoubleClick Optional API value serialized in the `double_click` wire field.
-	DoubleClick *ComputerDoubleClickConfig `json:"double_click,omitempty"`
-	// HoldKey Optional API value serialized in the `hold_key` wire field.
-	HoldKey *ComputerHoldKeyConfig `json:"hold_key,omitempty"`
-	// Key Optional API value serialized in the `key` wire field.
-	Key *ComputerKeyConfig `json:"key,omitempty"`
-	// LeftClick Optional API value serialized in the `left_click` wire field.
-	LeftClick *ComputerLeftClickConfig `json:"left_click,omitempty"`
-	// LeftClickDrag Optional API value serialized in the `left_click_drag` wire field.
-	LeftClickDrag *ComputerLeftClickDragConfig `json:"left_click_drag,omitempty"`
-	// LeftMouseDown Optional API value serialized in the `left_mouse_down` wire field.
-	LeftMouseDown *ComputerLeftMouseDownConfig `json:"left_mouse_down,omitempty"`
-	// LeftMouseUp Optional API value serialized in the `left_mouse_up` wire field.
-	LeftMouseUp *ComputerLeftMouseUpConfig `json:"left_mouse_up,omitempty"`
-	// MiddleClick Optional API value serialized in the `middle_click` wire field.
-	MiddleClick *ComputerMiddleClickConfig `json:"middle_click,omitempty"`
-	// MouseMove Optional API value serialized in the `mouse_move` wire field.
-	MouseMove *ComputerMouseMoveConfig `json:"mouse_move,omitempty"`
-	// RightClick Optional API value serialized in the `right_click` wire field.
-	RightClick *ComputerRightClickConfig `json:"right_click,omitempty"`
-	// Screenshot Optional API value serialized in the `screenshot` wire field.
-	Screenshot *ComputerScreenshotConfig `json:"screenshot,omitempty"`
-	// Scroll Optional API value serialized in the `scroll` wire field.
-	Scroll *ComputerScrollConfig `json:"scroll,omitempty"`
-	// TripleClick Optional API value serialized in the `triple_click` wire field.
-	TripleClick *ComputerTripleClickConfig `json:"triple_click,omitempty"`
-	// Type Optional API value serialized in the `type` wire field.
-	Type *ComputerTypeConfig `json:"type,omitempty"`
-	// Wait Optional API value serialized in the `wait` wire field.
-	Wait *ComputerWaitConfig `json:"wait,omitempty"`
-	// Zoom Optional API value serialized in the `zoom` wire field.
-	Zoom *ComputerZoomConfig `json:"zoom,omitempty"`
+	DoubleClick    *ComputerDoubleClickConfig    `json:"double_click,omitempty"`
+	HoldKey        *ComputerHoldKeyConfig        `json:"hold_key,omitempty"`
+	Key            *ComputerKeyConfig            `json:"key,omitempty"`
+	LeftClick      *ComputerLeftClickConfig      `json:"left_click,omitempty"`
+	LeftClickDrag  *ComputerLeftClickDragConfig  `json:"left_click_drag,omitempty"`
+	LeftMouseDown  *ComputerLeftMouseDownConfig  `json:"left_mouse_down,omitempty"`
+	LeftMouseUp    *ComputerLeftMouseUpConfig    `json:"left_mouse_up,omitempty"`
+	MiddleClick    *ComputerMiddleClickConfig    `json:"middle_click,omitempty"`
+	MouseMove      *ComputerMouseMoveConfig      `json:"mouse_move,omitempty"`
+	RightClick     *ComputerRightClickConfig     `json:"right_click,omitempty"`
+	Screenshot     *ComputerScreenshotConfig     `json:"screenshot,omitempty"`
+	Scroll         *ComputerScrollConfig         `json:"scroll,omitempty"`
+	TripleClick    *ComputerTripleClickConfig    `json:"triple_click,omitempty"`
+	Type           *ComputerTypeConfig           `json:"type,omitempty"`
+	Wait           *ComputerWaitConfig           `json:"wait,omitempty"`
+	Zoom           *ComputerZoomConfig           `json:"zoom,omitempty"`
 	// NullFields names the fields to send as null, such as "CursorPosition".
 	NullFields []string `json:"-"`
 }
@@ -448,8 +431,7 @@ type ComputerToolset20260801 struct {
 	CacheControl *CacheControlEphemeral `json:"cache_control,omitempty"`
 	// Configs Sparse per-member overrides, keyed by member name. Absent, null, and {} are equivalent; a member's defaults apply wherever its key is absent.
 	Configs *ComputerToolsetConfigs `json:"configs,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type    string                  `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }

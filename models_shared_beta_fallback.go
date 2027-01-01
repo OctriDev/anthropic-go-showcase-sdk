@@ -12,17 +12,13 @@ import "encoding/json"
 // attempt only and are validated as if the request were made to `model`.
 // Any other key is rejected at parse time.
 type BetaFallbackConfigV2 struct {
-	// MaxTokens Optional `integer` value serialized in the `max_tokens` wire field.
 	MaxTokens *int64 `json:"max_tokens,omitempty"`
 	// Model The model that will complete your prompt.
 	//
 	// See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
-	Model Model `json:"model"`
-	// OutputConfig Optional API value serialized in the `output_config` wire field.
-	OutputConfig *BetaOutputConfig `json:"output_config,omitempty"`
-	// Speed Optional API value serialized in the `speed` wire field.
-	Speed *BetaSpeed `json:"speed,omitempty"`
-	// Thinking Optional API value serialized in the `thinking` wire field.
+	Model                Model                         `json:"model"`
+	OutputConfig         *BetaOutputConfig             `json:"output_config,omitempty"`
+	Speed                *BetaSpeed                    `json:"speed,omitempty"`
 	Thinking             *BetaFallbackConfigV2Thinking `json:"thinking,omitempty"`
 	AdditionalProperties map[string]any                `json:"-"`
 	// NullFields names the fields to send as null, such as "MaxTokens".
@@ -95,8 +91,7 @@ type BetaFallbackCreditNotApplied struct {
 	// been billed at normal price; nothing redeems retroactively, but a corrected
 	// re-send inside the token's five-minute window can still redeem.
 	RemoveToRedeem []string `json:"remove_to_redeem,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type           string   `json:"type"`
 }
 
 func (value *BetaFallbackCreditNotApplied) UnmarshalJSON(data []byte) error {
@@ -150,7 +145,6 @@ const (
 // BetaFallbackCreditRedeemed The reprice was applied: the retry is billed as if the conversation
 // had been on the retry model all along.
 type BetaFallbackCreditRedeemed struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 }
 
@@ -379,8 +373,7 @@ type BetaFallbackRefusalTrigger struct {
 	// Category The policy category that triggered the `from` model's refusal at this hop. `null` when
 	// the refusal doesn't map to a named category. Same vocabulary as `stop_details.category`.
 	Category *BetaRefusalCategory `json:"category"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type     string               `json:"type"`
 }
 
 func (value *BetaFallbackRefusalTrigger) UnmarshalJSON(data []byte) error {
@@ -410,7 +403,6 @@ func NewBetaFallbackRefusalTrigger(fields BetaFallbackRefusalTrigger) (*BetaFall
 	return ConstructModel(fields)
 }
 
-// BetaFallbackConfigV2Thinking represents a union type.
 type BetaFallbackConfigV2Thinking struct {
 	BetaThinkingConfigEnabled  *BetaThinkingConfigEnabled
 	BetaThinkingConfigDisabled *BetaThinkingConfigDisabled
@@ -422,7 +414,6 @@ type BetaFallbackConfigV2Thinking struct {
 
 func (u *BetaFallbackConfigV2Thinking) UnmarshalJSON(data []byte) error {
 	*u = BetaFallbackConfigV2Thinking{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -448,41 +439,21 @@ func (u *BetaFallbackConfigV2Thinking) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaThinkingConfigEnabled](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaThinkingConfigEnabled = member
-			return nil
-		}
-		if member, err := decodeMember[BetaThinkingConfigDisabled](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaThinkingConfigDisabled = member
-			return nil
-		}
-		if member, err := decodeMember[BetaThinkingConfigAdaptive](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaThinkingConfigAdaptive = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaThinkingConfigEnabled); closest.offer(member) {
+		*u = BetaFallbackConfigV2Thinking{BetaThinkingConfigEnabled: member}
 	}
-	if member, err := decodeMember[BetaThinkingConfigEnabled](data); err == nil && hasContent(member) {
-		u.BetaThinkingConfigEnabled = member
+	if member := new(BetaThinkingConfigDisabled); closest.offer(member) {
+		*u = BetaFallbackConfigV2Thinking{BetaThinkingConfigDisabled: member}
+	}
+	if member := new(BetaThinkingConfigAdaptive); closest.offer(member) {
+		*u = BetaFallbackConfigV2Thinking{BetaThinkingConfigAdaptive: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaThinkingConfigDisabled](data); err == nil && hasContent(member) {
-		u.BetaThinkingConfigDisabled = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaThinkingConfigAdaptive](data); err == nil && hasContent(member) {
-		u.BetaThinkingConfigAdaptive = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil
@@ -514,7 +485,6 @@ func UnmarshalBetaFallbackConfigV2Thinking(v any) BetaFallbackConfigV2Thinking {
 	return result
 }
 
-// BetaFallbackCreditUsageStatus represents a union type.
 type BetaFallbackCreditUsageStatus struct {
 	BetaFallbackCreditRedeemed   *BetaFallbackCreditRedeemed
 	BetaFallbackCreditNotApplied *BetaFallbackCreditNotApplied
@@ -525,7 +495,6 @@ type BetaFallbackCreditUsageStatus struct {
 
 func (u *BetaFallbackCreditUsageStatus) UnmarshalJSON(data []byte) error {
 	*u = BetaFallbackCreditUsageStatus{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -547,31 +516,18 @@ func (u *BetaFallbackCreditUsageStatus) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaFallbackCreditRedeemed](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaFallbackCreditRedeemed = member
-			return nil
-		}
-		if member, err := decodeMember[BetaFallbackCreditNotApplied](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaFallbackCreditNotApplied = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaFallbackCreditRedeemed); closest.offer(member) {
+		*u = BetaFallbackCreditUsageStatus{BetaFallbackCreditRedeemed: member}
 	}
-	if member, err := decodeMember[BetaFallbackCreditRedeemed](data); err == nil && hasContent(member) {
-		u.BetaFallbackCreditRedeemed = member
+	if member := new(BetaFallbackCreditNotApplied); closest.offer(member) {
+		*u = BetaFallbackCreditUsageStatus{BetaFallbackCreditNotApplied: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaFallbackCreditNotApplied](data); err == nil && hasContent(member) {
-		u.BetaFallbackCreditNotApplied = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

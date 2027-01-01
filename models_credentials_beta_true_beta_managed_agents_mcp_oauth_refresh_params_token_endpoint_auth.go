@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth represents a union type.
 type BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth struct {
 	BetaManagedAgentsTokenEndpointAuthNoneParam  *BetaManagedAgentsTokenEndpointAuthNoneParam
 	BetaManagedAgentsTokenEndpointAuthBasicParam *BetaManagedAgentsTokenEndpointAuthBasicParam
@@ -17,7 +16,6 @@ type BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth struct {
 
 func (u *BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth) UnmarshalJSON(data []byte) error {
 	*u = BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -43,44 +41,27 @@ func (u *BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth) UnmarshalJSON(
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaManagedAgentsTokenEndpointAuthNoneParam](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsTokenEndpointAuthNoneParam = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsTokenEndpointAuthBasicParam](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsTokenEndpointAuthBasicParam = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsTokenEndpointAuthPostParam](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsTokenEndpointAuthPostParam = member
-			return nil
+	closest := newMemberChoice(data)
+	if member := new(BetaManagedAgentsTokenEndpointAuthNoneParam); closest.offer(member) {
+		*u = BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth{
+			BetaManagedAgentsTokenEndpointAuthNoneParam: member,
 		}
 	}
-	if member, err := decodeMember[BetaManagedAgentsTokenEndpointAuthNoneParam](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsTokenEndpointAuthNoneParam = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
+	if member := new(BetaManagedAgentsTokenEndpointAuthBasicParam); closest.offer(member) {
+		*u = BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth{
+			BetaManagedAgentsTokenEndpointAuthBasicParam: member,
+		}
 	}
-	if member, err := decodeMember[BetaManagedAgentsTokenEndpointAuthBasicParam](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsTokenEndpointAuthBasicParam = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
+	if member := new(BetaManagedAgentsTokenEndpointAuthPostParam); closest.offer(member) {
+		*u = BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth{
+			BetaManagedAgentsTokenEndpointAuthPostParam: member,
+		}
 	}
-	if member, err := decodeMember[BetaManagedAgentsTokenEndpointAuthPostParam](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsTokenEndpointAuthPostParam = member
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

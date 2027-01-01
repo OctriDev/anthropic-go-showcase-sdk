@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsRetryStatus represents a union type.
 type BetaManagedAgentsRetryStatus struct {
 	BetaManagedAgentsRetryStatusRetrying  *BetaManagedAgentsRetryStatusRetrying
 	BetaManagedAgentsRetryStatusExhausted *BetaManagedAgentsRetryStatusExhausted
@@ -17,7 +16,6 @@ type BetaManagedAgentsRetryStatus struct {
 
 func (u *BetaManagedAgentsRetryStatus) UnmarshalJSON(data []byte) error {
 	*u = BetaManagedAgentsRetryStatus{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -43,44 +41,21 @@ func (u *BetaManagedAgentsRetryStatus) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaManagedAgentsRetryStatusRetrying](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsRetryStatusRetrying = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsRetryStatusExhausted](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsRetryStatusExhausted = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsRetryStatusTerminal](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsRetryStatusTerminal = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaManagedAgentsRetryStatusRetrying); closest.offer(member) {
+		*u = BetaManagedAgentsRetryStatus{BetaManagedAgentsRetryStatusRetrying: member}
 	}
-	if member, err := decodeMember[BetaManagedAgentsRetryStatusRetrying](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsRetryStatusRetrying = member
+	if member := new(BetaManagedAgentsRetryStatusExhausted); closest.offer(member) {
+		*u = BetaManagedAgentsRetryStatus{BetaManagedAgentsRetryStatusExhausted: member}
+	}
+	if member := new(BetaManagedAgentsRetryStatusTerminal); closest.offer(member) {
+		*u = BetaManagedAgentsRetryStatus{BetaManagedAgentsRetryStatusTerminal: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaManagedAgentsRetryStatusExhausted](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsRetryStatusExhausted = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsRetryStatusTerminal](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsRetryStatusTerminal = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

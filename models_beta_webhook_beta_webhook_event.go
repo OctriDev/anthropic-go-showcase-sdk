@@ -5,16 +5,14 @@ package sdk
 
 import "encoding/json"
 
-// BetaWebhookEvent Typed representation of the `BetaWebhookEvent` API schema.
 type BetaWebhookEvent struct {
 	// Type Object type. Always `event` for webhook payloads.
 	Type string `json:"type"`
 	// Id Unique event identifier for idempotency.
 	Id string `json:"id"`
 	// CreatedAt RFC 3339 timestamp when the event occurred.
-	CreatedAt string `json:"created_at"`
-	// Data Required API value serialized in the `data` wire field.
-	Data BetaWebhookEventData `json:"data"`
+	CreatedAt string               `json:"created_at"`
+	Data      BetaWebhookEventData `json:"data"`
 }
 
 func (value *BetaWebhookEvent) UnmarshalJSON(data []byte) error {
@@ -45,4 +43,541 @@ func (value *BetaWebhookEvent) UnmarshalJSON(data []byte) error {
 // reported as *SdkValidationError.
 func NewBetaWebhookEvent(fields BetaWebhookEvent) (*BetaWebhookEvent, error) {
 	return ConstructModel(fields)
+}
+
+type BetaWebhookEventData struct {
+	BetaWebhookSessionCreatedEventData                *BetaWebhookSessionCreatedEventData
+	BetaWebhookSessionPendingEventData                *BetaWebhookSessionPendingEventData
+	BetaWebhookSessionRunningEventData                *BetaWebhookSessionRunningEventData
+	BetaWebhookSessionIdledEventData                  *BetaWebhookSessionIdledEventData
+	BetaWebhookSessionRequiresActionEventData         *BetaWebhookSessionRequiresActionEventData
+	BetaWebhookSessionArchivedEventData               *BetaWebhookSessionArchivedEventData
+	BetaWebhookSessionDeletedEventData                *BetaWebhookSessionDeletedEventData
+	BetaWebhookSessionStatusRescheduledEventData      *BetaWebhookSessionStatusRescheduledEventData
+	BetaWebhookSessionStatusRunStartedEventData       *BetaWebhookSessionStatusRunStartedEventData
+	BetaWebhookSessionStatusIdledEventData            *BetaWebhookSessionStatusIdledEventData
+	BetaWebhookSessionStatusTerminatedEventData       *BetaWebhookSessionStatusTerminatedEventData
+	BetaWebhookSessionThreadCreatedEventData          *BetaWebhookSessionThreadCreatedEventData
+	BetaWebhookSessionThreadIdledEventData            *BetaWebhookSessionThreadIdledEventData
+	BetaWebhookSessionThreadTerminatedEventData       *BetaWebhookSessionThreadTerminatedEventData
+	BetaWebhookSessionOutcomeEvaluationEndedEventData *BetaWebhookSessionOutcomeEvaluationEndedEventData
+	BetaWebhookVaultCreatedEventData                  *BetaWebhookVaultCreatedEventData
+	BetaWebhookVaultArchivedEventData                 *BetaWebhookVaultArchivedEventData
+	BetaWebhookVaultDeletedEventData                  *BetaWebhookVaultDeletedEventData
+	BetaWebhookVaultCredentialCreatedEventData        *BetaWebhookVaultCredentialCreatedEventData
+	BetaWebhookVaultCredentialArchivedEventData       *BetaWebhookVaultCredentialArchivedEventData
+	BetaWebhookVaultCredentialDeletedEventData        *BetaWebhookVaultCredentialDeletedEventData
+	BetaWebhookVaultCredentialRefreshFailedEventData  *BetaWebhookVaultCredentialRefreshFailedEventData
+	BetaWebhookSessionUpdatedEventData                *BetaWebhookSessionUpdatedEventData
+	BetaWebhookAgentCreatedEventData                  *BetaWebhookAgentCreatedEventData
+	BetaWebhookAgentArchivedEventData                 *BetaWebhookAgentArchivedEventData
+	BetaWebhookAgentDeletedEventData                  *BetaWebhookAgentDeletedEventData
+	BetaWebhookDeploymentPausedEventData              *BetaWebhookDeploymentPausedEventData
+	BetaWebhookDeploymentRunFailedEventData           *BetaWebhookDeploymentRunFailedEventData
+	BetaWebhookDeploymentCreatedEventData             *BetaWebhookDeploymentCreatedEventData
+	BetaWebhookDeploymentUpdatedEventData             *BetaWebhookDeploymentUpdatedEventData
+	BetaWebhookDeploymentUnpausedEventData            *BetaWebhookDeploymentUnpausedEventData
+	BetaWebhookAgentUpdatedEventData                  *BetaWebhookAgentUpdatedEventData
+	BetaWebhookDeploymentArchivedEventData            *BetaWebhookDeploymentArchivedEventData
+	BetaWebhookDeploymentRunStartedEventData          *BetaWebhookDeploymentRunStartedEventData
+	BetaWebhookDeploymentDeletedEventData             *BetaWebhookDeploymentDeletedEventData
+	BetaWebhookDeploymentRunSucceededEventData        *BetaWebhookDeploymentRunSucceededEventData
+	BetaWebhookEnvironmentCreatedEventData            *BetaWebhookEnvironmentCreatedEventData
+	BetaWebhookEnvironmentUpdatedEventData            *BetaWebhookEnvironmentUpdatedEventData
+	BetaWebhookEnvironmentArchivedEventData           *BetaWebhookEnvironmentArchivedEventData
+	BetaWebhookEnvironmentDeletedEventData            *BetaWebhookEnvironmentDeletedEventData
+	BetaWebhookMemoryStoreCreatedEventData            *BetaWebhookMemoryStoreCreatedEventData
+	BetaWebhookMemoryStoreArchivedEventData           *BetaWebhookMemoryStoreArchivedEventData
+	BetaWebhookMemoryStoreDeletedEventData            *BetaWebhookMemoryStoreDeletedEventData
+	BetaWebhookSessionBudgetReachedEventData          *BetaWebhookSessionBudgetReachedEventData
+
+	// Unknown holds a member whose type names no branch this SDK knows, as received.
+	Unknown json.RawMessage
+}
+
+func (u *BetaWebhookEventData) UnmarshalJSON(data []byte) error {
+	*u = BetaWebhookEventData{}
+	var object map[string]json.RawMessage
+	if err := json.Unmarshal(data, &object); err == nil {
+		if rawDiscriminator, ok := object["type"]; ok {
+			var discriminatorValue string
+			if err := json.Unmarshal(rawDiscriminator, &discriminatorValue); err == nil {
+				switch discriminatorValue {
+				case "session.created":
+					member, err := decodeMember[BetaWebhookSessionCreatedEventData](data)
+					u.BetaWebhookSessionCreatedEventData = member
+					return err
+				case "session.pending":
+					member, err := decodeMember[BetaWebhookSessionPendingEventData](data)
+					u.BetaWebhookSessionPendingEventData = member
+					return err
+				case "session.running":
+					member, err := decodeMember[BetaWebhookSessionRunningEventData](data)
+					u.BetaWebhookSessionRunningEventData = member
+					return err
+				case "session.idled":
+					member, err := decodeMember[BetaWebhookSessionIdledEventData](data)
+					u.BetaWebhookSessionIdledEventData = member
+					return err
+				case "session.requires_action":
+					member, err := decodeMember[BetaWebhookSessionRequiresActionEventData](data)
+					u.BetaWebhookSessionRequiresActionEventData = member
+					return err
+				case "session.archived":
+					member, err := decodeMember[BetaWebhookSessionArchivedEventData](data)
+					u.BetaWebhookSessionArchivedEventData = member
+					return err
+				case "session.deleted":
+					member, err := decodeMember[BetaWebhookSessionDeletedEventData](data)
+					u.BetaWebhookSessionDeletedEventData = member
+					return err
+				case "session.status_rescheduled":
+					member, err := decodeMember[BetaWebhookSessionStatusRescheduledEventData](data)
+					u.BetaWebhookSessionStatusRescheduledEventData = member
+					return err
+				case "session.status_run_started":
+					member, err := decodeMember[BetaWebhookSessionStatusRunStartedEventData](data)
+					u.BetaWebhookSessionStatusRunStartedEventData = member
+					return err
+				case "session.status_idled":
+					member, err := decodeMember[BetaWebhookSessionStatusIdledEventData](data)
+					u.BetaWebhookSessionStatusIdledEventData = member
+					return err
+				case "session.status_terminated":
+					member, err := decodeMember[BetaWebhookSessionStatusTerminatedEventData](data)
+					u.BetaWebhookSessionStatusTerminatedEventData = member
+					return err
+				case "session.thread_created":
+					member, err := decodeMember[BetaWebhookSessionThreadCreatedEventData](data)
+					u.BetaWebhookSessionThreadCreatedEventData = member
+					return err
+				case "session.thread_idled":
+					member, err := decodeMember[BetaWebhookSessionThreadIdledEventData](data)
+					u.BetaWebhookSessionThreadIdledEventData = member
+					return err
+				case "session.thread_terminated":
+					member, err := decodeMember[BetaWebhookSessionThreadTerminatedEventData](data)
+					u.BetaWebhookSessionThreadTerminatedEventData = member
+					return err
+				case "session.outcome_evaluation_ended":
+					member, err := decodeMember[BetaWebhookSessionOutcomeEvaluationEndedEventData](data)
+					u.BetaWebhookSessionOutcomeEvaluationEndedEventData = member
+					return err
+				case "vault.created":
+					member, err := decodeMember[BetaWebhookVaultCreatedEventData](data)
+					u.BetaWebhookVaultCreatedEventData = member
+					return err
+				case "vault.archived":
+					member, err := decodeMember[BetaWebhookVaultArchivedEventData](data)
+					u.BetaWebhookVaultArchivedEventData = member
+					return err
+				case "vault.deleted":
+					member, err := decodeMember[BetaWebhookVaultDeletedEventData](data)
+					u.BetaWebhookVaultDeletedEventData = member
+					return err
+				case "vault_credential.created":
+					member, err := decodeMember[BetaWebhookVaultCredentialCreatedEventData](data)
+					u.BetaWebhookVaultCredentialCreatedEventData = member
+					return err
+				case "vault_credential.archived":
+					member, err := decodeMember[BetaWebhookVaultCredentialArchivedEventData](data)
+					u.BetaWebhookVaultCredentialArchivedEventData = member
+					return err
+				case "vault_credential.deleted":
+					member, err := decodeMember[BetaWebhookVaultCredentialDeletedEventData](data)
+					u.BetaWebhookVaultCredentialDeletedEventData = member
+					return err
+				case "vault_credential.refresh_failed":
+					member, err := decodeMember[BetaWebhookVaultCredentialRefreshFailedEventData](data)
+					u.BetaWebhookVaultCredentialRefreshFailedEventData = member
+					return err
+				case "session.updated":
+					member, err := decodeMember[BetaWebhookSessionUpdatedEventData](data)
+					u.BetaWebhookSessionUpdatedEventData = member
+					return err
+				case "agent.created":
+					member, err := decodeMember[BetaWebhookAgentCreatedEventData](data)
+					u.BetaWebhookAgentCreatedEventData = member
+					return err
+				case "agent.archived":
+					member, err := decodeMember[BetaWebhookAgentArchivedEventData](data)
+					u.BetaWebhookAgentArchivedEventData = member
+					return err
+				case "agent.deleted":
+					member, err := decodeMember[BetaWebhookAgentDeletedEventData](data)
+					u.BetaWebhookAgentDeletedEventData = member
+					return err
+				case "deployment.paused":
+					member, err := decodeMember[BetaWebhookDeploymentPausedEventData](data)
+					u.BetaWebhookDeploymentPausedEventData = member
+					return err
+				case "deployment_run.failed":
+					member, err := decodeMember[BetaWebhookDeploymentRunFailedEventData](data)
+					u.BetaWebhookDeploymentRunFailedEventData = member
+					return err
+				case "deployment.created":
+					member, err := decodeMember[BetaWebhookDeploymentCreatedEventData](data)
+					u.BetaWebhookDeploymentCreatedEventData = member
+					return err
+				case "deployment.updated":
+					member, err := decodeMember[BetaWebhookDeploymentUpdatedEventData](data)
+					u.BetaWebhookDeploymentUpdatedEventData = member
+					return err
+				case "deployment.unpaused":
+					member, err := decodeMember[BetaWebhookDeploymentUnpausedEventData](data)
+					u.BetaWebhookDeploymentUnpausedEventData = member
+					return err
+				case "agent.updated":
+					member, err := decodeMember[BetaWebhookAgentUpdatedEventData](data)
+					u.BetaWebhookAgentUpdatedEventData = member
+					return err
+				case "deployment.archived":
+					member, err := decodeMember[BetaWebhookDeploymentArchivedEventData](data)
+					u.BetaWebhookDeploymentArchivedEventData = member
+					return err
+				case "deployment_run.started":
+					member, err := decodeMember[BetaWebhookDeploymentRunStartedEventData](data)
+					u.BetaWebhookDeploymentRunStartedEventData = member
+					return err
+				case "deployment.deleted":
+					member, err := decodeMember[BetaWebhookDeploymentDeletedEventData](data)
+					u.BetaWebhookDeploymentDeletedEventData = member
+					return err
+				case "deployment_run.succeeded":
+					member, err := decodeMember[BetaWebhookDeploymentRunSucceededEventData](data)
+					u.BetaWebhookDeploymentRunSucceededEventData = member
+					return err
+				case "environment.created":
+					member, err := decodeMember[BetaWebhookEnvironmentCreatedEventData](data)
+					u.BetaWebhookEnvironmentCreatedEventData = member
+					return err
+				case "environment.updated":
+					member, err := decodeMember[BetaWebhookEnvironmentUpdatedEventData](data)
+					u.BetaWebhookEnvironmentUpdatedEventData = member
+					return err
+				case "environment.archived":
+					member, err := decodeMember[BetaWebhookEnvironmentArchivedEventData](data)
+					u.BetaWebhookEnvironmentArchivedEventData = member
+					return err
+				case "environment.deleted":
+					member, err := decodeMember[BetaWebhookEnvironmentDeletedEventData](data)
+					u.BetaWebhookEnvironmentDeletedEventData = member
+					return err
+				case "memory_store.created":
+					member, err := decodeMember[BetaWebhookMemoryStoreCreatedEventData](data)
+					u.BetaWebhookMemoryStoreCreatedEventData = member
+					return err
+				case "memory_store.archived":
+					member, err := decodeMember[BetaWebhookMemoryStoreArchivedEventData](data)
+					u.BetaWebhookMemoryStoreArchivedEventData = member
+					return err
+				case "memory_store.deleted":
+					member, err := decodeMember[BetaWebhookMemoryStoreDeletedEventData](data)
+					u.BetaWebhookMemoryStoreDeletedEventData = member
+					return err
+				case "session.budget_reached":
+					member, err := decodeMember[BetaWebhookSessionBudgetReachedEventData](data)
+					u.BetaWebhookSessionBudgetReachedEventData = member
+					return err
+				default:
+					u.Unknown = append(json.RawMessage(nil), data...)
+					return nil
+				}
+			}
+		}
+	}
+	closest := newMemberChoice(data)
+	if member := new(BetaWebhookSessionCreatedEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookSessionCreatedEventData: member}
+	}
+	if member := new(BetaWebhookSessionPendingEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookSessionPendingEventData: member}
+	}
+	if member := new(BetaWebhookSessionRunningEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookSessionRunningEventData: member}
+	}
+	if member := new(BetaWebhookSessionIdledEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookSessionIdledEventData: member}
+	}
+	if member := new(BetaWebhookSessionRequiresActionEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookSessionRequiresActionEventData: member}
+	}
+	if member := new(BetaWebhookSessionArchivedEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookSessionArchivedEventData: member}
+	}
+	if member := new(BetaWebhookSessionDeletedEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookSessionDeletedEventData: member}
+	}
+	if member := new(BetaWebhookSessionStatusRescheduledEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookSessionStatusRescheduledEventData: member}
+	}
+	if member := new(BetaWebhookSessionStatusRunStartedEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookSessionStatusRunStartedEventData: member}
+	}
+	if member := new(BetaWebhookSessionStatusIdledEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookSessionStatusIdledEventData: member}
+	}
+	if member := new(BetaWebhookSessionStatusTerminatedEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookSessionStatusTerminatedEventData: member}
+	}
+	if member := new(BetaWebhookSessionThreadCreatedEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookSessionThreadCreatedEventData: member}
+	}
+	if member := new(BetaWebhookSessionThreadIdledEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookSessionThreadIdledEventData: member}
+	}
+	if member := new(BetaWebhookSessionThreadTerminatedEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookSessionThreadTerminatedEventData: member}
+	}
+	if member := new(BetaWebhookSessionOutcomeEvaluationEndedEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookSessionOutcomeEvaluationEndedEventData: member}
+	}
+	if member := new(BetaWebhookVaultCreatedEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookVaultCreatedEventData: member}
+	}
+	if member := new(BetaWebhookVaultArchivedEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookVaultArchivedEventData: member}
+	}
+	if member := new(BetaWebhookVaultDeletedEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookVaultDeletedEventData: member}
+	}
+	if member := new(BetaWebhookVaultCredentialCreatedEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookVaultCredentialCreatedEventData: member}
+	}
+	if member := new(BetaWebhookVaultCredentialArchivedEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookVaultCredentialArchivedEventData: member}
+	}
+	if member := new(BetaWebhookVaultCredentialDeletedEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookVaultCredentialDeletedEventData: member}
+	}
+	if member := new(BetaWebhookVaultCredentialRefreshFailedEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookVaultCredentialRefreshFailedEventData: member}
+	}
+	if member := new(BetaWebhookSessionUpdatedEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookSessionUpdatedEventData: member}
+	}
+	if member := new(BetaWebhookAgentCreatedEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookAgentCreatedEventData: member}
+	}
+	if member := new(BetaWebhookAgentArchivedEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookAgentArchivedEventData: member}
+	}
+	if member := new(BetaWebhookAgentDeletedEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookAgentDeletedEventData: member}
+	}
+	if member := new(BetaWebhookDeploymentPausedEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookDeploymentPausedEventData: member}
+	}
+	if member := new(BetaWebhookDeploymentRunFailedEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookDeploymentRunFailedEventData: member}
+	}
+	if member := new(BetaWebhookDeploymentCreatedEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookDeploymentCreatedEventData: member}
+	}
+	if member := new(BetaWebhookDeploymentUpdatedEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookDeploymentUpdatedEventData: member}
+	}
+	if member := new(BetaWebhookDeploymentUnpausedEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookDeploymentUnpausedEventData: member}
+	}
+	if member := new(BetaWebhookAgentUpdatedEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookAgentUpdatedEventData: member}
+	}
+	if member := new(BetaWebhookDeploymentArchivedEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookDeploymentArchivedEventData: member}
+	}
+	if member := new(BetaWebhookDeploymentRunStartedEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookDeploymentRunStartedEventData: member}
+	}
+	if member := new(BetaWebhookDeploymentDeletedEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookDeploymentDeletedEventData: member}
+	}
+	if member := new(BetaWebhookDeploymentRunSucceededEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookDeploymentRunSucceededEventData: member}
+	}
+	if member := new(BetaWebhookEnvironmentCreatedEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookEnvironmentCreatedEventData: member}
+	}
+	if member := new(BetaWebhookEnvironmentUpdatedEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookEnvironmentUpdatedEventData: member}
+	}
+	if member := new(BetaWebhookEnvironmentArchivedEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookEnvironmentArchivedEventData: member}
+	}
+	if member := new(BetaWebhookEnvironmentDeletedEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookEnvironmentDeletedEventData: member}
+	}
+	if member := new(BetaWebhookMemoryStoreCreatedEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookMemoryStoreCreatedEventData: member}
+	}
+	if member := new(BetaWebhookMemoryStoreArchivedEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookMemoryStoreArchivedEventData: member}
+	}
+	if member := new(BetaWebhookMemoryStoreDeletedEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookMemoryStoreDeletedEventData: member}
+	}
+	if member := new(BetaWebhookSessionBudgetReachedEventData); closest.offer(member) {
+		*u = BetaWebhookEventData{BetaWebhookSessionBudgetReachedEventData: member}
+	}
+	if closest.found {
+		return nil
+	}
+	if closest.refusal != nil {
+		return closest.refusal
+	}
+	u.Unknown = append(json.RawMessage(nil), data...)
+	return nil
+}
+
+func (u BetaWebhookEventData) MarshalJSON() ([]byte, error) {
+	if u.BetaWebhookSessionCreatedEventData != nil {
+		return json.Marshal(u.BetaWebhookSessionCreatedEventData)
+	}
+	if u.BetaWebhookSessionPendingEventData != nil {
+		return json.Marshal(u.BetaWebhookSessionPendingEventData)
+	}
+	if u.BetaWebhookSessionRunningEventData != nil {
+		return json.Marshal(u.BetaWebhookSessionRunningEventData)
+	}
+	if u.BetaWebhookSessionIdledEventData != nil {
+		return json.Marshal(u.BetaWebhookSessionIdledEventData)
+	}
+	if u.BetaWebhookSessionRequiresActionEventData != nil {
+		return json.Marshal(u.BetaWebhookSessionRequiresActionEventData)
+	}
+	if u.BetaWebhookSessionArchivedEventData != nil {
+		return json.Marshal(u.BetaWebhookSessionArchivedEventData)
+	}
+	if u.BetaWebhookSessionDeletedEventData != nil {
+		return json.Marshal(u.BetaWebhookSessionDeletedEventData)
+	}
+	if u.BetaWebhookSessionStatusRescheduledEventData != nil {
+		return json.Marshal(u.BetaWebhookSessionStatusRescheduledEventData)
+	}
+	if u.BetaWebhookSessionStatusRunStartedEventData != nil {
+		return json.Marshal(u.BetaWebhookSessionStatusRunStartedEventData)
+	}
+	if u.BetaWebhookSessionStatusIdledEventData != nil {
+		return json.Marshal(u.BetaWebhookSessionStatusIdledEventData)
+	}
+	if u.BetaWebhookSessionStatusTerminatedEventData != nil {
+		return json.Marshal(u.BetaWebhookSessionStatusTerminatedEventData)
+	}
+	if u.BetaWebhookSessionThreadCreatedEventData != nil {
+		return json.Marshal(u.BetaWebhookSessionThreadCreatedEventData)
+	}
+	if u.BetaWebhookSessionThreadIdledEventData != nil {
+		return json.Marshal(u.BetaWebhookSessionThreadIdledEventData)
+	}
+	if u.BetaWebhookSessionThreadTerminatedEventData != nil {
+		return json.Marshal(u.BetaWebhookSessionThreadTerminatedEventData)
+	}
+	if u.BetaWebhookSessionOutcomeEvaluationEndedEventData != nil {
+		return json.Marshal(u.BetaWebhookSessionOutcomeEvaluationEndedEventData)
+	}
+	if u.BetaWebhookVaultCreatedEventData != nil {
+		return json.Marshal(u.BetaWebhookVaultCreatedEventData)
+	}
+	if u.BetaWebhookVaultArchivedEventData != nil {
+		return json.Marshal(u.BetaWebhookVaultArchivedEventData)
+	}
+	if u.BetaWebhookVaultDeletedEventData != nil {
+		return json.Marshal(u.BetaWebhookVaultDeletedEventData)
+	}
+	if u.BetaWebhookVaultCredentialCreatedEventData != nil {
+		return json.Marshal(u.BetaWebhookVaultCredentialCreatedEventData)
+	}
+	if u.BetaWebhookVaultCredentialArchivedEventData != nil {
+		return json.Marshal(u.BetaWebhookVaultCredentialArchivedEventData)
+	}
+	if u.BetaWebhookVaultCredentialDeletedEventData != nil {
+		return json.Marshal(u.BetaWebhookVaultCredentialDeletedEventData)
+	}
+	if u.BetaWebhookVaultCredentialRefreshFailedEventData != nil {
+		return json.Marshal(u.BetaWebhookVaultCredentialRefreshFailedEventData)
+	}
+	if u.BetaWebhookSessionUpdatedEventData != nil {
+		return json.Marshal(u.BetaWebhookSessionUpdatedEventData)
+	}
+	if u.BetaWebhookAgentCreatedEventData != nil {
+		return json.Marshal(u.BetaWebhookAgentCreatedEventData)
+	}
+	if u.BetaWebhookAgentArchivedEventData != nil {
+		return json.Marshal(u.BetaWebhookAgentArchivedEventData)
+	}
+	if u.BetaWebhookAgentDeletedEventData != nil {
+		return json.Marshal(u.BetaWebhookAgentDeletedEventData)
+	}
+	if u.BetaWebhookDeploymentPausedEventData != nil {
+		return json.Marshal(u.BetaWebhookDeploymentPausedEventData)
+	}
+	if u.BetaWebhookDeploymentRunFailedEventData != nil {
+		return json.Marshal(u.BetaWebhookDeploymentRunFailedEventData)
+	}
+	if u.BetaWebhookDeploymentCreatedEventData != nil {
+		return json.Marshal(u.BetaWebhookDeploymentCreatedEventData)
+	}
+	if u.BetaWebhookDeploymentUpdatedEventData != nil {
+		return json.Marshal(u.BetaWebhookDeploymentUpdatedEventData)
+	}
+	if u.BetaWebhookDeploymentUnpausedEventData != nil {
+		return json.Marshal(u.BetaWebhookDeploymentUnpausedEventData)
+	}
+	if u.BetaWebhookAgentUpdatedEventData != nil {
+		return json.Marshal(u.BetaWebhookAgentUpdatedEventData)
+	}
+	if u.BetaWebhookDeploymentArchivedEventData != nil {
+		return json.Marshal(u.BetaWebhookDeploymentArchivedEventData)
+	}
+	if u.BetaWebhookDeploymentRunStartedEventData != nil {
+		return json.Marshal(u.BetaWebhookDeploymentRunStartedEventData)
+	}
+	if u.BetaWebhookDeploymentDeletedEventData != nil {
+		return json.Marshal(u.BetaWebhookDeploymentDeletedEventData)
+	}
+	if u.BetaWebhookDeploymentRunSucceededEventData != nil {
+		return json.Marshal(u.BetaWebhookDeploymentRunSucceededEventData)
+	}
+	if u.BetaWebhookEnvironmentCreatedEventData != nil {
+		return json.Marshal(u.BetaWebhookEnvironmentCreatedEventData)
+	}
+	if u.BetaWebhookEnvironmentUpdatedEventData != nil {
+		return json.Marshal(u.BetaWebhookEnvironmentUpdatedEventData)
+	}
+	if u.BetaWebhookEnvironmentArchivedEventData != nil {
+		return json.Marshal(u.BetaWebhookEnvironmentArchivedEventData)
+	}
+	if u.BetaWebhookEnvironmentDeletedEventData != nil {
+		return json.Marshal(u.BetaWebhookEnvironmentDeletedEventData)
+	}
+	if u.BetaWebhookMemoryStoreCreatedEventData != nil {
+		return json.Marshal(u.BetaWebhookMemoryStoreCreatedEventData)
+	}
+	if u.BetaWebhookMemoryStoreArchivedEventData != nil {
+		return json.Marshal(u.BetaWebhookMemoryStoreArchivedEventData)
+	}
+	if u.BetaWebhookMemoryStoreDeletedEventData != nil {
+		return json.Marshal(u.BetaWebhookMemoryStoreDeletedEventData)
+	}
+	if u.BetaWebhookSessionBudgetReachedEventData != nil {
+		return json.Marshal(u.BetaWebhookSessionBudgetReachedEventData)
+	}
+	if u.Unknown != nil {
+		return u.Unknown, nil
+	}
+	return nil, &SdkValidationError{
+		Field:   "BetaWebhookEventData",
+		Code:    "required",
+		Message: "BetaWebhookEventData has no member set",
+	}
+}
+
+func (u BetaWebhookEventData) isUnknown() bool { return u.Unknown != nil }
+
+// UnmarshalBetaWebhookEventData converts an untyped value to BetaWebhookEventData.
+func UnmarshalBetaWebhookEventData(v any) BetaWebhookEventData {
+	b, _ := json.Marshal(v)
+	var result BetaWebhookEventData
+	_ = json.Unmarshal(b, &result)
+	return result
 }

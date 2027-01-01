@@ -5,12 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// RequestCodeExecutionOutputBlock Typed representation of the `RequestCodeExecutionOutputBlock` API schema.
 type RequestCodeExecutionOutputBlock struct {
-	// FileId Required `string` value serialized in the `file_id` wire field.
 	FileId string `json:"file_id"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type   string `json:"type"`
 }
 
 func (value *RequestCodeExecutionOutputBlock) UnmarshalJSON(data []byte) error {
@@ -42,18 +39,12 @@ func NewRequestCodeExecutionOutputBlock(
 	return ConstructModel(fields)
 }
 
-// RequestCodeExecutionResultBlock Typed representation of the `RequestCodeExecutionResultBlock` API schema.
 type RequestCodeExecutionResultBlock struct {
-	// Content Required array value serialized in the `content` wire field.
-	Content []RequestCodeExecutionOutputBlock `json:"content"`
-	// ReturnCode Required `integer` value serialized in the `return_code` wire field.
-	ReturnCode int64 `json:"return_code"`
-	// Stderr Required `string` value serialized in the `stderr` wire field.
-	Stderr string `json:"stderr"`
-	// Stdout Required `string` value serialized in the `stdout` wire field.
-	Stdout string `json:"stdout"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Content    []RequestCodeExecutionOutputBlock `json:"content"`
+	ReturnCode int64                             `json:"return_code"`
+	Stderr     string                            `json:"stderr"`
+	Stdout     string                            `json:"stdout"`
+	Type       string                            `json:"type"`
 }
 
 func (value *RequestCodeExecutionResultBlock) UnmarshalJSON(data []byte) error {
@@ -85,16 +76,12 @@ func NewRequestCodeExecutionResultBlock(
 	return ConstructModel(fields)
 }
 
-// RequestCodeExecutionToolResultBlock Typed representation of the `RequestCodeExecutionToolResultBlock` API schema.
 type RequestCodeExecutionToolResultBlock struct {
 	// CacheControl Create a cache control breakpoint at this content block.
-	CacheControl *CacheControlEphemeral `json:"cache_control,omitempty"`
-	// Content Required API value serialized in the `content` wire field.
-	Content RequestCodeExecutionToolResultBlockContent `json:"content"`
-	// ToolUseId Required `string` value serialized in the `tool_use_id` wire field.
-	ToolUseId string `json:"tool_use_id"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	CacheControl *CacheControlEphemeral                     `json:"cache_control,omitempty"`
+	Content      RequestCodeExecutionToolResultBlockContent `json:"content"`
+	ToolUseId    string                                     `json:"tool_use_id"`
+	Type         string                                     `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }
@@ -140,12 +127,9 @@ func NewRequestCodeExecutionToolResultBlock(
 	return ConstructModel(fields)
 }
 
-// RequestCodeExecutionToolResultError Typed representation of the `RequestCodeExecutionToolResultError` API schema.
 type RequestCodeExecutionToolResultError struct {
-	// ErrorCode Required enumerated value serialized in the `error_code` wire field.
 	ErrorCode CodeExecutionToolResultErrorCode `json:"error_code"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type      string                           `json:"type"`
 }
 
 func (value *RequestCodeExecutionToolResultError) UnmarshalJSON(data []byte) error {
@@ -177,7 +161,6 @@ func NewRequestCodeExecutionToolResultError(
 	return ConstructModel(fields)
 }
 
-// RequestCodeExecutionToolResultBlockContent represents a union type.
 type RequestCodeExecutionToolResultBlockContent struct {
 	RequestCodeExecutionToolResultError      *RequestCodeExecutionToolResultError
 	RequestCodeExecutionResultBlock          *RequestCodeExecutionResultBlock
@@ -189,7 +172,6 @@ type RequestCodeExecutionToolResultBlockContent struct {
 
 func (u *RequestCodeExecutionToolResultBlockContent) UnmarshalJSON(data []byte) error {
 	*u = RequestCodeExecutionToolResultBlockContent{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -215,44 +197,21 @@ func (u *RequestCodeExecutionToolResultBlockContent) UnmarshalJSON(data []byte) 
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[RequestCodeExecutionToolResultError](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.RequestCodeExecutionToolResultError = member
-			return nil
-		}
-		if member, err := decodeMember[RequestCodeExecutionResultBlock](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.RequestCodeExecutionResultBlock = member
-			return nil
-		}
-		if member, err := decodeMember[RequestEncryptedCodeExecutionResultBlock](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.RequestEncryptedCodeExecutionResultBlock = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(RequestCodeExecutionToolResultError); closest.offer(member) {
+		*u = RequestCodeExecutionToolResultBlockContent{RequestCodeExecutionToolResultError: member}
 	}
-	if member, err := decodeMember[RequestCodeExecutionToolResultError](data); err == nil && hasContent(member) {
-		u.RequestCodeExecutionToolResultError = member
+	if member := new(RequestCodeExecutionResultBlock); closest.offer(member) {
+		*u = RequestCodeExecutionToolResultBlockContent{RequestCodeExecutionResultBlock: member}
+	}
+	if member := new(RequestEncryptedCodeExecutionResultBlock); closest.offer(member) {
+		*u = RequestCodeExecutionToolResultBlockContent{RequestEncryptedCodeExecutionResultBlock: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[RequestCodeExecutionResultBlock](data); err == nil && hasContent(member) {
-		u.RequestCodeExecutionResultBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[RequestEncryptedCodeExecutionResultBlock](data); err == nil && hasContent(member) {
-		u.RequestEncryptedCodeExecutionResultBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

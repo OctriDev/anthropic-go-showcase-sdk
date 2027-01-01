@@ -12,7 +12,6 @@ import (
 // thread may consult mid-turn. At most one per roster; the entry occupies the roster name
 // `anthropic.advisor`.
 type BetaManagedAgentsAdvisorParams struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsAdvisorParamsTypeEnum `json:"type"`
 	// Model A Claude model id. The model must be permitted as an advisor for this agent's model — see the sessions/threads/advisor spec.
 	Model string `json:"model"`
@@ -51,12 +50,18 @@ func NewBetaManagedAgentsAdvisorParams(fields BetaManagedAgentsAdvisorParams) (*
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsAdvisorParamsTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsAdvisorParamsTypeEnum string
 
 const (
 	BetaManagedAgentsAdvisorParamsTypeEnumAdvisor BetaManagedAgentsAdvisorParamsTypeEnum = "advisor"
 )
+
+func (value BetaManagedAgentsAdvisorParamsTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsAdvisorParamsTypeEnumAdvisor,
+	)
+}
 
 func (value *BetaManagedAgentsAdvisorParamsTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

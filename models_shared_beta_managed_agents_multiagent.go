@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsMultiagent represents a union type.
 type BetaManagedAgentsMultiagent struct {
 	BetaManagedAgentsMultiagentCoordinator *BetaManagedAgentsMultiagentCoordinator
 

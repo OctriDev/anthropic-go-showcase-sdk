@@ -5,12 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// BetaOverloadedError Typed representation of the `BetaOverloadedError` API schema.
 type BetaOverloadedError struct {
-	// Message Required `string` value serialized in the `message` wire field.
 	Message string `json:"message"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type    string `json:"type"`
 }
 
 func (value *BetaOverloadedError) UnmarshalJSON(data []byte) error {

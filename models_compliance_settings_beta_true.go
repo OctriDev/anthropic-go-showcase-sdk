@@ -5,12 +5,10 @@ package sdk
 
 import "encoding/json"
 
-// BetaComplianceSettings Typed representation of the `BetaComplianceSettings` API schema.
 type BetaComplianceSettings struct {
 	// State Whether the Compliance API is enabled for this organization.
 	State BetaComplianceSettingsState `json:"state"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type  string                      `json:"type"`
 
 	resource *resourceState
 }
@@ -60,9 +58,7 @@ func (value *BetaComplianceSettings) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// BetaComplianceSettingsStateDisabled Typed representation of the `BetaComplianceSettingsStateDisabled` API schema.
 type BetaComplianceSettingsStateDisabled struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 }
 
@@ -95,9 +91,7 @@ func NewBetaComplianceSettingsStateDisabled(
 	return ConstructModel(fields)
 }
 
-// BetaComplianceSettingsStateDisabledParams Typed representation of the `BetaComplianceSettingsStateDisabledParams` API schema.
 type BetaComplianceSettingsStateDisabledParams struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 }
 
@@ -130,9 +124,7 @@ func NewBetaComplianceSettingsStateDisabledParams(
 	return ConstructModel(fields)
 }
 
-// BetaComplianceSettingsStateEnabled Typed representation of the `BetaComplianceSettingsStateEnabled` API schema.
 type BetaComplianceSettingsStateEnabled struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 }
 
@@ -165,9 +157,7 @@ func NewBetaComplianceSettingsStateEnabled(
 	return ConstructModel(fields)
 }
 
-// BetaComplianceSettingsStateEnabledParams Typed representation of the `BetaComplianceSettingsStateEnabledParams` API schema.
 type BetaComplianceSettingsStateEnabledParams struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 }
 
@@ -200,7 +190,6 @@ func NewBetaComplianceSettingsStateEnabledParams(
 	return ConstructModel(fields)
 }
 
-// BetaComplianceSettingsUpdateParams Typed representation of the `BetaComplianceSettingsUpdateParams` API schema.
 type BetaComplianceSettingsUpdateParams struct {
 	// State Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form.
 	State BetaComplianceSettingsUpdateParamsState `json:"state"`
@@ -235,7 +224,6 @@ func NewBetaComplianceSettingsUpdateParams(
 	return ConstructModel(fields)
 }
 
-// BetaComplianceSettingsState represents a union type.
 type BetaComplianceSettingsState struct {
 	BetaComplianceSettingsStateEnabled  *BetaComplianceSettingsStateEnabled
 	BetaComplianceSettingsStateDisabled *BetaComplianceSettingsStateDisabled
@@ -246,7 +234,6 @@ type BetaComplianceSettingsState struct {
 
 func (u *BetaComplianceSettingsState) UnmarshalJSON(data []byte) error {
 	*u = BetaComplianceSettingsState{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -268,33 +255,18 @@ func (u *BetaComplianceSettingsState) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaComplianceSettingsStateEnabled](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaComplianceSettingsStateEnabled = member
-			return nil
-		}
-		if member, err := decodeMember[BetaComplianceSettingsStateDisabled](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaComplianceSettingsStateDisabled = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaComplianceSettingsStateEnabled); closest.offer(member) {
+		*u = BetaComplianceSettingsState{BetaComplianceSettingsStateEnabled: member}
 	}
-	if member, err := decodeMember[BetaComplianceSettingsStateEnabled](data); err == nil && hasContent(member) {
-		u.BetaComplianceSettingsStateEnabled = member
+	if member := new(BetaComplianceSettingsStateDisabled); closest.offer(member) {
+		*u = BetaComplianceSettingsState{BetaComplianceSettingsStateDisabled: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaComplianceSettingsStateDisabled](data); err == nil && hasContent(member) {
-		u.BetaComplianceSettingsStateDisabled = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil
@@ -327,7 +299,6 @@ func UnmarshalBetaComplianceSettingsState(v any) BetaComplianceSettingsState {
 	return result
 }
 
-// BetaComplianceSettingsUpdateParamsState represents a union type.
 type BetaComplianceSettingsUpdateParamsState struct {
 	BetaComplianceSettingsStateEnabledParams  *BetaComplianceSettingsStateEnabledParams
 	BetaComplianceSettingsStateDisabledParams *BetaComplianceSettingsStateDisabledParams
@@ -338,7 +309,6 @@ type BetaComplianceSettingsUpdateParamsState struct {
 
 func (u *BetaComplianceSettingsUpdateParamsState) UnmarshalJSON(data []byte) error {
 	*u = BetaComplianceSettingsUpdateParamsState{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -360,33 +330,18 @@ func (u *BetaComplianceSettingsUpdateParamsState) UnmarshalJSON(data []byte) err
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaComplianceSettingsStateEnabledParams](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaComplianceSettingsStateEnabledParams = member
-			return nil
-		}
-		if member, err := decodeMember[BetaComplianceSettingsStateDisabledParams](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaComplianceSettingsStateDisabledParams = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaComplianceSettingsStateEnabledParams); closest.offer(member) {
+		*u = BetaComplianceSettingsUpdateParamsState{BetaComplianceSettingsStateEnabledParams: member}
 	}
-	if member, err := decodeMember[BetaComplianceSettingsStateEnabledParams](data); err == nil && hasContent(member) {
-		u.BetaComplianceSettingsStateEnabledParams = member
+	if member := new(BetaComplianceSettingsStateDisabledParams); closest.offer(member) {
+		*u = BetaComplianceSettingsUpdateParamsState{BetaComplianceSettingsStateDisabledParams: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaComplianceSettingsStateDisabledParams](data); err == nil && hasContent(member) {
-		u.BetaComplianceSettingsStateDisabledParams = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

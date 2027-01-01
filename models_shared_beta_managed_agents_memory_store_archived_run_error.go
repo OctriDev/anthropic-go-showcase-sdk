@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsMemoryStoreArchivedRunError A memory store referenced by the deployment is archived.
 type BetaManagedAgentsMemoryStoreArchivedRunError struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsMemoryStoreArchivedRunErrorTypeEnum `json:"type"`
 	// Message Human-readable error description.
 	Message string `json:"message"`
@@ -48,12 +47,18 @@ func NewBetaManagedAgentsMemoryStoreArchivedRunError(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsMemoryStoreArchivedRunErrorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsMemoryStoreArchivedRunErrorTypeEnum string
 
 const (
 	BetaManagedAgentsMemoryStoreArchivedRunErrorTypeEnumMemoryStoreArchivedError BetaManagedAgentsMemoryStoreArchivedRunErrorTypeEnum = "memory_store_archived_error"
 )
+
+func (value BetaManagedAgentsMemoryStoreArchivedRunErrorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsMemoryStoreArchivedRunErrorTypeEnumMemoryStoreArchivedError,
+	)
+}
 
 func (value *BetaManagedAgentsMemoryStoreArchivedRunErrorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

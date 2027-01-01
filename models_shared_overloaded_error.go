@@ -5,12 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// OverloadedError Typed representation of the `OverloadedError` API schema.
 type OverloadedError struct {
-	// Message Required `string` value serialized in the `message` wire field.
 	Message string `json:"message"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type    string `json:"type"`
 }
 
 func (value *OverloadedError) UnmarshalJSON(data []byte) error {

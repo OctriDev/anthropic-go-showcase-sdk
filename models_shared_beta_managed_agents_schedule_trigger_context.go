@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsScheduleTriggerContext The run was fired by the deployment's cron schedule.
 type BetaManagedAgentsScheduleTriggerContext struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsScheduleTriggerContextTypeEnum `json:"type"`
 	// ScheduledAt The UTC instant at which the cron expression matched in the configured timezone,
 	// before jitter is applied. At most one run is recorded per (`deployment_id`, `scheduled_at`) pair.
@@ -49,12 +48,18 @@ func NewBetaManagedAgentsScheduleTriggerContext(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsScheduleTriggerContextTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsScheduleTriggerContextTypeEnum string
 
 const (
 	BetaManagedAgentsScheduleTriggerContextTypeEnumSchedule BetaManagedAgentsScheduleTriggerContextTypeEnum = "schedule"
 )
+
+func (value BetaManagedAgentsScheduleTriggerContextTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsScheduleTriggerContextTypeEnumSchedule,
+	)
+}
 
 func (value *BetaManagedAgentsScheduleTriggerContextTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

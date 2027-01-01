@@ -13,7 +13,6 @@ import (
 // is stuck' between the corresponding `span.outcome_evaluation_start` and
 // `span.outcome_evaluation_end` events.
 type BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSpanOutcomeEvaluationOngoingEventTypeEnum `json:"type"`
 	// Id Unique identifier for this event.
 	Id string `json:"id"`
@@ -63,12 +62,18 @@ func NewBetaManagedAgentsSpanOutcomeEvaluationOngoingEvent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSpanOutcomeEvaluationOngoingEventTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSpanOutcomeEvaluationOngoingEventTypeEnum string
 
 const (
 	BetaManagedAgentsSpanOutcomeEvaluationOngoingEventTypeEnumSpanOutcomeEvaluationOngoing BetaManagedAgentsSpanOutcomeEvaluationOngoingEventTypeEnum = "span.outcome_evaluation_ongoing"
 )
+
+func (value BetaManagedAgentsSpanOutcomeEvaluationOngoingEventTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSpanOutcomeEvaluationOngoingEventTypeEnumSpanOutcomeEvaluationOngoing,
+	)
+}
 
 func (value *BetaManagedAgentsSpanOutcomeEvaluationOngoingEventTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

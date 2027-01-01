@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsArchiveMemoryStoreResponse represents a union type.
 type BetaManagedAgentsArchiveMemoryStoreResponse struct {
 	BetaManagedAgentsMemoryStore *BetaManagedAgentsMemoryStore
 

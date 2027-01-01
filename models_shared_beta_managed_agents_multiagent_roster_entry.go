@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsMultiagentRosterEntry represents a union type.
 type BetaManagedAgentsMultiagentRosterEntry struct {
 	BetaManagedAgentsAgentReference *BetaManagedAgentsAgentReference
 	BetaManagedAgentsAdvisor        *BetaManagedAgentsAdvisor
@@ -16,7 +15,6 @@ type BetaManagedAgentsMultiagentRosterEntry struct {
 
 func (u *BetaManagedAgentsMultiagentRosterEntry) UnmarshalJSON(data []byte) error {
 	*u = BetaManagedAgentsMultiagentRosterEntry{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -38,32 +36,18 @@ func (u *BetaManagedAgentsMultiagentRosterEntry) UnmarshalJSON(data []byte) erro
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaManagedAgentsAgentReference](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsAgentReference = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsAdvisor](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsAdvisor = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaManagedAgentsAgentReference); closest.offer(member) {
+		*u = BetaManagedAgentsMultiagentRosterEntry{BetaManagedAgentsAgentReference: member}
 	}
-	if member, err := decodeMember[BetaManagedAgentsAgentReference](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsAgentReference = member
+	if member := new(BetaManagedAgentsAdvisor); closest.offer(member) {
+		*u = BetaManagedAgentsMultiagentRosterEntry{BetaManagedAgentsAdvisor: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaManagedAgentsAdvisor](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsAdvisor = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

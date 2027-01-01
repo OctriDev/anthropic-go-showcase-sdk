@@ -7,28 +7,19 @@ import "encoding/json"
 
 // BetaManagedAgentsAgent A Managed Agents `agent`.
 type BetaManagedAgentsAgent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsAgentTypeEnum `json:"type"`
-	// Id Required `string` value serialized in the `id` wire field.
-	Id string `json:"id"`
+	Id   string                         `json:"id"`
 	// Version The agent's current version. Starts at 1 and increments when the agent is modified.
-	Version int64 `json:"version"`
-	// Name Required `string` value serialized in the `name` wire field.
-	Name string `json:"name"`
-	// Description Required `string` value serialized in the `description` wire field.
+	Version     int64   `json:"version"`
+	Name        string  `json:"name"`
 	Description *string `json:"description"`
 	// Model Model identifier and configuration.
-	Model BetaManagedAgentsModelConfig `json:"model"`
-	// System Required `string` value serialized in the `system` wire field.
-	System *string `json:"system"`
-	// Tools Required array value serialized in the `tools` wire field.
-	Tools []BetaManagedAgentsAgentTool `json:"tools"`
-	// McpServers Required array value serialized in the `mcp_servers` wire field.
+	Model      BetaManagedAgentsModelConfig `json:"model"`
+	System     *string                      `json:"system"`
+	Tools      []BetaManagedAgentsAgentTool `json:"tools"`
 	McpServers []BetaManagedAgentsMCPServer `json:"mcp_servers"`
-	// Skills Required array value serialized in the `skills` wire field.
-	Skills []BetaManagedAgentsSkill `json:"skills"`
-	// Metadata Required object value serialized in the `metadata` wire field.
-	Metadata map[string]string `json:"metadata"`
+	Skills     []BetaManagedAgentsSkill     `json:"skills"`
+	Metadata   map[string]string            `json:"metadata"`
 	// CreatedAt A timestamp in RFC 3339 format
 	CreatedAt string `json:"created_at"`
 	// UpdatedAt A timestamp in RFC 3339 format
@@ -104,9 +95,15 @@ func (value *BetaManagedAgentsAgent) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// BetaManagedAgentsAgentTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsAgentTypeEnum string
 
 const (
 	BetaManagedAgentsAgentTypeEnumAgent BetaManagedAgentsAgentTypeEnum = "agent"
 )
+
+func (value BetaManagedAgentsAgentTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsAgentTypeEnumAgent,
+	)
+}

@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaInviteSchema Typed representation of the `BetaInviteSchema` API schema.
 type BetaInviteSchema struct {
 	// AcceptedAt RFC 3339 datetime string indicating when the Invite was accepted, or null.
 	AcceptedAt *string `json:"accepted_at"`
@@ -88,7 +87,6 @@ func (value *BetaInviteSchema) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// BetaInviteStatusSchema Typed representation of the `BetaInviteStatusSchema` API schema.
 type BetaInviteStatusSchema string
 
 const (

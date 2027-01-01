@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsAlwaysAskPolicy Tool calls require user confirmation before execution.
 type BetaManagedAgentsAlwaysAskPolicy struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsAlwaysAskPolicyTypeEnum `json:"type"`
 }
 
@@ -46,12 +45,18 @@ func NewBetaManagedAgentsAlwaysAskPolicy(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsAlwaysAskPolicyTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsAlwaysAskPolicyTypeEnum string
 
 const (
 	BetaManagedAgentsAlwaysAskPolicyTypeEnumAlwaysAsk BetaManagedAgentsAlwaysAskPolicyTypeEnum = "always_ask"
 )
+
+func (value BetaManagedAgentsAlwaysAskPolicyTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsAlwaysAskPolicyTypeEnumAlwaysAsk,
+	)
+}
 
 func (value *BetaManagedAgentsAlwaysAskPolicyTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

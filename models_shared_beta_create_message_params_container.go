@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaCreateMessageParamsContainer represents a union type.
 type BetaCreateMessageParamsContainer struct {
 	BetaContainerParams *BetaContainerParams
 	String              *string

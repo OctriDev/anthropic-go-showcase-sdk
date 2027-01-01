@@ -12,7 +12,6 @@ import (
 // the same error type may fire again as retrying, then once as exhausted when the retry budget runs
 // out.
 type BetaManagedAgentsRetryStatusRetrying struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsRetryStatusRetryingTypeEnum `json:"type"`
 }
 
@@ -48,12 +47,18 @@ func NewBetaManagedAgentsRetryStatusRetrying(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsRetryStatusRetryingTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsRetryStatusRetryingTypeEnum string
 
 const (
 	BetaManagedAgentsRetryStatusRetryingTypeEnumRetrying BetaManagedAgentsRetryStatusRetryingTypeEnum = "retrying"
 )
+
+func (value BetaManagedAgentsRetryStatusRetryingTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsRetryStatusRetryingTypeEnumRetrying,
+	)
+}
 
 func (value *BetaManagedAgentsRetryStatusRetryingTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

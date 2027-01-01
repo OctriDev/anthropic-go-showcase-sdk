@@ -11,8 +11,7 @@ type BetaJwksDiscovery struct {
 	CaCertPem *string `json:"ca_cert_pem,omitempty"`
 	// DiscoveryBase Set when the discovery URL differs from `issuer_url`.
 	DiscoveryBase *string `json:"discovery_base,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type          string  `json:"type"`
 	// NullFields names the fields to send as null, such as "CaCertPem".
 	NullFields []string `json:"-"`
 }
@@ -57,8 +56,7 @@ func NewBetaJwksDiscovery(fields BetaJwksDiscovery) (*BetaJwksDiscovery, error) 
 type BetaJwksExplicitUrl struct {
 	// CaCertPem Optional custom CA (PEM) for TLS verification of the JWKS fetch.
 	CaCertPem *string `json:"ca_cert_pem,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type      string  `json:"type"`
 	// Url JWKS endpoint.
 	Url string `json:"url"`
 	// NullFields names the fields to send as null, such as "CaCertPem".
@@ -108,8 +106,7 @@ func NewBetaJwksExplicitUrl(fields BetaJwksExplicitUrl) (*BetaJwksExplicitUrl, e
 type BetaJwksInline struct {
 	// Keys Inline JWK objects.
 	Keys []map[string]any `json:"keys"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type string           `json:"type"`
 }
 
 func (value *BetaJwksInline) UnmarshalJSON(data []byte) error {

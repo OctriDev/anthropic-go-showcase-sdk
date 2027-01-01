@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaDeletedSkillVersion Typed representation of the `BetaDeletedSkillVersion` API schema.
 type BetaDeletedSkillVersion struct {
 	// Id Unique identifier for this Skill Version. The id addresses the version in
 	// paths and pins it in references.
@@ -63,7 +62,6 @@ func (value *BetaDeletedSkillVersion) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// BodyCreateSkillVersionV1SkillsSkillIdVersionsPost Typed representation of the `Body_create_skill_version_v1_skills__skill_id__versions_post` API schema.
 type BodyCreateSkillVersionV1SkillsSkillIdVersionsPost struct {
 	// Files Files to upload for the skill.
 	//
@@ -100,7 +98,6 @@ func NewBodyCreateSkillVersionV1SkillsSkillIdVersionsPost(
 	return ConstructModel(fields)
 }
 
-// DeletedSkillVersion Typed representation of the `DeletedSkillVersion` API schema.
 type DeletedSkillVersion struct {
 	// Id Unique identifier for this Skill Version. The id addresses the version in
 	// paths and pins it in references.
@@ -158,7 +155,6 @@ func (value *DeletedSkillVersion) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// ListSkillVersionsResponse Typed representation of the `ListSkillVersionsResponse` API schema.
 type ListSkillVersionsResponse struct {
 	// Data List of skills.
 	Data []SkillVersion `json:"data"`
@@ -215,7 +211,6 @@ func (value *ListSkillVersionsResponse) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// SkillVersion Typed representation of the `SkillVersion` API schema.
 type SkillVersion struct {
 	// CreatedAt ISO 8601 timestamp of when the skill was created.
 	CreatedAt string `json:"created_at"`

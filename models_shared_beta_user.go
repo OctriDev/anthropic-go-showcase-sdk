@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaUserLocation Typed representation of the `BetaUserLocation` API schema.
 type BetaUserLocation struct {
 	// City The city of the user.
 	City *string `json:"city,omitempty"`
@@ -15,8 +14,7 @@ type BetaUserLocation struct {
 	Region *string `json:"region,omitempty"`
 	// Timezone The [IANA timezone](https://nodatime.org/TimeZones) of the user.
 	Timezone *string `json:"timezone,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type     string  `json:"type"`
 	// NullFields names the fields to send as null, such as "City".
 	NullFields []string `json:"-"`
 }
@@ -57,7 +55,6 @@ func NewBetaUserLocation(fields BetaUserLocation) (*BetaUserLocation, error) {
 	return ConstructModel(fields)
 }
 
-// BetaUserProfile Typed representation of the `BetaUserProfile` API schema.
 type BetaUserProfile struct {
 	// Id Unique identifier for this user profile, prefixed `uprof_`.
 	Id string `json:"id"`
@@ -144,6 +141,13 @@ const (
 	BetaUserProfileTypeEnumUserProfile BetaUserProfileTypeEnum = "user_profile"
 )
 
+func (value BetaUserProfileTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaUserProfileTypeEnumUserProfile,
+	)
+}
+
 // BetaUserProfileAccessType How the platform uses the API on behalf of the entity this profile
 // represents. `application`: the platform sells a product that uses the API behind the scenes, and
 // the profile represents an individual end-user of that product. `passthrough`: the platform
@@ -155,7 +159,6 @@ const (
 	BetaUserProfileAccessTypePassthrough BetaUserProfileAccessType = "passthrough"
 )
 
-// BetaUserProfileTrustGrant Typed representation of the `BetaUserProfileTrustGrant` API schema.
 type BetaUserProfileTrustGrant struct {
 	// Status Status of the trust grant.
 	Status BetaUserProfileTrustGrantStatusEnum `json:"status"`
@@ -197,7 +200,6 @@ const (
 	BetaUserProfileTrustGrantStatusEnumRejected BetaUserProfileTrustGrantStatusEnum = "rejected"
 )
 
-// BetaUser Typed representation of the `BetaUser` API schema.
 type BetaUser struct {
 	// AddedAt RFC 3339 datetime string indicating when the User joined the Organization.
 	AddedAt string `json:"added_at"`

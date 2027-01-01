@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsTriggerContext represents a union type.
 type BetaManagedAgentsTriggerContext struct {
 	BetaManagedAgentsScheduleTriggerContext *BetaManagedAgentsScheduleTriggerContext
 	BetaManagedAgentsManualTriggerContext   *BetaManagedAgentsManualTriggerContext
@@ -16,7 +15,6 @@ type BetaManagedAgentsTriggerContext struct {
 
 func (u *BetaManagedAgentsTriggerContext) UnmarshalJSON(data []byte) error {
 	*u = BetaManagedAgentsTriggerContext{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -38,33 +36,18 @@ func (u *BetaManagedAgentsTriggerContext) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaManagedAgentsScheduleTriggerContext](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsScheduleTriggerContext = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsManualTriggerContext](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsManualTriggerContext = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaManagedAgentsScheduleTriggerContext); closest.offer(member) {
+		*u = BetaManagedAgentsTriggerContext{BetaManagedAgentsScheduleTriggerContext: member}
 	}
-	if member, err := decodeMember[BetaManagedAgentsScheduleTriggerContext](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsScheduleTriggerContext = member
+	if member := new(BetaManagedAgentsManualTriggerContext); closest.offer(member) {
+		*u = BetaManagedAgentsTriggerContext{BetaManagedAgentsManualTriggerContext: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaManagedAgentsManualTriggerContext](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsManualTriggerContext = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

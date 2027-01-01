@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaOrganizationRoleSchema Typed representation of the `BetaOrganizationRoleSchema` API schema.
 type BetaOrganizationRoleSchema string
 
 const (
@@ -20,9 +19,7 @@ const (
 	BetaOrganizationRoleSchemaUser            BetaOrganizationRoleSchema = "user"
 )
 
-// BetaOrganizationScope Typed representation of the `BetaOrganizationScope` API schema.
 type BetaOrganizationScope struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 }
 
@@ -53,7 +50,6 @@ func NewBetaOrganizationScope(fields BetaOrganizationScope) (*BetaOrganizationSc
 	return ConstructModel(fields)
 }
 
-// BetaOrganizationTunnel Typed representation of the `BetaOrganizationTunnel` API schema.
 type BetaOrganizationTunnel struct {
 	// ArchivedAt RFC 3339 datetime string indicating when the Tunnel was archived, or
 	// `null` if it is not archived.
@@ -125,7 +121,6 @@ func (value *BetaOrganizationTunnel) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// BetaOrganizationTunnelCertificate Typed representation of the `BetaOrganizationTunnelCertificate` API schema.
 type BetaOrganizationTunnelCertificate struct {
 	// ArchivedAt RFC 3339 datetime string indicating when the certificate was archived, or
 	// `null` if it is not archived.
@@ -200,7 +195,6 @@ func (value *BetaOrganizationTunnelCertificate) bindResource(state *resourceStat
 	value.resource = state
 }
 
-// BetaOrganizationTunnelToken Typed representation of the `BetaOrganizationTunnelToken` API schema.
 type BetaOrganizationTunnelToken struct {
 	// Id Stable identifier for the current token value. Changes when the token is
 	// rotated.

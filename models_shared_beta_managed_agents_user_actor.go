@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsUserActor Attribution for a write made by a human user through the Anthropic Console.
 type BetaManagedAgentsUserActor struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsUserActorTypeEnum `json:"type"`
 	// UserId ID of the user who performed the write (a `user_...` value).
 	UserId string `json:"user_id"`
@@ -49,12 +48,18 @@ func NewBetaManagedAgentsUserActor(fields BetaManagedAgentsUserActor) (*BetaMana
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsUserActorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsUserActorTypeEnum string
 
 const (
 	BetaManagedAgentsUserActorTypeEnumUserActor BetaManagedAgentsUserActorTypeEnum = "user_actor"
 )
+
+func (value BetaManagedAgentsUserActorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsUserActorTypeEnumUserActor,
+	)
+}
 
 func (value *BetaManagedAgentsUserActorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

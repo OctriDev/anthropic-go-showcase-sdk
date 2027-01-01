@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsURLImageSource Image referenced by URL.
 type BetaManagedAgentsURLImageSource struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsURLImageSourceTypeEnum `json:"type"`
 	// Url URL of the image to fetch.
 	Url string `json:"url"`
@@ -51,12 +50,18 @@ func NewBetaManagedAgentsURLImageSource(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsURLImageSourceTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsURLImageSourceTypeEnum string
 
 const (
 	BetaManagedAgentsURLImageSourceTypeEnumUrl BetaManagedAgentsURLImageSourceTypeEnum = "url"
 )
+
+func (value BetaManagedAgentsURLImageSourceTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsURLImageSourceTypeEnumUrl,
+	)
+}
 
 func (value *BetaManagedAgentsURLImageSourceTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

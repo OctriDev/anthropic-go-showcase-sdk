@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsAgentUnionParams represents a union type.
 type BetaManagedAgentsAgentUnionParams struct {
 	String                       *string
 	BetaManagedAgentsAgentParams *BetaManagedAgentsAgentParams

@@ -12,7 +12,6 @@ import (
 // is retrying automatically. Emitted on the thread's own stream and cross-posted to the primary
 // stream for child threads.
 type BetaManagedAgentsSessionThreadStatusRescheduledEvent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSessionThreadStatusRescheduledEventTypeEnum `json:"type"`
 	// Id Unique identifier for this event.
 	Id string `json:"id"`
@@ -62,12 +61,18 @@ func NewBetaManagedAgentsSessionThreadStatusRescheduledEvent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSessionThreadStatusRescheduledEventTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSessionThreadStatusRescheduledEventTypeEnum string
 
 const (
 	BetaManagedAgentsSessionThreadStatusRescheduledEventTypeEnumSessionThreadStatusRescheduled BetaManagedAgentsSessionThreadStatusRescheduledEventTypeEnum = "session.thread_status_rescheduled"
 )
+
+func (value BetaManagedAgentsSessionThreadStatusRescheduledEventTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSessionThreadStatusRescheduledEventTypeEnumSessionThreadStatusRescheduled,
+	)
+}
 
 func (value *BetaManagedAgentsSessionThreadStatusRescheduledEventTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

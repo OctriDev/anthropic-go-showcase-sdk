@@ -63,7 +63,6 @@ func NewBetaDiagnosticsParam(fields BetaDiagnosticsParam) (*BetaDiagnosticsParam
 	return ConstructModel(fields)
 }
 
-// BetaDiagnosticsCacheMissReason represents a union type.
 type BetaDiagnosticsCacheMissReason struct {
 	BetaCacheMissModelChanged            *BetaCacheMissModelChanged
 	BetaCacheMissSystemChanged           *BetaCacheMissSystemChanged
@@ -78,7 +77,6 @@ type BetaDiagnosticsCacheMissReason struct {
 
 func (u *BetaDiagnosticsCacheMissReason) UnmarshalJSON(data []byte) error {
 	*u = BetaDiagnosticsCacheMissReason{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -116,72 +114,30 @@ func (u *BetaDiagnosticsCacheMissReason) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaCacheMissModelChanged](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaCacheMissModelChanged = member
-			return nil
-		}
-		if member, err := decodeMember[BetaCacheMissSystemChanged](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaCacheMissSystemChanged = member
-			return nil
-		}
-		if member, err := decodeMember[BetaCacheMissToolsChanged](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaCacheMissToolsChanged = member
-			return nil
-		}
-		if member, err := decodeMember[BetaCacheMissMessagesChanged](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaCacheMissMessagesChanged = member
-			return nil
-		}
-		if member, err := decodeMember[BetaCacheMissPreviousMessageNotFound](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaCacheMissPreviousMessageNotFound = member
-			return nil
-		}
-		if member, err := decodeMember[BetaCacheMissUnavailable](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaCacheMissUnavailable = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaCacheMissModelChanged); closest.offer(member) {
+		*u = BetaDiagnosticsCacheMissReason{BetaCacheMissModelChanged: member}
 	}
-	if member, err := decodeMember[BetaCacheMissModelChanged](data); err == nil && hasContent(member) {
-		u.BetaCacheMissModelChanged = member
+	if member := new(BetaCacheMissSystemChanged); closest.offer(member) {
+		*u = BetaDiagnosticsCacheMissReason{BetaCacheMissSystemChanged: member}
+	}
+	if member := new(BetaCacheMissToolsChanged); closest.offer(member) {
+		*u = BetaDiagnosticsCacheMissReason{BetaCacheMissToolsChanged: member}
+	}
+	if member := new(BetaCacheMissMessagesChanged); closest.offer(member) {
+		*u = BetaDiagnosticsCacheMissReason{BetaCacheMissMessagesChanged: member}
+	}
+	if member := new(BetaCacheMissPreviousMessageNotFound); closest.offer(member) {
+		*u = BetaDiagnosticsCacheMissReason{BetaCacheMissPreviousMessageNotFound: member}
+	}
+	if member := new(BetaCacheMissUnavailable); closest.offer(member) {
+		*u = BetaDiagnosticsCacheMissReason{BetaCacheMissUnavailable: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaCacheMissSystemChanged](data); err == nil && hasContent(member) {
-		u.BetaCacheMissSystemChanged = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaCacheMissToolsChanged](data); err == nil && hasContent(member) {
-		u.BetaCacheMissToolsChanged = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaCacheMissMessagesChanged](data); err == nil && hasContent(member) {
-		u.BetaCacheMissMessagesChanged = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaCacheMissPreviousMessageNotFound](data); err == nil && hasContent(member) {
-		u.BetaCacheMissPreviousMessageNotFound = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaCacheMissUnavailable](data); err == nil && hasContent(member) {
-		u.BetaCacheMissUnavailable = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

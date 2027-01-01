@@ -8,9 +8,7 @@ import (
 	"fmt"
 )
 
-// BetaManagedAgentsCommitCheckout Typed representation of the `BetaManagedAgentsCommitCheckout` API schema.
 type BetaManagedAgentsCommitCheckout struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsCommitCheckoutTypeEnum `json:"type"`
 	// Sha Full commit SHA to check out.
 	Sha string `json:"sha"`
@@ -51,12 +49,18 @@ func NewBetaManagedAgentsCommitCheckout(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsCommitCheckoutTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsCommitCheckoutTypeEnum string
 
 const (
 	BetaManagedAgentsCommitCheckoutTypeEnumCommit BetaManagedAgentsCommitCheckoutTypeEnum = "commit"
 )
+
+func (value BetaManagedAgentsCommitCheckoutTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsCommitCheckoutTypeEnumCommit,
+	)
+}
 
 func (value *BetaManagedAgentsCommitCheckoutTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

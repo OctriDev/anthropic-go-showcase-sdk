@@ -5,12 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// CitationsDelta Typed representation of the `CitationsDelta` API schema.
 type CitationsDelta struct {
-	// Citation Required API value serialized in the `citation` wire field.
 	Citation CitationsDeltaCitation `json:"citation"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type     string                 `json:"type"`
 }
 
 func (value *CitationsDelta) UnmarshalJSON(data []byte) error {

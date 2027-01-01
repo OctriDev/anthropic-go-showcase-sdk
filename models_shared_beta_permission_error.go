@@ -5,12 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// BetaPermissionError Typed representation of the `BetaPermissionError` API schema.
 type BetaPermissionError struct {
-	// Message Required `string` value serialized in the `message` wire field.
 	Message string `json:"message"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type    string `json:"type"`
 }
 
 func (value *BetaPermissionError) UnmarshalJSON(data []byte) error {

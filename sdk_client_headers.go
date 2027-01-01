@@ -106,6 +106,21 @@ func MergeHeaders(maps ...map[string]string) map[string]string {
 // a Content-Type, which servers and request signers refuse.
 var bodyHeaders = []string{"Content-Type", "Content-Encoding", "Content-Language", "Content-Location"}
 
+// setHeaders writes the headers of one attempt. When a connection breaks,
+// net/http repeats a request with an Idempotency-Key by itself, beside the
+// attempts we count. It looks for that very spelling, and a server for any.
+func setHeaders(header http.Header, values map[string]string) {
+	for name, value := range values {
+		header.Set(name, value)
+	}
+	for _, name := range []string{"Idempotency-Key", "X-Idempotency-Key"} {
+		if value, ok := header[name]; ok {
+			delete(header, name)
+			header[strings.ToLower(name)] = value
+		}
+	}
+}
+
 // sentHeader finds a header in the first source that has it, and returns it as
 // it is spelled there.
 func sentHeader(name string, sources ...map[string]string) (string, string) {
@@ -145,6 +160,13 @@ func buildHeaders(
 		}
 	}
 	applyDefaultHeaders(headers)
+	named := false
+	for name := range headers {
+		named = named || strings.EqualFold(name, "User-Agent")
+	}
+	if !named {
+		headers["User-Agent"] = userAgent
+	}
 	if hasBody {
 		headers["Content-Type"] = contentType
 	}

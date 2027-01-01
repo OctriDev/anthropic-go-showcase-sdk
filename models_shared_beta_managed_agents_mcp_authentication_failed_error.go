@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsMcpAuthenticationFailedError Authentication to an MCP server failed.
 type BetaManagedAgentsMcpAuthenticationFailedError struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsMcpAuthenticationFailedErrorTypeEnum `json:"type"`
 	// Message Human-readable error description.
 	Message string `json:"message"`
@@ -52,12 +51,18 @@ func NewBetaManagedAgentsMcpAuthenticationFailedError(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsMcpAuthenticationFailedErrorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsMcpAuthenticationFailedErrorTypeEnum string
 
 const (
 	BetaManagedAgentsMcpAuthenticationFailedErrorTypeEnumMcpAuthenticationFailedError BetaManagedAgentsMcpAuthenticationFailedErrorTypeEnum = "mcp_authentication_failed_error"
 )
+
+func (value BetaManagedAgentsMcpAuthenticationFailedErrorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsMcpAuthenticationFailedErrorTypeEnumMcpAuthenticationFailedError,
+	)
+}
 
 func (value *BetaManagedAgentsMcpAuthenticationFailedErrorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

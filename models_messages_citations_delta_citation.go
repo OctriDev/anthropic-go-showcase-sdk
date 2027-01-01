@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// CitationsDeltaCitation represents a union type.
 type CitationsDeltaCitation struct {
 	ResponseCharLocationCitation            *ResponseCharLocationCitation
 	ResponsePageLocationCitation            *ResponsePageLocationCitation
@@ -19,7 +18,6 @@ type CitationsDeltaCitation struct {
 
 func (u *CitationsDeltaCitation) UnmarshalJSON(data []byte) error {
 	*u = CitationsDeltaCitation{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -53,64 +51,27 @@ func (u *CitationsDeltaCitation) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[ResponseCharLocationCitation](data); err == nil && keepsEveryKey(raw, *member) {
-			u.ResponseCharLocationCitation = member
-			return nil
-		}
-		if member, err := decodeMember[ResponsePageLocationCitation](data); err == nil && keepsEveryKey(raw, *member) {
-			u.ResponsePageLocationCitation = member
-			return nil
-		}
-		if member, err := decodeMember[ResponseContentBlockLocationCitation](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.ResponseContentBlockLocationCitation = member
-			return nil
-		}
-		if member, err := decodeMember[ResponseWebSearchResultLocationCitation](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.ResponseWebSearchResultLocationCitation = member
-			return nil
-		}
-		if member, err := decodeMember[ResponseSearchResultLocationCitation](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.ResponseSearchResultLocationCitation = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(ResponseCharLocationCitation); closest.offer(member) {
+		*u = CitationsDeltaCitation{ResponseCharLocationCitation: member}
 	}
-	if member, err := decodeMember[ResponseCharLocationCitation](data); err == nil && hasContent(member) {
-		u.ResponseCharLocationCitation = member
+	if member := new(ResponsePageLocationCitation); closest.offer(member) {
+		*u = CitationsDeltaCitation{ResponsePageLocationCitation: member}
+	}
+	if member := new(ResponseContentBlockLocationCitation); closest.offer(member) {
+		*u = CitationsDeltaCitation{ResponseContentBlockLocationCitation: member}
+	}
+	if member := new(ResponseWebSearchResultLocationCitation); closest.offer(member) {
+		*u = CitationsDeltaCitation{ResponseWebSearchResultLocationCitation: member}
+	}
+	if member := new(ResponseSearchResultLocationCitation); closest.offer(member) {
+		*u = CitationsDeltaCitation{ResponseSearchResultLocationCitation: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[ResponsePageLocationCitation](data); err == nil && hasContent(member) {
-		u.ResponsePageLocationCitation = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[ResponseContentBlockLocationCitation](data); err == nil && hasContent(member) {
-		u.ResponseContentBlockLocationCitation = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[ResponseWebSearchResultLocationCitation](data); err == nil && hasContent(member) {
-		u.ResponseWebSearchResultLocationCitation = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[ResponseSearchResultLocationCitation](data); err == nil && hasContent(member) {
-		u.ResponseSearchResultLocationCitation = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

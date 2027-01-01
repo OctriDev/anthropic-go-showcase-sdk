@@ -5,9 +5,7 @@ package sdk
 
 import "encoding/json"
 
-// BetaComputerUseTool20250124 Typed representation of the `BetaComputerUseTool_20250124` API schema.
 type BetaComputerUseTool20250124 struct {
-	// AllowedCallers Optional array value serialized in the `allowed_callers` wire field.
 	AllowedCallers []BetaAllowedCaller `json:"allowed_callers,omitempty"`
 	// CacheControl Create a cache control breakpoint at this content block.
 	CacheControl *BetaCacheControlEphemeral `json:"cache_control,omitempty"`
@@ -18,17 +16,15 @@ type BetaComputerUseTool20250124 struct {
 	// DisplayNumber The X11 display number (e.g. 0, 1) for the display.
 	DisplayNumber *int64 `json:"display_number,omitempty"`
 	// DisplayWidthPx The width of the display in pixels.
-	DisplayWidthPx int64 `json:"display_width_px"`
-	// InputExamples Optional array value serialized in the `input_examples` wire field.
-	InputExamples []map[string]BetaJsonValue `json:"input_examples,omitempty"`
+	DisplayWidthPx int64                      `json:"display_width_px"`
+	InputExamples  []map[string]BetaJsonValue `json:"input_examples,omitempty"`
 	// Name Name of the tool.
 	//
 	// This is how the tool will be called by the model and in `tool_use` blocks.
 	Name string `json:"name"`
 	// Strict When true, guarantees schema validation on tool names and inputs
-	Strict *bool `json:"strict,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Strict *bool  `json:"strict,omitempty"`
+	Type   string `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }

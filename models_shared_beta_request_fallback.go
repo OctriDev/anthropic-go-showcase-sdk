@@ -24,9 +24,8 @@ type BetaRequestFallbackBlock struct {
 	// To Identifies one hop of a fallback transition.
 	To BetaRequestFallbackHopInfo `json:"to"`
 	// Trigger The response block's `trigger`, echoed verbatim. Accepted and ignored by the server; any object or `null` is allowed.
-	Trigger any `json:"trigger,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Trigger any    `json:"trigger,omitempty"`
+	Type    string `json:"type"`
 }
 
 func (value *BetaRequestFallbackBlock) UnmarshalJSON(data []byte) error {

@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsTokenEndpointAuthNoneResponse Token endpoint requires no client authentication.
 type BetaManagedAgentsTokenEndpointAuthNoneResponse struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsTokenEndpointAuthNoneResponseTypeEnum `json:"type"`
 }
 
@@ -46,12 +45,18 @@ func NewBetaManagedAgentsTokenEndpointAuthNoneResponse(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsTokenEndpointAuthNoneResponseTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsTokenEndpointAuthNoneResponseTypeEnum string
 
 const (
 	BetaManagedAgentsTokenEndpointAuthNoneResponseTypeEnumNone BetaManagedAgentsTokenEndpointAuthNoneResponseTypeEnum = "none"
 )
+
+func (value BetaManagedAgentsTokenEndpointAuthNoneResponseTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsTokenEndpointAuthNoneResponseTypeEnumNone,
+	)
+}
 
 func (value *BetaManagedAgentsTokenEndpointAuthNoneResponseTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

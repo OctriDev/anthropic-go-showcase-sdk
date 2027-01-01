@@ -8,9 +8,7 @@ import (
 	"fmt"
 )
 
-// BetaManagedAgentsBranchCheckout Typed representation of the `BetaManagedAgentsBranchCheckout` API schema.
 type BetaManagedAgentsBranchCheckout struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsBranchCheckoutTypeEnum `json:"type"`
 	// Name Branch name to check out.
 	Name string `json:"name"`
@@ -51,12 +49,18 @@ func NewBetaManagedAgentsBranchCheckout(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsBranchCheckoutTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsBranchCheckoutTypeEnum string
 
 const (
 	BetaManagedAgentsBranchCheckoutTypeEnumBranch BetaManagedAgentsBranchCheckoutTypeEnum = "branch"
 )
+
+func (value BetaManagedAgentsBranchCheckoutTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsBranchCheckoutTypeEnumBranch,
+	)
+}
 
 func (value *BetaManagedAgentsBranchCheckoutTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

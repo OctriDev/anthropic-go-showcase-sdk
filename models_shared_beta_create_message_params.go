@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaCreateMessageParams Typed representation of the `BetaCreateMessageParams` API schema.
 type BetaCreateMessageParams struct {
 	// Model The model that will complete your prompt.
 	//

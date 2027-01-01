@@ -5,11 +5,8 @@ package sdk
 
 import "encoding/json"
 
-// TextContentBlockDelta Typed representation of the `TextContentBlockDelta` API schema.
 type TextContentBlockDelta struct {
-	// Text Required `string` value serialized in the `text` wire field.
 	Text string `json:"text"`
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 }
 

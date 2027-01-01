@@ -120,9 +120,7 @@ func NewEffortCapability(fields EffortCapability) (*EffortCapability, error) {
 	return ConstructModel(fields)
 }
 
-// ListResponseModelInfo Typed representation of the `ListResponse_ModelInfo_` API schema.
 type ListResponseModelInfo struct {
-	// Data Required array value serialized in the `data` wire field.
 	Data []ModelInfo `json:"data"`
 	// FirstId First ID in the `data` list. Can be used as the `before_id` for the previous page.
 	FirstId *string `json:"first_id"`
@@ -240,7 +238,6 @@ func NewModelCapabilities(fields ModelCapabilities) (*ModelCapabilities, error) 
 	return ConstructModel(fields)
 }
 
-// ModelInfo Typed representation of the `ModelInfo` API schema.
 type ModelInfo struct {
 	// Capabilities Object mapping capability names to their support details. Keys are always present for all known capabilities.
 	Capabilities *ModelCapabilities `json:"capabilities"`

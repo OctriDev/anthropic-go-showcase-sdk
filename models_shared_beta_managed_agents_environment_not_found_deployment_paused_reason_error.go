@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError The deployment's environment no longer exists.
 type BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonErrorTypeEnum `json:"type"`
 }
 
@@ -46,12 +45,18 @@ func NewBetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonErrorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonErrorTypeEnum string
 
 const (
 	BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonErrorTypeEnumEnvironmentNotFoundError BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonErrorTypeEnum = "environment_not_found_error"
 )
+
+func (value BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonErrorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonErrorTypeEnumEnvironmentNotFoundError,
+	)
+}
 
 func (value *BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonErrorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

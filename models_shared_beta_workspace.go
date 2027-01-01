@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaWorkspace Typed representation of the `BetaWorkspace` API schema.
 type BetaWorkspace struct {
 	// ArchivedAt RFC 3339 datetime string indicating when the Workspace was archived, or `null` if the Workspace is not archived.
 	ArchivedAt *string `json:"archived_at"`
@@ -107,7 +106,6 @@ func (value *BetaWorkspace) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// BetaWorkspaceMemberSchema Typed representation of the `BetaWorkspaceMemberSchema` API schema.
 type BetaWorkspaceMemberSchema struct {
 	// Type Object type.
 	//
@@ -168,7 +166,6 @@ func (value *BetaWorkspaceMemberSchema) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// BetaWorkspaceRoleSchema Typed representation of the `BetaWorkspaceRoleSchema` API schema.
 type BetaWorkspaceRoleSchema string
 
 const (

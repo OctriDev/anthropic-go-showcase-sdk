@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonError A referenced resource no longer exists and its kind was not reported.
 type BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonError struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonErrorTypeEnum `json:"type"`
 }
 
@@ -47,12 +46,18 @@ func NewBetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonError(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonErrorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonErrorTypeEnum string
 
 const (
 	BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonErrorTypeEnumSessionResourceNotFoundError BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonErrorTypeEnum = "session_resource_not_found_error"
 )
+
+func (value BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonErrorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonErrorTypeEnumSessionResourceNotFoundError,
+	)
+}
 
 func (value *BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonErrorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

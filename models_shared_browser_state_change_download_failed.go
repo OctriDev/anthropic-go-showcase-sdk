@@ -11,8 +11,7 @@ type BrowserStateChangeDownloadFailed struct {
 	DownloadId string `json:"download_id"`
 	// Error The failure or cancellation detail, when known.
 	Error *string `json:"error,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type  string  `json:"type"`
 	// Url The final post-redirect URL the download was served from.
 	Url string `json:"url"`
 	// NullFields names the fields to send as null, such as "Error".

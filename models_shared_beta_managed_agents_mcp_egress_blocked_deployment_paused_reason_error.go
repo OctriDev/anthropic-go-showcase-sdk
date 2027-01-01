@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonError An MCP server host used by the deployment's agent is blocked by the environment's network policy.
 type BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonError struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonErrorTypeEnum `json:"type"`
 }
 
@@ -46,12 +45,18 @@ func NewBetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonError(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonErrorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonErrorTypeEnum string
 
 const (
 	BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonErrorTypeEnumMcpEgressBlockedError BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonErrorTypeEnum = "mcp_egress_blocked_error"
 )
+
+func (value BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonErrorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonErrorTypeEnumMcpEgressBlockedError,
+	)
+}
 
 func (value *BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonErrorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

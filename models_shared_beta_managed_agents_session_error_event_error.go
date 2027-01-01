@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsSessionErrorEventError represents a union type.
 type BetaManagedAgentsSessionErrorEventError struct {
 	BetaManagedAgentsUnknownError                   *BetaManagedAgentsUnknownError
 	BetaManagedAgentsModelOverloadedError           *BetaManagedAgentsModelOverloadedError
@@ -22,7 +21,6 @@ type BetaManagedAgentsSessionErrorEventError struct {
 
 func (u *BetaManagedAgentsSessionErrorEventError) UnmarshalJSON(data []byte) error {
 	*u = BetaManagedAgentsSessionErrorEventError{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -68,105 +66,36 @@ func (u *BetaManagedAgentsSessionErrorEventError) UnmarshalJSON(data []byte) err
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaManagedAgentsUnknownError](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsUnknownError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsModelOverloadedError](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsModelOverloadedError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsModelRateLimitedError](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsModelRateLimitedError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsModelRequestFailedError](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsModelRequestFailedError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsMcpConnectionFailedError](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsMcpConnectionFailedError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsMcpAuthenticationFailedError](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsMcpAuthenticationFailedError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsBillingError](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsBillingError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsCredentialHostUnreachableError](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsCredentialHostUnreachableError = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaManagedAgentsUnknownError); closest.offer(member) {
+		*u = BetaManagedAgentsSessionErrorEventError{BetaManagedAgentsUnknownError: member}
 	}
-	if member, err := decodeMember[BetaManagedAgentsUnknownError](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsUnknownError = member
+	if member := new(BetaManagedAgentsModelOverloadedError); closest.offer(member) {
+		*u = BetaManagedAgentsSessionErrorEventError{BetaManagedAgentsModelOverloadedError: member}
+	}
+	if member := new(BetaManagedAgentsModelRateLimitedError); closest.offer(member) {
+		*u = BetaManagedAgentsSessionErrorEventError{BetaManagedAgentsModelRateLimitedError: member}
+	}
+	if member := new(BetaManagedAgentsModelRequestFailedError); closest.offer(member) {
+		*u = BetaManagedAgentsSessionErrorEventError{BetaManagedAgentsModelRequestFailedError: member}
+	}
+	if member := new(BetaManagedAgentsMcpConnectionFailedError); closest.offer(member) {
+		*u = BetaManagedAgentsSessionErrorEventError{BetaManagedAgentsMcpConnectionFailedError: member}
+	}
+	if member := new(BetaManagedAgentsMcpAuthenticationFailedError); closest.offer(member) {
+		*u = BetaManagedAgentsSessionErrorEventError{BetaManagedAgentsMcpAuthenticationFailedError: member}
+	}
+	if member := new(BetaManagedAgentsBillingError); closest.offer(member) {
+		*u = BetaManagedAgentsSessionErrorEventError{BetaManagedAgentsBillingError: member}
+	}
+	if member := new(BetaManagedAgentsCredentialHostUnreachableError); closest.offer(member) {
+		*u = BetaManagedAgentsSessionErrorEventError{BetaManagedAgentsCredentialHostUnreachableError: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaManagedAgentsModelOverloadedError](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsModelOverloadedError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsModelRateLimitedError](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsModelRateLimitedError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsModelRequestFailedError](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsModelRequestFailedError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsMcpConnectionFailedError](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsMcpConnectionFailedError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsMcpAuthenticationFailedError](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsMcpAuthenticationFailedError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsBillingError](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsBillingError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsCredentialHostUnreachableError](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsCredentialHostUnreachableError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

@@ -10,68 +10,37 @@ package sdk
 // absent. Unknown keys are rejected: the field set is this toolset
 // version's complete member set.
 type BrowserToolsetConfigs struct {
-	// CloseTab Optional API value serialized in the `close_tab` wire field.
-	CloseTab *BrowserCloseTabConfig `json:"close_tab,omitempty"`
-	// DoubleClick Optional API value serialized in the `double_click` wire field.
-	DoubleClick *BrowserDoubleClickConfig `json:"double_click,omitempty"`
-	// FileUpload Optional API value serialized in the `file_upload` wire field.
-	FileUpload *BrowserFileUploadConfig `json:"file_upload,omitempty"`
-	// Find Optional API value serialized in the `find` wire field.
-	Find *BrowserFindConfig `json:"find,omitempty"`
-	// FormInput Optional API value serialized in the `form_input` wire field.
-	FormInput *BrowserFormInputConfig `json:"form_input,omitempty"`
-	// GetPageText Optional API value serialized in the `get_page_text` wire field.
-	GetPageText *BrowserGetPageTextConfig `json:"get_page_text,omitempty"`
-	// HoldKey Optional API value serialized in the `hold_key` wire field.
-	HoldKey *BrowserHoldKeyConfig `json:"hold_key,omitempty"`
-	// Hover Optional API value serialized in the `hover` wire field.
-	Hover *BrowserHoverConfig `json:"hover,omitempty"`
-	// JavascriptExec Optional API value serialized in the `javascript_exec` wire field.
+	CloseTab       *BrowserCloseTabConfig       `json:"close_tab,omitempty"`
+	DoubleClick    *BrowserDoubleClickConfig    `json:"double_click,omitempty"`
+	FileUpload     *BrowserFileUploadConfig     `json:"file_upload,omitempty"`
+	Find           *BrowserFindConfig           `json:"find,omitempty"`
+	FormInput      *BrowserFormInputConfig      `json:"form_input,omitempty"`
+	GetPageText    *BrowserGetPageTextConfig    `json:"get_page_text,omitempty"`
+	HoldKey        *BrowserHoldKeyConfig        `json:"hold_key,omitempty"`
+	Hover          *BrowserHoverConfig          `json:"hover,omitempty"`
 	JavascriptExec *BrowserJavascriptExecConfig `json:"javascript_exec,omitempty"`
-	// Key Optional API value serialized in the `key` wire field.
-	Key *BrowserKeyConfig `json:"key,omitempty"`
-	// LeftClick Optional API value serialized in the `left_click` wire field.
-	LeftClick *BrowserLeftClickConfig `json:"left_click,omitempty"`
-	// LeftClickDrag Optional API value serialized in the `left_click_drag` wire field.
-	LeftClickDrag *BrowserLeftClickDragConfig `json:"left_click_drag,omitempty"`
-	// LeftMouseDown Optional API value serialized in the `left_mouse_down` wire field.
-	LeftMouseDown *BrowserLeftMouseDownConfig `json:"left_mouse_down,omitempty"`
-	// LeftMouseUp Optional API value serialized in the `left_mouse_up` wire field.
-	LeftMouseUp *BrowserLeftMouseUpConfig `json:"left_mouse_up,omitempty"`
-	// ListTabs Optional API value serialized in the `list_tabs` wire field.
-	ListTabs *BrowserListTabsConfig `json:"list_tabs,omitempty"`
-	// MiddleClick Optional API value serialized in the `middle_click` wire field.
-	MiddleClick *BrowserMiddleClickConfig `json:"middle_click,omitempty"`
-	// MouseMove Optional API value serialized in the `mouse_move` wire field.
-	MouseMove *BrowserMouseMoveConfig `json:"mouse_move,omitempty"`
-	// Navigate Optional API value serialized in the `navigate` wire field.
-	Navigate *BrowserNavigateConfig `json:"navigate,omitempty"`
-	// NewTab Optional API value serialized in the `new_tab` wire field.
-	NewTab *BrowserNewTabConfig `json:"new_tab,omitempty"`
-	// ReadConsole Optional API value serialized in the `read_console` wire field.
-	ReadConsole *BrowserReadConsoleConfig `json:"read_console,omitempty"`
-	// ReadNetwork Optional API value serialized in the `read_network` wire field.
-	ReadNetwork *BrowserReadNetworkConfig `json:"read_network,omitempty"`
-	// ReadPage Optional API value serialized in the `read_page` wire field.
-	ReadPage *BrowserReadPageConfig `json:"read_page,omitempty"`
-	// RightClick Optional API value serialized in the `right_click` wire field.
-	RightClick *BrowserRightClickConfig `json:"right_click,omitempty"`
-	// Screenshot Optional API value serialized in the `screenshot` wire field.
-	Screenshot *BrowserScreenshotConfig `json:"screenshot,omitempty"`
-	// Scroll Optional API value serialized in the `scroll` wire field.
-	Scroll *BrowserScrollConfig `json:"scroll,omitempty"`
-	// ScrollTo Optional API value serialized in the `scroll_to` wire field.
-	ScrollTo *BrowserScrollToConfig `json:"scroll_to,omitempty"`
-	// SwitchTab Optional API value serialized in the `switch_tab` wire field.
-	SwitchTab *BrowserSwitchTabConfig `json:"switch_tab,omitempty"`
-	// TripleClick Optional API value serialized in the `triple_click` wire field.
-	TripleClick *BrowserTripleClickConfig `json:"triple_click,omitempty"`
-	// Type Optional API value serialized in the `type` wire field.
-	Type *BrowserTypeConfig `json:"type,omitempty"`
-	// Wait Optional API value serialized in the `wait` wire field.
-	Wait *BrowserWaitConfig `json:"wait,omitempty"`
-	// Zoom Optional API value serialized in the `zoom` wire field.
-	Zoom *BrowserZoomConfig `json:"zoom,omitempty"`
+	Key            *BrowserKeyConfig            `json:"key,omitempty"`
+	LeftClick      *BrowserLeftClickConfig      `json:"left_click,omitempty"`
+	LeftClickDrag  *BrowserLeftClickDragConfig  `json:"left_click_drag,omitempty"`
+	LeftMouseDown  *BrowserLeftMouseDownConfig  `json:"left_mouse_down,omitempty"`
+	LeftMouseUp    *BrowserLeftMouseUpConfig    `json:"left_mouse_up,omitempty"`
+	ListTabs       *BrowserListTabsConfig       `json:"list_tabs,omitempty"`
+	MiddleClick    *BrowserMiddleClickConfig    `json:"middle_click,omitempty"`
+	MouseMove      *BrowserMouseMoveConfig      `json:"mouse_move,omitempty"`
+	Navigate       *BrowserNavigateConfig       `json:"navigate,omitempty"`
+	NewTab         *BrowserNewTabConfig         `json:"new_tab,omitempty"`
+	ReadConsole    *BrowserReadConsoleConfig    `json:"read_console,omitempty"`
+	ReadNetwork    *BrowserReadNetworkConfig    `json:"read_network,omitempty"`
+	ReadPage       *BrowserReadPageConfig       `json:"read_page,omitempty"`
+	RightClick     *BrowserRightClickConfig     `json:"right_click,omitempty"`
+	Screenshot     *BrowserScreenshotConfig     `json:"screenshot,omitempty"`
+	Scroll         *BrowserScrollConfig         `json:"scroll,omitempty"`
+	ScrollTo       *BrowserScrollToConfig       `json:"scroll_to,omitempty"`
+	SwitchTab      *BrowserSwitchTabConfig      `json:"switch_tab,omitempty"`
+	TripleClick    *BrowserTripleClickConfig    `json:"triple_click,omitempty"`
+	Type           *BrowserTypeConfig           `json:"type,omitempty"`
+	Wait           *BrowserWaitConfig           `json:"wait,omitempty"`
+	Zoom           *BrowserZoomConfig           `json:"zoom,omitempty"`
 	// NullFields names the fields to send as null, such as "CloseTab".
 	NullFields []string `json:"-"`
 }

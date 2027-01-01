@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaBodyCreateSkillVersionV1SkillsSkillIdVersionsPost Typed representation of the `BetaBody_create_skill_version_v1_skills__skill_id__versions_post` API schema.
 type BetaBodyCreateSkillVersionV1SkillsSkillIdVersionsPost struct {
 	// Files Files to upload for the skill.
 	//
@@ -42,7 +41,6 @@ func NewBetaBodyCreateSkillVersionV1SkillsSkillIdVersionsPost(
 	return ConstructModel(fields)
 }
 
-// BetaListSkillVersionsResponse Typed representation of the `BetaListSkillVersionsResponse` API schema.
 type BetaListSkillVersionsResponse struct {
 	// Data List of skills.
 	Data []BetaSkillVersion `json:"data"`

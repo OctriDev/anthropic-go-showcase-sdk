@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsUserInterruptEvent An interrupt event that pauses agent execution and returns control to the user.
 type BetaManagedAgentsUserInterruptEvent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsUserInterruptEventTypeEnum `json:"type"`
 	// Id Unique identifier for this event.
 	Id string `json:"id"`
@@ -53,12 +52,18 @@ func NewBetaManagedAgentsUserInterruptEvent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsUserInterruptEventTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsUserInterruptEventTypeEnum string
 
 const (
 	BetaManagedAgentsUserInterruptEventTypeEnumUserInterrupt BetaManagedAgentsUserInterruptEventTypeEnum = "user.interrupt"
 )
+
+func (value BetaManagedAgentsUserInterruptEventTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsUserInterruptEventTypeEnumUserInterrupt,
+	)
+}
 
 func (value *BetaManagedAgentsUserInterruptEventTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

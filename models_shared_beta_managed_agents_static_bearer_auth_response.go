@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsStaticBearerAuthResponse Static bearer token credential details for an MCP server.
 type BetaManagedAgentsStaticBearerAuthResponse struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsStaticBearerAuthResponseTypeEnum `json:"type"`
 	// McpServerUrl URL of the MCP server this credential authenticates against.
 	McpServerUrl string `json:"mcp_server_url"`
@@ -48,12 +47,18 @@ func NewBetaManagedAgentsStaticBearerAuthResponse(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsStaticBearerAuthResponseTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsStaticBearerAuthResponseTypeEnum string
 
 const (
 	BetaManagedAgentsStaticBearerAuthResponseTypeEnumStaticBearer BetaManagedAgentsStaticBearerAuthResponseTypeEnum = "static_bearer"
 )
+
+func (value BetaManagedAgentsStaticBearerAuthResponseTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsStaticBearerAuthResponseTypeEnumStaticBearer,
+	)
+}
 
 func (value *BetaManagedAgentsStaticBearerAuthResponseTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

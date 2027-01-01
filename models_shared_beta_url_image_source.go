@@ -5,12 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// BetaURLImageSource Typed representation of the `BetaURLImageSource` API schema.
 type BetaURLImageSource struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
-	// Url Required `string` value serialized in the `url` wire field.
-	Url string `json:"url"`
+	Url  string `json:"url"`
 }
 
 func (value *BetaURLImageSource) UnmarshalJSON(data []byte) error {

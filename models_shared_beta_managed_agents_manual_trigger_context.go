@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsManualTriggerContext The run was started manually by creating a session directly against the deployment.
 type BetaManagedAgentsManualTriggerContext struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsManualTriggerContextTypeEnum `json:"type"`
 }
 
@@ -46,12 +45,18 @@ func NewBetaManagedAgentsManualTriggerContext(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsManualTriggerContextTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsManualTriggerContextTypeEnum string
 
 const (
 	BetaManagedAgentsManualTriggerContextTypeEnumManual BetaManagedAgentsManualTriggerContextTypeEnum = "manual"
 )
+
+func (value BetaManagedAgentsManualTriggerContextTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsManualTriggerContextTypeEnumManual,
+	)
+}
 
 func (value *BetaManagedAgentsManualTriggerContextTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

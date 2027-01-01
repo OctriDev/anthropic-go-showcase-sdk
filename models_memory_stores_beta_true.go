@@ -56,7 +56,6 @@ func NewBetaManagedAgentsCreateMemoryStoreRequest(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsCreateMemoryStoreResponse represents a union type.
 type BetaManagedAgentsCreateMemoryStoreResponse struct {
 	BetaManagedAgentsMemoryStore *BetaManagedAgentsMemoryStore
 

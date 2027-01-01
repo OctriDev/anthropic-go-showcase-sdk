@@ -8,7 +8,6 @@ import (
 	"fmt"
 )
 
-// BetaMemoryTool20250818ViewCommand Typed representation of the `BetaMemoryTool_20250818_ViewCommand` API schema.
 type BetaMemoryTool20250818ViewCommand struct {
 	// Command Command type identifier
 	Command BetaMemoryTool20250818ViewCommandCommandEnum `json:"command"`
@@ -66,6 +65,13 @@ const (
 	BetaMemoryTool20250818ViewCommandCommandEnumView BetaMemoryTool20250818ViewCommandCommandEnum = "view"
 )
 
+func (value BetaMemoryTool20250818ViewCommandCommandEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaMemoryTool20250818ViewCommandCommandEnumView,
+	)
+}
+
 func (value *BetaMemoryTool20250818ViewCommandCommandEnum) UnmarshalJSON(data []byte) error {
 	var raw string
 	if err := json.Unmarshal(data, &raw); err != nil {
@@ -84,7 +90,6 @@ func (value *BetaMemoryTool20250818ViewCommandCommandEnum) UnmarshalJSON(data []
 	}
 }
 
-// BetaMemoryTool20250818CreateCommand Typed representation of the `BetaMemoryTool_20250818_CreateCommand` API schema.
 type BetaMemoryTool20250818CreateCommand struct {
 	// Command Command type identifier
 	Command BetaMemoryTool20250818CreateCommandCommandEnum `json:"command"`
@@ -133,6 +138,13 @@ const (
 	BetaMemoryTool20250818CreateCommandCommandEnumCreate BetaMemoryTool20250818CreateCommandCommandEnum = "create"
 )
 
+func (value BetaMemoryTool20250818CreateCommandCommandEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaMemoryTool20250818CreateCommandCommandEnumCreate,
+	)
+}
+
 func (value *BetaMemoryTool20250818CreateCommandCommandEnum) UnmarshalJSON(data []byte) error {
 	var raw string
 	if err := json.Unmarshal(data, &raw); err != nil {
@@ -151,7 +163,6 @@ func (value *BetaMemoryTool20250818CreateCommandCommandEnum) UnmarshalJSON(data 
 	}
 }
 
-// BetaMemoryTool20250818StrReplaceCommand Typed representation of the `BetaMemoryTool_20250818_StrReplaceCommand` API schema.
 type BetaMemoryTool20250818StrReplaceCommand struct {
 	// Command Command type identifier
 	Command BetaMemoryTool20250818StrReplaceCommandCommandEnum `json:"command"`
@@ -202,6 +213,13 @@ const (
 	BetaMemoryTool20250818StrReplaceCommandCommandEnumStrReplace BetaMemoryTool20250818StrReplaceCommandCommandEnum = "str_replace"
 )
 
+func (value BetaMemoryTool20250818StrReplaceCommandCommandEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaMemoryTool20250818StrReplaceCommandCommandEnumStrReplace,
+	)
+}
+
 func (value *BetaMemoryTool20250818StrReplaceCommandCommandEnum) UnmarshalJSON(data []byte) error {
 	var raw string
 	if err := json.Unmarshal(data, &raw); err != nil {
@@ -220,7 +238,6 @@ func (value *BetaMemoryTool20250818StrReplaceCommandCommandEnum) UnmarshalJSON(d
 	}
 }
 
-// BetaMemoryTool20250818InsertCommand Typed representation of the `BetaMemoryTool_20250818_InsertCommand` API schema.
 type BetaMemoryTool20250818InsertCommand struct {
 	// Command Command type identifier
 	Command BetaMemoryTool20250818InsertCommandCommandEnum `json:"command"`
@@ -274,6 +291,13 @@ const (
 	BetaMemoryTool20250818InsertCommandCommandEnumInsert BetaMemoryTool20250818InsertCommandCommandEnum = "insert"
 )
 
+func (value BetaMemoryTool20250818InsertCommandCommandEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaMemoryTool20250818InsertCommandCommandEnumInsert,
+	)
+}
+
 func (value *BetaMemoryTool20250818InsertCommandCommandEnum) UnmarshalJSON(data []byte) error {
 	var raw string
 	if err := json.Unmarshal(data, &raw); err != nil {
@@ -292,7 +316,6 @@ func (value *BetaMemoryTool20250818InsertCommandCommandEnum) UnmarshalJSON(data 
 	}
 }
 
-// BetaMemoryTool20250818DeleteCommand Typed representation of the `BetaMemoryTool_20250818_DeleteCommand` API schema.
 type BetaMemoryTool20250818DeleteCommand struct {
 	// Command Command type identifier
 	Command BetaMemoryTool20250818DeleteCommandCommandEnum `json:"command"`
@@ -339,6 +362,13 @@ const (
 	BetaMemoryTool20250818DeleteCommandCommandEnumDelete BetaMemoryTool20250818DeleteCommandCommandEnum = "delete"
 )
 
+func (value BetaMemoryTool20250818DeleteCommandCommandEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaMemoryTool20250818DeleteCommandCommandEnumDelete,
+	)
+}
+
 func (value *BetaMemoryTool20250818DeleteCommandCommandEnum) UnmarshalJSON(data []byte) error {
 	var raw string
 	if err := json.Unmarshal(data, &raw); err != nil {
@@ -357,7 +387,6 @@ func (value *BetaMemoryTool20250818DeleteCommandCommandEnum) UnmarshalJSON(data 
 	}
 }
 
-// BetaMemoryTool20250818RenameCommand Typed representation of the `BetaMemoryTool_20250818_RenameCommand` API schema.
 type BetaMemoryTool20250818RenameCommand struct {
 	// Command Command type identifier
 	Command BetaMemoryTool20250818RenameCommandCommandEnum `json:"command"`
@@ -406,6 +435,13 @@ const (
 	BetaMemoryTool20250818RenameCommandCommandEnumRename BetaMemoryTool20250818RenameCommandCommandEnum = "rename"
 )
 
+func (value BetaMemoryTool20250818RenameCommandCommandEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaMemoryTool20250818RenameCommandCommandEnumRename,
+	)
+}
+
 func (value *BetaMemoryTool20250818RenameCommandCommandEnum) UnmarshalJSON(data []byte) error {
 	var raw string
 	if err := json.Unmarshal(data, &raw); err != nil {
@@ -424,7 +460,6 @@ func (value *BetaMemoryTool20250818RenameCommandCommandEnum) UnmarshalJSON(data 
 	}
 }
 
-// BetaMemoryTool20250818Command represents a union type.
 type BetaMemoryTool20250818Command struct {
 	BetaMemoryTool20250818ViewCommand       *BetaMemoryTool20250818ViewCommand
 	BetaMemoryTool20250818CreateCommand     *BetaMemoryTool20250818CreateCommand
@@ -439,7 +474,6 @@ type BetaMemoryTool20250818Command struct {
 
 func (u *BetaMemoryTool20250818Command) UnmarshalJSON(data []byte) error {
 	*u = BetaMemoryTool20250818Command{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["command"]; ok {
@@ -477,77 +511,30 @@ func (u *BetaMemoryTool20250818Command) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaMemoryTool20250818ViewCommand](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaMemoryTool20250818ViewCommand = member
-			return nil
-		}
-		if member, err := decodeMember[BetaMemoryTool20250818CreateCommand](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaMemoryTool20250818CreateCommand = member
-			return nil
-		}
-		if member, err := decodeMember[BetaMemoryTool20250818StrReplaceCommand](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaMemoryTool20250818StrReplaceCommand = member
-			return nil
-		}
-		if member, err := decodeMember[BetaMemoryTool20250818InsertCommand](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaMemoryTool20250818InsertCommand = member
-			return nil
-		}
-		if member, err := decodeMember[BetaMemoryTool20250818DeleteCommand](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaMemoryTool20250818DeleteCommand = member
-			return nil
-		}
-		if member, err := decodeMember[BetaMemoryTool20250818RenameCommand](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaMemoryTool20250818RenameCommand = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaMemoryTool20250818ViewCommand); closest.offer(member) {
+		*u = BetaMemoryTool20250818Command{BetaMemoryTool20250818ViewCommand: member}
 	}
-	if member, err := decodeMember[BetaMemoryTool20250818ViewCommand](data); err == nil && hasContent(member) {
-		u.BetaMemoryTool20250818ViewCommand = member
+	if member := new(BetaMemoryTool20250818CreateCommand); closest.offer(member) {
+		*u = BetaMemoryTool20250818Command{BetaMemoryTool20250818CreateCommand: member}
+	}
+	if member := new(BetaMemoryTool20250818StrReplaceCommand); closest.offer(member) {
+		*u = BetaMemoryTool20250818Command{BetaMemoryTool20250818StrReplaceCommand: member}
+	}
+	if member := new(BetaMemoryTool20250818InsertCommand); closest.offer(member) {
+		*u = BetaMemoryTool20250818Command{BetaMemoryTool20250818InsertCommand: member}
+	}
+	if member := new(BetaMemoryTool20250818DeleteCommand); closest.offer(member) {
+		*u = BetaMemoryTool20250818Command{BetaMemoryTool20250818DeleteCommand: member}
+	}
+	if member := new(BetaMemoryTool20250818RenameCommand); closest.offer(member) {
+		*u = BetaMemoryTool20250818Command{BetaMemoryTool20250818RenameCommand: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaMemoryTool20250818CreateCommand](data); err == nil && hasContent(member) {
-		u.BetaMemoryTool20250818CreateCommand = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaMemoryTool20250818StrReplaceCommand](data); err == nil && hasContent(member) {
-		u.BetaMemoryTool20250818StrReplaceCommand = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaMemoryTool20250818InsertCommand](data); err == nil && hasContent(member) {
-		u.BetaMemoryTool20250818InsertCommand = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaMemoryTool20250818DeleteCommand](data); err == nil && hasContent(member) {
-		u.BetaMemoryTool20250818DeleteCommand = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaMemoryTool20250818RenameCommand](data); err == nil && hasContent(member) {
-		u.BetaMemoryTool20250818RenameCommand = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

@@ -5,12 +5,10 @@ package sdk
 
 import "encoding/json"
 
-// BetaGcpExternalKeyConfig Typed representation of the `BetaGcpExternalKeyConfig` API schema.
 type BetaGcpExternalKeyConfig struct {
 	// KeyName Full resource name of the Cloud KMS key.
 	KeyName string `json:"key_name"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type    string `json:"type"`
 }
 
 func (value *BetaGcpExternalKeyConfig) UnmarshalJSON(data []byte) error {

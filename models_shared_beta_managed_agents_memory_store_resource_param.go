@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsMemoryStoreResourceParam Parameters for attaching a memory store to an agent session.
 type BetaManagedAgentsMemoryStoreResourceParam struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsMemoryStoreResourceParamTypeEnum `json:"type"`
 	// MemoryStoreId The memory store ID (memstore_...). Must belong to the caller's organization and workspace.
 	MemoryStoreId string `json:"memory_store_id"`
@@ -63,12 +62,18 @@ func NewBetaManagedAgentsMemoryStoreResourceParam(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsMemoryStoreResourceParamTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsMemoryStoreResourceParamTypeEnum string
 
 const (
 	BetaManagedAgentsMemoryStoreResourceParamTypeEnumMemoryStore BetaManagedAgentsMemoryStoreResourceParamTypeEnum = "memory_store"
 )
+
+func (value BetaManagedAgentsMemoryStoreResourceParamTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsMemoryStoreResourceParamTypeEnumMemoryStore,
+	)
+}
 
 func (value *BetaManagedAgentsMemoryStoreResourceParamTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

@@ -8,16 +8,11 @@ import (
 	"fmt"
 )
 
-// BetaManagedAgentsFileResource Typed representation of the `BetaManagedAgentsFileResource` API schema.
 type BetaManagedAgentsFileResource struct {
-	// Type Required enumerated value serialized in the `type` wire field.
-	Type BetaManagedAgentsFileResourceTypeEnum `json:"type"`
-	// Id Required `string` value serialized in the `id` wire field.
-	Id string `json:"id"`
-	// FileId Required `string` value serialized in the `file_id` wire field.
-	FileId string `json:"file_id"`
-	// MountPath Required `string` value serialized in the `mount_path` wire field.
-	MountPath string `json:"mount_path"`
+	Type      BetaManagedAgentsFileResourceTypeEnum `json:"type"`
+	Id        string                                `json:"id"`
+	FileId    string                                `json:"file_id"`
+	MountPath string                                `json:"mount_path"`
 	// CreatedAt A timestamp in RFC 3339 format
 	CreatedAt string `json:"created_at"`
 	// UpdatedAt A timestamp in RFC 3339 format
@@ -66,12 +61,18 @@ func NewBetaManagedAgentsFileResource(fields BetaManagedAgentsFileResource) (*Be
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsFileResourceTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsFileResourceTypeEnum string
 
 const (
 	BetaManagedAgentsFileResourceTypeEnumFile BetaManagedAgentsFileResourceTypeEnum = "file"
 )
+
+func (value BetaManagedAgentsFileResourceTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsFileResourceTypeEnumFile,
+	)
+}
 
 func (value *BetaManagedAgentsFileResourceTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

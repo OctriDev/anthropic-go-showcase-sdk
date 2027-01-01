@@ -673,7 +673,6 @@ func NewBetaAnalyticsUserActivity(fields BetaAnalyticsUserActivity) (*BetaAnalyt
 
 // BetaAnalyticsUsersResponse Response for GET /v1/organizations/analytics/users.
 type BetaAnalyticsUsersResponse struct {
-	// Data Required array value serialized in the `data` wire field.
 	Data []BetaAnalyticsUserActivity `json:"data"`
 	// NextPage Opaque cursor for the next page, or null if no more results
 	NextPage *string `json:"next_page"`
@@ -731,3 +730,10 @@ type ListBetaOrganizationsAnalyticsUsersGroupBy string
 const (
 	ListBetaOrganizationsAnalyticsUsersGroupByRbacGroupId ListBetaOrganizationsAnalyticsUsersGroupBy = "rbac_group_id"
 )
+
+func (value ListBetaOrganizationsAnalyticsUsersGroupBy) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		ListBetaOrganizationsAnalyticsUsersGroupByRbacGroupId,
+	)
+}

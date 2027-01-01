@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsTokenEndpointAuthPostParam Token endpoint uses POST body authentication with client credentials.
 type BetaManagedAgentsTokenEndpointAuthPostParam struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsTokenEndpointAuthPostParamTypeEnum `json:"type"`
 	// ClientSecret OAuth client secret.
 	ClientSecret string `json:"client_secret"`
@@ -55,12 +54,18 @@ func NewBetaManagedAgentsTokenEndpointAuthPostParam(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsTokenEndpointAuthPostParamTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsTokenEndpointAuthPostParamTypeEnum string
 
 const (
 	BetaManagedAgentsTokenEndpointAuthPostParamTypeEnumClientSecretPost BetaManagedAgentsTokenEndpointAuthPostParamTypeEnum = "client_secret_post"
 )
+
+func (value BetaManagedAgentsTokenEndpointAuthPostParamTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsTokenEndpointAuthPostParamTypeEnumClientSecretPost,
+	)
+}
 
 func (value *BetaManagedAgentsTokenEndpointAuthPostParamTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsSpanModelRequestStartEvent Emitted when a model request is initiated by the agent.
 type BetaManagedAgentsSpanModelRequestStartEvent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSpanModelRequestStartEventTypeEnum `json:"type"`
 	// Id Unique identifier for this event.
 	Id string `json:"id"`
@@ -50,12 +49,18 @@ func NewBetaManagedAgentsSpanModelRequestStartEvent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSpanModelRequestStartEventTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSpanModelRequestStartEventTypeEnum string
 
 const (
 	BetaManagedAgentsSpanModelRequestStartEventTypeEnumSpanModelRequestStart BetaManagedAgentsSpanModelRequestStartEventTypeEnum = "span.model_request_start"
 )
+
+func (value BetaManagedAgentsSpanModelRequestStartEventTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSpanModelRequestStartEventTypeEnumSpanModelRequestStart,
+	)
+}
 
 func (value *BetaManagedAgentsSpanModelRequestStartEventTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

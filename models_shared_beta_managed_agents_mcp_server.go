@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsMCPServer represents a union type.
 type BetaManagedAgentsMCPServer struct {
 	BetaManagedAgentsMCPServerURLDefinition *BetaManagedAgentsMCPServerURLDefinition
 

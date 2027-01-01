@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsVaultNotFoundDeploymentPausedReasonError A vault referenced by the deployment no longer exists.
 type BetaManagedAgentsVaultNotFoundDeploymentPausedReasonError struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsVaultNotFoundDeploymentPausedReasonErrorTypeEnum `json:"type"`
 }
 
@@ -46,12 +45,18 @@ func NewBetaManagedAgentsVaultNotFoundDeploymentPausedReasonError(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsVaultNotFoundDeploymentPausedReasonErrorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsVaultNotFoundDeploymentPausedReasonErrorTypeEnum string
 
 const (
 	BetaManagedAgentsVaultNotFoundDeploymentPausedReasonErrorTypeEnumVaultNotFoundError BetaManagedAgentsVaultNotFoundDeploymentPausedReasonErrorTypeEnum = "vault_not_found_error"
 )
+
+func (value BetaManagedAgentsVaultNotFoundDeploymentPausedReasonErrorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsVaultNotFoundDeploymentPausedReasonErrorTypeEnumVaultNotFoundError,
+	)
+}
 
 func (value *BetaManagedAgentsVaultNotFoundDeploymentPausedReasonErrorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

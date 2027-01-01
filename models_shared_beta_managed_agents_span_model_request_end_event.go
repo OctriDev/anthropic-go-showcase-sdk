@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsSpanModelRequestEndEvent Emitted when a model request completes.
 type BetaManagedAgentsSpanModelRequestEndEvent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSpanModelRequestEndEventTypeEnum `json:"type"`
 	// Id Unique identifier for this event.
 	Id string `json:"id"`
@@ -62,12 +61,18 @@ func NewBetaManagedAgentsSpanModelRequestEndEvent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSpanModelRequestEndEventTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSpanModelRequestEndEventTypeEnum string
 
 const (
 	BetaManagedAgentsSpanModelRequestEndEventTypeEnumSpanModelRequestEnd BetaManagedAgentsSpanModelRequestEndEventTypeEnum = "span.model_request_end"
 )
+
+func (value BetaManagedAgentsSpanModelRequestEndEventTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSpanModelRequestEndEventTypeEnumSpanModelRequestEnd,
+	)
+}
 
 func (value *BetaManagedAgentsSpanModelRequestEndEventTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

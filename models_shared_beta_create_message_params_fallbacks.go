@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaCreateMessageParamsFallbacks represents a union type.
 type BetaCreateMessageParamsFallbacks struct {
 	ListOfBetaFallbackConfigV2 *[]BetaFallbackConfigV2
 	String                     *string

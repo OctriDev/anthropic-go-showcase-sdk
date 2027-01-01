@@ -71,8 +71,7 @@ type BetaRefusalStopDetails struct {
 	// attempt could not be made (the fallback model's rate limit was exhausted, or it was overloaded);
 	// names the fallback model the caller can retry directly. Null otherwise.
 	RecommendedModel *string `json:"recommended_model"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type             string  `json:"type"`
 }
 
 func (value *BetaRefusalStopDetails) UnmarshalJSON(data []byte) error {

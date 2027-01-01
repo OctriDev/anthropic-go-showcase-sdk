@@ -11,7 +11,6 @@ import (
 // BetaManagedAgentsSessionThreadCreatedEvent Emitted when a subagent is spawned as a new thread.
 // Written to the parent thread's output stream so clients observing the session see child creation.
 type BetaManagedAgentsSessionThreadCreatedEvent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSessionThreadCreatedEventTypeEnum `json:"type"`
 	// Id Unique identifier for this event.
 	Id string `json:"id"`
@@ -61,12 +60,18 @@ func NewBetaManagedAgentsSessionThreadCreatedEvent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSessionThreadCreatedEventTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSessionThreadCreatedEventTypeEnum string
 
 const (
 	BetaManagedAgentsSessionThreadCreatedEventTypeEnumSessionThreadCreated BetaManagedAgentsSessionThreadCreatedEventTypeEnum = "session.thread_created"
 )
+
+func (value BetaManagedAgentsSessionThreadCreatedEventTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSessionThreadCreatedEventTypeEnumSessionThreadCreated,
+	)
+}
 
 func (value *BetaManagedAgentsSessionThreadCreatedEventTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaResponseContextManagement Typed representation of the `BetaResponseContextManagement` API schema.
 type BetaResponseContextManagement struct {
 	// AppliedEdits List of context management edits that were applied.
 	AppliedEdits []BetaResponseContextManagementAppliedEditsItem `json:"applied_edits"`
@@ -38,7 +37,6 @@ func NewBetaResponseContextManagement(fields BetaResponseContextManagement) (*Be
 	return ConstructModel(fields)
 }
 
-// BetaResponseContextManagementAppliedEditsItem represents a union type.
 type BetaResponseContextManagementAppliedEditsItem struct {
 	BetaResponseClearToolUses20250919Edit *BetaResponseClearToolUses20250919Edit
 	BetaResponseClearThinking20251015Edit *BetaResponseClearThinking20251015Edit
@@ -49,7 +47,6 @@ type BetaResponseContextManagementAppliedEditsItem struct {
 
 func (u *BetaResponseContextManagementAppliedEditsItem) UnmarshalJSON(data []byte) error {
 	*u = BetaResponseContextManagementAppliedEditsItem{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -71,33 +68,18 @@ func (u *BetaResponseContextManagementAppliedEditsItem) UnmarshalJSON(data []byt
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaResponseClearToolUses20250919Edit](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaResponseClearToolUses20250919Edit = member
-			return nil
-		}
-		if member, err := decodeMember[BetaResponseClearThinking20251015Edit](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaResponseClearThinking20251015Edit = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaResponseClearToolUses20250919Edit); closest.offer(member) {
+		*u = BetaResponseContextManagementAppliedEditsItem{BetaResponseClearToolUses20250919Edit: member}
 	}
-	if member, err := decodeMember[BetaResponseClearToolUses20250919Edit](data); err == nil && hasContent(member) {
-		u.BetaResponseClearToolUses20250919Edit = member
+	if member := new(BetaResponseClearThinking20251015Edit); closest.offer(member) {
+		*u = BetaResponseContextManagementAppliedEditsItem{BetaResponseClearThinking20251015Edit: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaResponseClearThinking20251015Edit](data); err == nil && hasContent(member) {
-		u.BetaResponseClearThinking20251015Edit = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

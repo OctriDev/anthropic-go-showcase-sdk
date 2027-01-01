@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsFileNotFoundDeploymentPausedReasonError A file resource referenced by the deployment no longer exists.
 type BetaManagedAgentsFileNotFoundDeploymentPausedReasonError struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsFileNotFoundDeploymentPausedReasonErrorTypeEnum `json:"type"`
 }
 
@@ -46,12 +45,18 @@ func NewBetaManagedAgentsFileNotFoundDeploymentPausedReasonError(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsFileNotFoundDeploymentPausedReasonErrorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsFileNotFoundDeploymentPausedReasonErrorTypeEnum string
 
 const (
 	BetaManagedAgentsFileNotFoundDeploymentPausedReasonErrorTypeEnumFileNotFoundError BetaManagedAgentsFileNotFoundDeploymentPausedReasonErrorTypeEnum = "file_not_found_error"
 )
+
+func (value BetaManagedAgentsFileNotFoundDeploymentPausedReasonErrorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsFileNotFoundDeploymentPausedReasonErrorTypeEnumFileNotFoundError,
+	)
+}
 
 func (value *BetaManagedAgentsFileNotFoundDeploymentPausedReasonErrorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

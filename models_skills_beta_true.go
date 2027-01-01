@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaBodyCreateSkillV1SkillsPost Typed representation of the `BetaBody_create_skill_v1_skills_post` API schema.
 type BetaBodyCreateSkillV1SkillsPost struct {
 	// Files Files to upload for the skill.
 	//
@@ -57,7 +56,6 @@ func NewBetaBodyCreateSkillV1SkillsPost(
 	return ConstructModel(fields)
 }
 
-// BetaListSkillsResponse Typed representation of the `BetaListSkillsResponse` API schema.
 type BetaListSkillsResponse struct {
 	// Data List of skills.
 	Data []BetaSkill `json:"data"`
@@ -273,7 +271,6 @@ func NewBetaAnalyticsSkillActivity(fields BetaAnalyticsSkillActivity) (*BetaAnal
 	return ConstructModel(fields)
 }
 
-// BetaAnalyticsSkillActivityShareStatusPresetEnum Optional enumerated value serialized in the `share_status` wire field.
 type BetaAnalyticsSkillActivityShareStatusPresetEnum string
 
 const (
@@ -463,7 +460,6 @@ func NewBetaAnalyticsSkillOfficeProductMetrics(
 
 // BetaAnalyticsSkillsResponse Response for GET /v1/organizations/analytics/skills.
 type BetaAnalyticsSkillsResponse struct {
-	// Data Required array value serialized in the `data` wire field.
 	Data []BetaAnalyticsSkillActivity `json:"data"`
 	// NextPage Opaque cursor for the next page, or null if no more results
 	NextPage *string `json:"next_page"`

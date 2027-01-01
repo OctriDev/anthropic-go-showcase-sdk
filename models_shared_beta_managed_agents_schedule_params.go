@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsScheduleParams represents a union type.
 type BetaManagedAgentsScheduleParams struct {
 	BetaManagedAgentsCronScheduleParams *BetaManagedAgentsCronScheduleParams
 

@@ -5,14 +5,12 @@ package sdk
 
 import "encoding/json"
 
-// ThinkingConfigAdaptive Typed representation of the `ThinkingConfigAdaptive` API schema.
 type ThinkingConfigAdaptive struct {
 	// Display Controls how thinking content appears in the response. When set to `summarized`, thinking
 	// is returned normally. When set to `omitted`, thinking content is redacted but a signature is
 	// returned for multi-turn continuity. Defaults to `summarized`.
 	Display *ThinkingDisplayMode `json:"display,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type    string               `json:"type"`
 	// NullFields names the fields to send as null, such as "Display".
 	NullFields []string `json:"-"`
 }
@@ -49,9 +47,7 @@ func NewThinkingConfigAdaptive(fields ThinkingConfigAdaptive) (*ThinkingConfigAd
 	return ConstructModel(fields)
 }
 
-// ThinkingConfigDisabled Typed representation of the `ThinkingConfigDisabled` API schema.
 type ThinkingConfigDisabled struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 }
 
@@ -82,7 +78,6 @@ func NewThinkingConfigDisabled(fields ThinkingConfigDisabled) (*ThinkingConfigDi
 	return ConstructModel(fields)
 }
 
-// ThinkingConfigEnabled Typed representation of the `ThinkingConfigEnabled` API schema.
 type ThinkingConfigEnabled struct {
 	// BudgetTokens Determines how many tokens Claude can use for its internal reasoning process. Larger
 	// budgets can enable more thorough analysis for complex problems, improving response quality.
@@ -95,8 +90,7 @@ type ThinkingConfigEnabled struct {
 	// is returned normally. When set to `omitted`, thinking content is redacted but a signature is
 	// returned for multi-turn continuity. Defaults to `summarized`.
 	Display *ThinkingDisplayMode `json:"display,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type    string               `json:"type"`
 	// NullFields names the fields to send as null, such as "Display".
 	NullFields []string `json:"-"`
 }
@@ -136,7 +130,6 @@ func NewThinkingConfigEnabled(fields ThinkingConfigEnabled) (*ThinkingConfigEnab
 	return ConstructModel(fields)
 }
 
-// ThinkingDisplayMode Typed representation of the `ThinkingDisplayMode` API schema.
 type ThinkingDisplayMode string
 
 const (
@@ -144,7 +137,6 @@ const (
 	ThinkingDisplayModeOmitted    ThinkingDisplayMode = "omitted"
 )
 
-// ThinkingConfigParam represents a union type.
 type ThinkingConfigParam struct {
 	ThinkingConfigEnabled  *ThinkingConfigEnabled
 	ThinkingConfigDisabled *ThinkingConfigDisabled
@@ -156,7 +148,6 @@ type ThinkingConfigParam struct {
 
 func (u *ThinkingConfigParam) UnmarshalJSON(data []byte) error {
 	*u = ThinkingConfigParam{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -182,41 +173,21 @@ func (u *ThinkingConfigParam) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[ThinkingConfigEnabled](data); err == nil && keepsEveryKey(raw, *member) {
-			u.ThinkingConfigEnabled = member
-			return nil
-		}
-		if member, err := decodeMember[ThinkingConfigDisabled](data); err == nil && keepsEveryKey(raw, *member) {
-			u.ThinkingConfigDisabled = member
-			return nil
-		}
-		if member, err := decodeMember[ThinkingConfigAdaptive](data); err == nil && keepsEveryKey(raw, *member) {
-			u.ThinkingConfigAdaptive = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(ThinkingConfigEnabled); closest.offer(member) {
+		*u = ThinkingConfigParam{ThinkingConfigEnabled: member}
 	}
-	if member, err := decodeMember[ThinkingConfigEnabled](data); err == nil && hasContent(member) {
-		u.ThinkingConfigEnabled = member
+	if member := new(ThinkingConfigDisabled); closest.offer(member) {
+		*u = ThinkingConfigParam{ThinkingConfigDisabled: member}
+	}
+	if member := new(ThinkingConfigAdaptive); closest.offer(member) {
+		*u = ThinkingConfigParam{ThinkingConfigAdaptive: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[ThinkingConfigDisabled](data); err == nil && hasContent(member) {
-		u.ThinkingConfigDisabled = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[ThinkingConfigAdaptive](data); err == nil && hasContent(member) {
-		u.ThinkingConfigAdaptive = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

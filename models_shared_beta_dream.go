@@ -14,33 +14,23 @@ import (
 // the request and response shapes are volatile and may change without the deprecation period that
 // applies to generally-available endpoints.
 type BetaDream struct {
-	// Type Required enumerated value serialized in the `type` wire field.
-	Type BetaDreamTypeEnum `json:"type"`
-	// Id Required `string` value serialized in the `id` wire field.
-	Id string `json:"id"`
-	// Inputs Required array value serialized in the `inputs` wire field.
-	Inputs []BetaDreamInput `json:"inputs"`
-	// Outputs Required array value serialized in the `outputs` wire field.
+	Type    BetaDreamTypeEnum `json:"type"`
+	Id      string            `json:"id"`
+	Inputs  []BetaDreamInput  `json:"inputs"`
 	Outputs []BetaDreamOutput `json:"outputs"`
 	// Status Lifecycle status of a Dream.
 	Status BetaDreamStatus `json:"status"`
 	// CreatedAt A timestamp in RFC 3339 format
-	CreatedAt string `json:"created_at"`
-	// EndedAt Required API value serialized in the `ended_at` wire field.
-	EndedAt *string `json:"ended_at"`
-	// ArchivedAt Required API value serialized in the `archived_at` wire field.
-	ArchivedAt *string `json:"archived_at"`
-	// Error Required API value serialized in the `error` wire field.
-	Error *BetaDreamError `json:"error"`
+	CreatedAt  string          `json:"created_at"`
+	EndedAt    *string         `json:"ended_at"`
+	ArchivedAt *string         `json:"archived_at"`
+	Error      *BetaDreamError `json:"error"`
 	// Model Model identifier and configuration applied to every pipeline stage. Same wire shape as the Agents API ModelConfig.
-	Model BetaDreamModelConfig `json:"model"`
-	// Instructions Required `string` value serialized in the `instructions` wire field.
-	Instructions *string `json:"instructions"`
-	// SessionId Required `string` value serialized in the `session_id` wire field.
-	SessionId *string `json:"session_id"`
+	Model        BetaDreamModelConfig `json:"model"`
+	Instructions *string              `json:"instructions"`
+	SessionId    *string              `json:"session_id"`
 	// Usage Cumulative token usage for the dream across every pipeline stage.
-	Usage BetaDreamUsage `json:"usage"`
-	// OutputBehavior Required object value serialized in the `output_behavior` wire field.
+	Usage          BetaDreamUsage     `json:"usage"`
 	OutputBehavior BetaOutputBehavior `json:"output_behavior"`
 
 	resource *resourceState
@@ -100,18 +90,19 @@ func (value *BetaDream) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// BetaDreamTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaDreamTypeEnum string
 
 const (
 	BetaDreamTypeEnumDream BetaDreamTypeEnum = "dream"
 )
 
+func (value BetaDreamTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(value, BetaDreamTypeEnumDream)
+}
+
 // BetaDreamError Failure detail for a Dream whose `status` is `failed`.
 type BetaDreamError struct {
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
-	// Message Required `string` value serialized in the `message` wire field.
+	Type    string `json:"type"`
 	Message string `json:"message"`
 }
 
@@ -142,7 +133,6 @@ func NewBetaDreamError(fields BetaDreamError) (*BetaDreamError, error) {
 	return ConstructModel(fields)
 }
 
-// BetaDreamInput represents a union type.
 type BetaDreamInput struct {
 	BetaDreamMemoryStoreInput *BetaDreamMemoryStoreInput
 	BetaDreamSessionsInput    *BetaDreamSessionsInput
@@ -153,7 +143,6 @@ type BetaDreamInput struct {
 
 func (u *BetaDreamInput) UnmarshalJSON(data []byte) error {
 	*u = BetaDreamInput{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -175,31 +164,18 @@ func (u *BetaDreamInput) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaDreamMemoryStoreInput](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaDreamMemoryStoreInput = member
-			return nil
-		}
-		if member, err := decodeMember[BetaDreamSessionsInput](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaDreamSessionsInput = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaDreamMemoryStoreInput); closest.offer(member) {
+		*u = BetaDreamInput{BetaDreamMemoryStoreInput: member}
 	}
-	if member, err := decodeMember[BetaDreamMemoryStoreInput](data); err == nil && hasContent(member) {
-		u.BetaDreamMemoryStoreInput = member
+	if member := new(BetaDreamSessionsInput); closest.offer(member) {
+		*u = BetaDreamInput{BetaDreamSessionsInput: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaDreamSessionsInput](data); err == nil && hasContent(member) {
-		u.BetaDreamSessionsInput = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil
@@ -236,10 +212,8 @@ func UnmarshalBetaDreamInput(v any) BetaDreamInput {
 // this store unless it is also the destination: with output_behavior {type: "update_existing"} the
 // job consolidates this store in place.
 type BetaDreamMemoryStoreInput struct {
-	// Type Required enumerated value serialized in the `type` wire field.
-	Type BetaDreamMemoryStoreInputTypeEnum `json:"type"`
-	// MemoryStoreId Required `string` value serialized in the `memory_store_id` wire field.
-	MemoryStoreId string `json:"memory_store_id"`
+	Type          BetaDreamMemoryStoreInputTypeEnum `json:"type"`
+	MemoryStoreId string                            `json:"memory_store_id"`
 }
 
 func (value *BetaDreamMemoryStoreInput) UnmarshalJSON(data []byte) error {
@@ -275,12 +249,18 @@ func NewBetaDreamMemoryStoreInput(fields BetaDreamMemoryStoreInput) (*BetaDreamM
 	return ConstructModel(fields)
 }
 
-// BetaDreamMemoryStoreInputTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaDreamMemoryStoreInputTypeEnum string
 
 const (
 	BetaDreamMemoryStoreInputTypeEnumMemoryStore BetaDreamMemoryStoreInputTypeEnum = "memory_store"
 )
+
+func (value BetaDreamMemoryStoreInputTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaDreamMemoryStoreInputTypeEnumMemoryStore,
+	)
+}
 
 func (value *BetaDreamMemoryStoreInputTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string
@@ -302,10 +282,8 @@ func (value *BetaDreamMemoryStoreInputTypeEnum) UnmarshalJSON(data []byte) error
 
 // BetaDreamMemoryStoreOutput An output memory store the dream writes consolidated memories into.
 type BetaDreamMemoryStoreOutput struct {
-	// Type Required enumerated value serialized in the `type` wire field.
-	Type BetaDreamMemoryStoreOutputTypeEnum `json:"type"`
-	// MemoryStoreId Required `string` value serialized in the `memory_store_id` wire field.
-	MemoryStoreId string `json:"memory_store_id"`
+	Type          BetaDreamMemoryStoreOutputTypeEnum `json:"type"`
+	MemoryStoreId string                             `json:"memory_store_id"`
 }
 
 func (value *BetaDreamMemoryStoreOutput) UnmarshalJSON(data []byte) error {
@@ -338,12 +316,18 @@ func NewBetaDreamMemoryStoreOutput(fields BetaDreamMemoryStoreOutput) (*BetaDrea
 	return ConstructModel(fields)
 }
 
-// BetaDreamMemoryStoreOutputTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaDreamMemoryStoreOutputTypeEnum string
 
 const (
 	BetaDreamMemoryStoreOutputTypeEnumMemoryStore BetaDreamMemoryStoreOutputTypeEnum = "memory_store"
 )
+
+func (value BetaDreamMemoryStoreOutputTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaDreamMemoryStoreOutputTypeEnumMemoryStore,
+	)
+}
 
 func (value *BetaDreamMemoryStoreOutputTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string
@@ -401,7 +385,6 @@ func NewBetaDreamModelConfig(fields BetaDreamModelConfig) (*BetaDreamModelConfig
 	return ConstructModel(fields)
 }
 
-// BetaDreamOutput represents a union type.
 type BetaDreamOutput struct {
 	BetaDreamMemoryStoreOutput *BetaDreamMemoryStoreOutput
 
@@ -468,10 +451,8 @@ func UnmarshalBetaDreamOutput(v any) BetaDreamOutput {
 
 // BetaDreamSessionsInput Input session transcripts the dream reads.
 type BetaDreamSessionsInput struct {
-	// Type Required enumerated value serialized in the `type` wire field.
-	Type BetaDreamSessionsInputTypeEnum `json:"type"`
-	// SessionIds Required array value serialized in the `session_ids` wire field.
-	SessionIds []string `json:"session_ids"`
+	Type       BetaDreamSessionsInputTypeEnum `json:"type"`
+	SessionIds []string                       `json:"session_ids"`
 }
 
 func (value *BetaDreamSessionsInput) UnmarshalJSON(data []byte) error {
@@ -504,12 +485,18 @@ func NewBetaDreamSessionsInput(fields BetaDreamSessionsInput) (*BetaDreamSession
 	return ConstructModel(fields)
 }
 
-// BetaDreamSessionsInputTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaDreamSessionsInputTypeEnum string
 
 const (
 	BetaDreamSessionsInputTypeEnumSessions BetaDreamSessionsInputTypeEnum = "sessions"
 )
+
+func (value BetaDreamSessionsInputTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaDreamSessionsInputTypeEnumSessions,
+	)
+}
 
 func (value *BetaDreamSessionsInputTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

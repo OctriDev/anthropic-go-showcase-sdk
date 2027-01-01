@@ -5,12 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// BetaResponseToolReferenceBlock Typed representation of the `BetaResponseToolReferenceBlock` API schema.
 type BetaResponseToolReferenceBlock struct {
-	// ToolName Required `string` value serialized in the `tool_name` wire field.
 	ToolName string `json:"tool_name"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type     string `json:"type"`
 }
 
 func (value *BetaResponseToolReferenceBlock) UnmarshalJSON(data []byte) error {
@@ -50,14 +47,10 @@ func NewBetaResponseToolReferenceBlock(fields BetaResponseToolReferenceBlock) (*
 	return ConstructModel(fields)
 }
 
-// BetaResponseToolSearchToolResultBlock Typed representation of the `BetaResponseToolSearchToolResultBlock` API schema.
 type BetaResponseToolSearchToolResultBlock struct {
-	// Content Required API value serialized in the `content` wire field.
-	Content BetaResponseToolSearchToolResultBlockContent `json:"content"`
-	// ToolUseId Required `string` value serialized in the `tool_use_id` wire field.
-	ToolUseId string `json:"tool_use_id"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Content   BetaResponseToolSearchToolResultBlockContent `json:"content"`
+	ToolUseId string                                       `json:"tool_use_id"`
+	Type      string                                       `json:"type"`
 }
 
 func (value *BetaResponseToolSearchToolResultBlock) UnmarshalJSON(data []byte) error {
@@ -92,14 +85,10 @@ func NewBetaResponseToolSearchToolResultBlock(
 	return ConstructModel(fields)
 }
 
-// BetaResponseToolSearchToolResultError Typed representation of the `BetaResponseToolSearchToolResultError` API schema.
 type BetaResponseToolSearchToolResultError struct {
-	// ErrorCode Required enumerated value serialized in the `error_code` wire field.
-	ErrorCode BetaToolSearchToolResultErrorCode `json:"error_code"`
-	// ErrorMessage Required `string` value serialized in the `error_message` wire field.
-	ErrorMessage *string `json:"error_message"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	ErrorCode    BetaToolSearchToolResultErrorCode `json:"error_code"`
+	ErrorMessage *string                           `json:"error_message"`
+	Type         string                            `json:"type"`
 }
 
 func (value *BetaResponseToolSearchToolResultError) UnmarshalJSON(data []byte) error {
@@ -131,12 +120,9 @@ func NewBetaResponseToolSearchToolResultError(
 	return ConstructModel(fields)
 }
 
-// BetaResponseToolSearchToolSearchResultBlock Typed representation of the `BetaResponseToolSearchToolSearchResultBlock` API schema.
 type BetaResponseToolSearchToolSearchResultBlock struct {
-	// ToolReferences Required array value serialized in the `tool_references` wire field.
 	ToolReferences []BetaResponseToolReferenceBlock `json:"tool_references"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type           string                           `json:"type"`
 }
 
 func (value *BetaResponseToolSearchToolSearchResultBlock) UnmarshalJSON(data []byte) error {
@@ -168,20 +154,14 @@ func NewBetaResponseToolSearchToolSearchResultBlock(
 	return ConstructModel(fields)
 }
 
-// BetaResponseToolUseBlock Typed representation of the `BetaResponseToolUseBlock` API schema.
 type BetaResponseToolUseBlock struct {
-	// Caller Optional API value serialized in the `caller` wire field.
 	Caller *BetaResponseToolUseBlockCaller `json:"caller,omitempty"`
-	// Id Required `string` value serialized in the `id` wire field.
-	Id string `json:"id"`
-	// Input Required object value serialized in the `input` wire field.
-	Input map[string]any `json:"input"`
-	// Name Required `string` value serialized in the `name` wire field.
-	Name string `json:"name"`
+	Id     string                          `json:"id"`
+	Input  map[string]any                  `json:"input"`
+	Name   string                          `json:"name"`
 	// ToolsetName For a toolset member tool_use, the toolset family.
 	ToolsetName *string `json:"toolset_name,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type        string  `json:"type"`
 }
 
 func (value *BetaResponseToolUseBlock) UnmarshalJSON(data []byte) error {
@@ -217,7 +197,6 @@ func NewBetaResponseToolUseBlock(fields BetaResponseToolUseBlock) (*BetaResponse
 	return ConstructModel(fields)
 }
 
-// BetaResponseToolUseBlockCaller represents a union type.
 type BetaResponseToolUseBlockCaller struct {
 	BetaDirectCaller             *BetaDirectCaller
 	BetaServerToolCaller         *BetaServerToolCaller
@@ -229,7 +208,6 @@ type BetaResponseToolUseBlockCaller struct {
 
 func (u *BetaResponseToolUseBlockCaller) UnmarshalJSON(data []byte) error {
 	*u = BetaResponseToolUseBlockCaller{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -255,41 +233,21 @@ func (u *BetaResponseToolUseBlockCaller) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaDirectCaller](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaDirectCaller = member
-			return nil
-		}
-		if member, err := decodeMember[BetaServerToolCaller](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaServerToolCaller = member
-			return nil
-		}
-		if member, err := decodeMember[BetaServerToolCaller20260120](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaServerToolCaller20260120 = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaDirectCaller); closest.offer(member) {
+		*u = BetaResponseToolUseBlockCaller{BetaDirectCaller: member}
 	}
-	if member, err := decodeMember[BetaDirectCaller](data); err == nil && hasContent(member) {
-		u.BetaDirectCaller = member
+	if member := new(BetaServerToolCaller); closest.offer(member) {
+		*u = BetaResponseToolUseBlockCaller{BetaServerToolCaller: member}
+	}
+	if member := new(BetaServerToolCaller20260120); closest.offer(member) {
+		*u = BetaResponseToolUseBlockCaller{BetaServerToolCaller20260120: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaServerToolCaller](data); err == nil && hasContent(member) {
-		u.BetaServerToolCaller = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaServerToolCaller20260120](data); err == nil && hasContent(member) {
-		u.BetaServerToolCaller20260120 = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil
@@ -325,7 +283,6 @@ func UnmarshalBetaResponseToolUseBlockCaller(v any) BetaResponseToolUseBlockCall
 	return result
 }
 
-// BetaResponseToolSearchToolResultBlockContent represents a union type.
 type BetaResponseToolSearchToolResultBlockContent struct {
 	BetaResponseToolSearchToolResultError       *BetaResponseToolSearchToolResultError
 	BetaResponseToolSearchToolSearchResultBlock *BetaResponseToolSearchToolSearchResultBlock
@@ -336,7 +293,6 @@ type BetaResponseToolSearchToolResultBlockContent struct {
 
 func (u *BetaResponseToolSearchToolResultBlockContent) UnmarshalJSON(data []byte) error {
 	*u = BetaResponseToolSearchToolResultBlockContent{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -358,33 +314,18 @@ func (u *BetaResponseToolSearchToolResultBlockContent) UnmarshalJSON(data []byte
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaResponseToolSearchToolResultError](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaResponseToolSearchToolResultError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaResponseToolSearchToolSearchResultBlock](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaResponseToolSearchToolSearchResultBlock = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaResponseToolSearchToolResultError); closest.offer(member) {
+		*u = BetaResponseToolSearchToolResultBlockContent{BetaResponseToolSearchToolResultError: member}
 	}
-	if member, err := decodeMember[BetaResponseToolSearchToolResultError](data); err == nil && hasContent(member) {
-		u.BetaResponseToolSearchToolResultError = member
+	if member := new(BetaResponseToolSearchToolSearchResultBlock); closest.offer(member) {
+		*u = BetaResponseToolSearchToolResultBlockContent{BetaResponseToolSearchToolSearchResultBlock: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaResponseToolSearchToolSearchResultBlock](data); err == nil && hasContent(member) {
-		u.BetaResponseToolSearchToolSearchResultBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

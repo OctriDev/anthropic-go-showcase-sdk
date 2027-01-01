@@ -5,16 +5,11 @@ package sdk
 
 import "encoding/json"
 
-// BetaResponseMCPToolResultBlock Typed representation of the `BetaResponseMCPToolResultBlock` API schema.
 type BetaResponseMCPToolResultBlock struct {
-	// Content Required API value serialized in the `content` wire field.
-	Content BetaResponseMCPToolResultBlockContent `json:"content"`
-	// IsError Required `boolean` value serialized in the `is_error` wire field.
-	IsError bool `json:"is_error"`
-	// ToolUseId Required `string` value serialized in the `tool_use_id` wire field.
-	ToolUseId string `json:"tool_use_id"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Content   BetaResponseMCPToolResultBlockContent `json:"content"`
+	IsError   bool                                  `json:"is_error"`
+	ToolUseId string                                `json:"tool_use_id"`
+	Type      string                                `json:"type"`
 }
 
 func (value *BetaResponseMCPToolResultBlock) UnmarshalJSON(data []byte) error {
@@ -47,7 +42,6 @@ func NewBetaResponseMCPToolResultBlock(fields BetaResponseMCPToolResultBlock) (*
 	return ConstructModel(fields)
 }
 
-// BetaResponseMCPToolResultBlockContent represents a union type.
 type BetaResponseMCPToolResultBlockContent struct {
 	String                      *string
 	ListOfBetaResponseTextBlock *[]BetaResponseTextBlock
@@ -107,18 +101,14 @@ func UnmarshalBetaResponseMCPToolResultBlockContent(v any) BetaResponseMCPToolRe
 	return result
 }
 
-// BetaResponseMCPToolUseBlock Typed representation of the `BetaResponseMCPToolUseBlock` API schema.
 type BetaResponseMCPToolUseBlock struct {
-	// Id Required `string` value serialized in the `id` wire field.
-	Id string `json:"id"`
-	// Input Required object value serialized in the `input` wire field.
+	Id    string         `json:"id"`
 	Input map[string]any `json:"input"`
 	// Name The name of the MCP tool
 	Name string `json:"name"`
 	// ServerName The name of the MCP server
 	ServerName string `json:"server_name"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type       string `json:"type"`
 }
 
 func (value *BetaResponseMCPToolUseBlock) UnmarshalJSON(data []byte) error {

@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsAgentToolset20260401Params Configuration for built-in agent tools. Use this to enable or disable groups of tools available to the agent.
 type BetaManagedAgentsAgentToolset20260401Params struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsAgentToolset20260401ParamsTypeEnum `json:"type"`
 	// DefaultConfig Default configuration applied to all tools in this set.
 	DefaultConfig *BetaManagedAgentsAgentToolsetDefaultConfigParams `json:"default_config,omitempty"`
@@ -61,12 +60,18 @@ func NewBetaManagedAgentsAgentToolset20260401Params(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsAgentToolset20260401ParamsTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsAgentToolset20260401ParamsTypeEnum string
 
 const (
 	BetaManagedAgentsAgentToolset20260401ParamsTypeEnumAgentToolset20260401 BetaManagedAgentsAgentToolset20260401ParamsTypeEnum = "agent_toolset_20260401"
 )
+
+func (value BetaManagedAgentsAgentToolset20260401ParamsTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsAgentToolset20260401ParamsTypeEnumAgentToolset20260401,
+	)
+}
 
 func (value *BetaManagedAgentsAgentToolset20260401ParamsTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

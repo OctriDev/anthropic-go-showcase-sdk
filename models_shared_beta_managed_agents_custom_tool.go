@@ -10,12 +10,9 @@ import (
 
 // BetaManagedAgentsCustomTool A custom tool as returned in API responses.
 type BetaManagedAgentsCustomTool struct {
-	// Type Required enumerated value serialized in the `type` wire field.
-	Type BetaManagedAgentsCustomToolTypeEnum `json:"type"`
-	// Name Required `string` value serialized in the `name` wire field.
-	Name string `json:"name"`
-	// Description Required `string` value serialized in the `description` wire field.
-	Description string `json:"description"`
+	Type        BetaManagedAgentsCustomToolTypeEnum `json:"type"`
+	Name        string                              `json:"name"`
+	Description string                              `json:"description"`
 	// InputSchema JSON Schema for custom tool input parameters.
 	InputSchema BetaManagedAgentsCustomToolInputSchema `json:"input_schema"`
 }
@@ -50,12 +47,18 @@ func NewBetaManagedAgentsCustomTool(fields BetaManagedAgentsCustomTool) (*BetaMa
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsCustomToolTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsCustomToolTypeEnum string
 
 const (
 	BetaManagedAgentsCustomToolTypeEnumCustom BetaManagedAgentsCustomToolTypeEnum = "custom"
 )
+
+func (value BetaManagedAgentsCustomToolTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsCustomToolTypeEnumCustom,
+	)
+}
 
 func (value *BetaManagedAgentsCustomToolTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

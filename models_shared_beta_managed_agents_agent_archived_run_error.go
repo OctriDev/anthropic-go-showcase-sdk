@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsAgentArchivedRunError The deployment's agent was archived.
 type BetaManagedAgentsAgentArchivedRunError struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsAgentArchivedRunErrorTypeEnum `json:"type"`
 	// Message Human-readable error description.
 	Message string `json:"message"`
@@ -48,12 +47,18 @@ func NewBetaManagedAgentsAgentArchivedRunError(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsAgentArchivedRunErrorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsAgentArchivedRunErrorTypeEnum string
 
 const (
 	BetaManagedAgentsAgentArchivedRunErrorTypeEnumAgentArchivedError BetaManagedAgentsAgentArchivedRunErrorTypeEnum = "agent_archived_error"
 )
+
+func (value BetaManagedAgentsAgentArchivedRunErrorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsAgentArchivedRunErrorTypeEnumAgentArchivedError,
+	)
+}
 
 func (value *BetaManagedAgentsAgentArchivedRunErrorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

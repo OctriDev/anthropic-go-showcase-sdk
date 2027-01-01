@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsBudget represents a union type.
 type BetaManagedAgentsBudget struct {
 	BetaManagedAgentsBudgetLimit *BetaManagedAgentsBudgetLimit
 

@@ -5,22 +5,14 @@ package sdk
 
 import "encoding/json"
 
-// BetaResponseCharLocationCitation Typed representation of the `BetaResponseCharLocationCitation` API schema.
 type BetaResponseCharLocationCitation struct {
-	// CitedText Required `string` value serialized in the `cited_text` wire field.
-	CitedText string `json:"cited_text"`
-	// DocumentIndex Required `integer` value serialized in the `document_index` wire field.
-	DocumentIndex int64 `json:"document_index"`
-	// DocumentTitle Required `string` value serialized in the `document_title` wire field.
-	DocumentTitle *string `json:"document_title"`
-	// EndCharIndex Required `integer` value serialized in the `end_char_index` wire field.
-	EndCharIndex int64 `json:"end_char_index"`
-	// FileId Required `string` value serialized in the `file_id` wire field.
-	FileId *string `json:"file_id"`
-	// StartCharIndex Required `integer` value serialized in the `start_char_index` wire field.
-	StartCharIndex int64 `json:"start_char_index"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	CitedText      string  `json:"cited_text"`
+	DocumentIndex  int64   `json:"document_index"`
+	DocumentTitle  *string `json:"document_title"`
+	EndCharIndex   int64   `json:"end_char_index"`
+	FileId         *string `json:"file_id"`
+	StartCharIndex int64   `json:"start_char_index"`
+	Type           string  `json:"type"`
 }
 
 func (value *BetaResponseCharLocationCitation) UnmarshalJSON(data []byte) error {
@@ -64,9 +56,7 @@ func NewBetaResponseCharLocationCitation(
 	return ConstructModel(fields)
 }
 
-// BetaResponseCitationsConfig Typed representation of the `BetaResponseCitationsConfig` API schema.
 type BetaResponseCitationsConfig struct {
-	// Enabled Required `boolean` value serialized in the `enabled` wire field.
 	Enabled bool `json:"enabled"`
 }
 
@@ -107,8 +97,7 @@ type BetaResponseCompactionBlock struct {
 	Content *string `json:"content"`
 	// EncryptedContent Opaque metadata from prior compaction, to be round-tripped verbatim
 	EncryptedContent *string `json:"encrypted_content"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type             string  `json:"type"`
 }
 
 func (value *BetaResponseCompactionBlock) UnmarshalJSON(data []byte) error {
@@ -140,10 +129,8 @@ func NewBetaResponseCompactionBlock(fields BetaResponseCompactionBlock) (*BetaRe
 
 // BetaResponseContainerUploadBlock Response model for a file uploaded to the container.
 type BetaResponseContainerUploadBlock struct {
-	// FileId Required `string` value serialized in the `file_id` wire field.
 	FileId string `json:"file_id"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type   string `json:"type"`
 }
 
 func (value *BetaResponseContainerUploadBlock) UnmarshalJSON(data []byte) error {
@@ -175,7 +162,6 @@ func NewBetaResponseContainerUploadBlock(
 	return ConstructModel(fields)
 }
 
-// BetaResponseContentBlockLocationCitation Typed representation of the `BetaResponseContentBlockLocationCitation` API schema.
 type BetaResponseContentBlockLocationCitation struct {
 	// CitedText The full text of the cited block range, concatenated.
 	//
@@ -183,21 +169,17 @@ type BetaResponseContentBlockLocationCitation struct {
 	// text block is the minimal citable unit; this field is never a substring of a single block. Not
 	// counted toward output tokens, and not counted toward input tokens when sent back in subsequent
 	// turns.
-	CitedText string `json:"cited_text"`
-	// DocumentIndex Required `integer` value serialized in the `document_index` wire field.
-	DocumentIndex int64 `json:"document_index"`
-	// DocumentTitle Required `string` value serialized in the `document_title` wire field.
+	CitedText     string  `json:"cited_text"`
+	DocumentIndex int64   `json:"document_index"`
 	DocumentTitle *string `json:"document_title"`
 	// EndBlockIndex Exclusive 0-based end index of the cited block range in the source's `content` array.
 	//
 	// Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
-	EndBlockIndex int64 `json:"end_block_index"`
-	// FileId Required `string` value serialized in the `file_id` wire field.
-	FileId *string `json:"file_id"`
+	EndBlockIndex int64   `json:"end_block_index"`
+	FileId        *string `json:"file_id"`
 	// StartBlockIndex 0-based index of the first cited block in the source's `content` array.
-	StartBlockIndex int64 `json:"start_block_index"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	StartBlockIndex int64  `json:"start_block_index"`
+	Type            string `json:"type"`
 }
 
 func (value *BetaResponseContentBlockLocationCitation) UnmarshalJSON(data []byte) error {
@@ -243,16 +225,11 @@ func NewBetaResponseContentBlockLocationCitation(
 
 // BetaResponseEncryptedCodeExecutionResultBlock Code execution result with encrypted stdout for PFC + web_search results.
 type BetaResponseEncryptedCodeExecutionResultBlock struct {
-	// Content Required array value serialized in the `content` wire field.
-	Content []BetaResponseCodeExecutionOutputBlock `json:"content"`
-	// EncryptedStdout Required `string` value serialized in the `encrypted_stdout` wire field.
-	EncryptedStdout string `json:"encrypted_stdout"`
-	// ReturnCode Required `integer` value serialized in the `return_code` wire field.
-	ReturnCode int64 `json:"return_code"`
-	// Stderr Required `string` value serialized in the `stderr` wire field.
-	Stderr string `json:"stderr"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Content         []BetaResponseCodeExecutionOutputBlock `json:"content"`
+	EncryptedStdout string                                 `json:"encrypted_stdout"`
+	ReturnCode      int64                                  `json:"return_code"`
+	Stderr          string                                 `json:"stderr"`
+	Type            string                                 `json:"type"`
 }
 
 func (value *BetaResponseEncryptedCodeExecutionResultBlock) UnmarshalJSON(data []byte) error {
@@ -290,22 +267,14 @@ func NewBetaResponseEncryptedCodeExecutionResultBlock(
 	return ConstructModel(fields)
 }
 
-// BetaResponsePageLocationCitation Typed representation of the `BetaResponsePageLocationCitation` API schema.
 type BetaResponsePageLocationCitation struct {
-	// CitedText Required `string` value serialized in the `cited_text` wire field.
-	CitedText string `json:"cited_text"`
-	// DocumentIndex Required `integer` value serialized in the `document_index` wire field.
-	DocumentIndex int64 `json:"document_index"`
-	// DocumentTitle Required `string` value serialized in the `document_title` wire field.
-	DocumentTitle *string `json:"document_title"`
-	// EndPageNumber Required `integer` value serialized in the `end_page_number` wire field.
-	EndPageNumber int64 `json:"end_page_number"`
-	// FileId Required `string` value serialized in the `file_id` wire field.
-	FileId *string `json:"file_id"`
-	// StartPageNumber Required `integer` value serialized in the `start_page_number` wire field.
-	StartPageNumber int64 `json:"start_page_number"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	CitedText       string  `json:"cited_text"`
+	DocumentIndex   int64   `json:"document_index"`
+	DocumentTitle   *string `json:"document_title"`
+	EndPageNumber   int64   `json:"end_page_number"`
+	FileId          *string `json:"file_id"`
+	StartPageNumber int64   `json:"start_page_number"`
+	Type            string  `json:"type"`
 }
 
 func (value *BetaResponsePageLocationCitation) UnmarshalJSON(data []byte) error {
@@ -349,7 +318,6 @@ func NewBetaResponsePageLocationCitation(
 	return ConstructModel(fields)
 }
 
-// BetaResponseRedactedThinkingBlock Typed representation of the `BetaResponseRedactedThinkingBlock` API schema.
 type BetaResponseRedactedThinkingBlock struct {
 	// Data The contents of this redacted thinking block, returned when portions of the model's thinking
 	// were safety-redacted. This field is opaque and encrypted, with no readable content.
@@ -358,7 +326,6 @@ type BetaResponseRedactedThinkingBlock struct {
 	//
 	// See [extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking#redacted-thinking-blocks) for details.
 	Data string `json:"data"`
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 }
 
@@ -391,7 +358,6 @@ func NewBetaResponseRedactedThinkingBlock(
 	return ConstructModel(fields)
 }
 
-// BetaResponseSearchResultLocationCitation Typed representation of the `BetaResponseSearchResultLocationCitation` API schema.
 type BetaResponseSearchResultLocationCitation struct {
 	// CitedText The full text of the cited block range, concatenated.
 	//
@@ -407,15 +373,12 @@ type BetaResponseSearchResultLocationCitation struct {
 	// SearchResultIndex 0-based index of the cited search result among all `search_result` content blocks in the request, in the order they appear across messages and tool results.
 	//
 	// Counted separately from `document_index`; server-side web search results are not included in this count.
-	SearchResultIndex int64 `json:"search_result_index"`
-	// Source Required `string` value serialized in the `source` wire field.
-	Source string `json:"source"`
+	SearchResultIndex int64  `json:"search_result_index"`
+	Source            string `json:"source"`
 	// StartBlockIndex 0-based index of the first cited block in the source's `content` array.
-	StartBlockIndex int64 `json:"start_block_index"`
-	// Title Required `string` value serialized in the `title` wire field.
-	Title *string `json:"title"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	StartBlockIndex int64   `json:"start_block_index"`
+	Title           *string `json:"title"`
+	Type            string  `json:"type"`
 }
 
 func (value *BetaResponseSearchResultLocationCitation) UnmarshalJSON(data []byte) error {
@@ -463,7 +426,6 @@ func NewBetaResponseSearchResultLocationCitation(
 	return ConstructModel(fields)
 }
 
-// BetaResponseThinkingBlock Typed representation of the `BetaResponseThinkingBlock` API schema.
 type BetaResponseThinkingBlock struct {
 	// Signature A value used to verify that this thinking block was generated by Claude when it is passed back to the API.
 	//
@@ -475,8 +437,7 @@ type BetaResponseThinkingBlock struct {
 	Signature string `json:"signature"`
 	// Thinking The text of Claude's thinking process for this block.
 	Thinking string `json:"thinking"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type     string `json:"type"`
 }
 
 func (value *BetaResponseThinkingBlock) UnmarshalJSON(data []byte) error {

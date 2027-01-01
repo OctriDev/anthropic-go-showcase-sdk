@@ -7,10 +7,8 @@ import "encoding/json"
 
 // BetaManagedAgentsDeletedSession Confirmation that a `session` has been permanently deleted.
 type BetaManagedAgentsDeletedSession struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsDeletedSessionTypeEnum `json:"type"`
-	// Id Required `string` value serialized in the `id` wire field.
-	Id string `json:"id"`
+	Id   string                                  `json:"id"`
 
 	resource *resourceState
 }
@@ -62,12 +60,18 @@ func (value *BetaManagedAgentsDeletedSession) bindResource(state *resourceState)
 	value.resource = state
 }
 
-// BetaManagedAgentsDeletedSessionTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsDeletedSessionTypeEnum string
 
 const (
 	BetaManagedAgentsDeletedSessionTypeEnumSessionDeleted BetaManagedAgentsDeletedSessionTypeEnum = "session_deleted"
 )
+
+func (value BetaManagedAgentsDeletedSessionTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsDeletedSessionTypeEnumSessionDeleted,
+	)
+}
 
 // BetaManagedAgentsSessionAgentUpdate Mid-session agent configuration update. Only `tools` and
 // `mcp_servers` are updatable. Full replacement: the provided array becomes the new value. To

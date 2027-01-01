@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsFileRubricParams Rubric referenced by a file uploaded via the Files API.
 type BetaManagedAgentsFileRubricParams struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsFileRubricParamsTypeEnum `json:"type"`
 	// FileId ID of the rubric file.
 	FileId string `json:"file_id"`
@@ -48,12 +47,18 @@ func NewBetaManagedAgentsFileRubricParams(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsFileRubricParamsTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsFileRubricParamsTypeEnum string
 
 const (
 	BetaManagedAgentsFileRubricParamsTypeEnumFile BetaManagedAgentsFileRubricParamsTypeEnum = "file"
 )
+
+func (value BetaManagedAgentsFileRubricParamsTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsFileRubricParamsTypeEnumFile,
+	)
+}
 
 func (value *BetaManagedAgentsFileRubricParamsTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

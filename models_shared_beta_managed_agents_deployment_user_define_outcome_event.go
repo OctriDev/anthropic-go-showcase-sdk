@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsDeploymentUserDefineOutcomeEvent An outcome the agent should work toward. The agent begins work on receipt.
 type BetaManagedAgentsDeploymentUserDefineOutcomeEvent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsDeploymentUserDefineOutcomeEventTypeEnum `json:"type"`
 	// Description What the agent should produce. This is the task specification.
 	Description string `json:"description"`
@@ -52,12 +51,18 @@ func NewBetaManagedAgentsDeploymentUserDefineOutcomeEvent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsDeploymentUserDefineOutcomeEventTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsDeploymentUserDefineOutcomeEventTypeEnum string
 
 const (
 	BetaManagedAgentsDeploymentUserDefineOutcomeEventTypeEnumUserDefineOutcome BetaManagedAgentsDeploymentUserDefineOutcomeEventTypeEnum = "user.define_outcome"
 )
+
+func (value BetaManagedAgentsDeploymentUserDefineOutcomeEventTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsDeploymentUserDefineOutcomeEventTypeEnumUserDefineOutcome,
+	)
+}
 
 func (value *BetaManagedAgentsDeploymentUserDefineOutcomeEventTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

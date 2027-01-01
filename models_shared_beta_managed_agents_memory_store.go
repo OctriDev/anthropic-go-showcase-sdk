@@ -12,7 +12,6 @@ import (
 // workspace. Attach a store to a session via `resources[]` to mount it as a directory the agent can
 // read and write.
 type BetaManagedAgentsMemoryStore struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsMemoryStoreTypeEnum `json:"type"`
 	// Id Unique identifier for the memory store (a `memstore_...` tagged ID). Use this when attaching
 	// the store to a session, or in the `{memory_store_id}` path parameter of subsequent calls.
@@ -67,12 +66,18 @@ func NewBetaManagedAgentsMemoryStore(fields BetaManagedAgentsMemoryStore) (*Beta
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsMemoryStoreTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsMemoryStoreTypeEnum string
 
 const (
 	BetaManagedAgentsMemoryStoreTypeEnumMemoryStore BetaManagedAgentsMemoryStoreTypeEnum = "memory_store"
 )
+
+func (value BetaManagedAgentsMemoryStoreTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsMemoryStoreTypeEnumMemoryStore,
+	)
+}
 
 func (value *BetaManagedAgentsMemoryStoreTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

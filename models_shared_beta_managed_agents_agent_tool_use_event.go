@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsAgentToolUseEvent Event emitted when the agent invokes a built-in agent tool.
 type BetaManagedAgentsAgentToolUseEvent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsAgentToolUseEventTypeEnum `json:"type"`
 	// Id Unique identifier for this event.
 	Id string `json:"id"`
@@ -60,12 +59,18 @@ func NewBetaManagedAgentsAgentToolUseEvent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsAgentToolUseEventTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsAgentToolUseEventTypeEnum string
 
 const (
 	BetaManagedAgentsAgentToolUseEventTypeEnumAgentToolUse BetaManagedAgentsAgentToolUseEventTypeEnum = "agent.tool_use"
 )
+
+func (value BetaManagedAgentsAgentToolUseEventTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsAgentToolUseEventTypeEnumAgentToolUse,
+	)
+}
 
 func (value *BetaManagedAgentsAgentToolUseEventTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

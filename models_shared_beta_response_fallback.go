@@ -26,8 +26,7 @@ type BetaResponseFallbackBlock struct {
 	To BetaResponseFallbackHopInfo `json:"to"`
 	// Trigger What caused the `from` model to hand over at this hop.
 	Trigger BetaFallbackRefusalTrigger `json:"trigger"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type    string                     `json:"type"`
 }
 
 func (value *BetaResponseFallbackBlock) UnmarshalJSON(data []byte) error {

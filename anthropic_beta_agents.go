@@ -25,9 +25,9 @@ func NewBetaAgentsNamespace(config ClientConfig) *BetaAgentsNamespace {
 //
 //	name: Human-readable name for the agent.
 //	model: Model identifier. Accepts the [model
-//	string](https://platform.claude.com/docs/en/about-claude/models/overview#lat
-//	est-models-comparison), e.g. `claude-opus-5`, or a `model_config` object for
-//	additional configuration control
+//	string](https://platform.claude.com/docs/en/about-claude/models/overview#latest-models-comparison),
+//	e.g. `claude-opus-5`, or a `model_config` object for additional
+//	configuration control
 //	anthropicWorkspaceId: Optional header to select the Workspace for this
 //	request. The value is a Workspace ID (for example,
 //	`wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
@@ -146,9 +146,9 @@ func (sdk *BetaAgentsNamespace) Retrieve(
 //	description: Description. Omit to preserve; send empty string or null to
 //	clear.
 //	model: Model identifier. Accepts the [model
-//	string](https://platform.claude.com/docs/en/about-claude/models/overview#lat
-//	est-models-comparison), e.g. `claude-opus-5`, or a `model_config` object for
-//	additional configuration control. Omit to preserve. Cannot be cleared.
+//	string](https://platform.claude.com/docs/en/about-claude/models/overview#latest-models-comparison),
+//	e.g. `claude-opus-5`, or a `model_config` object for additional
+//	configuration control. Omit to preserve. Cannot be cleared.
 //	system: System prompt. Omit to preserve; send empty string or null to clear.
 //	tools: Tool configurations available to the agent. Full replacement. Omit to
 //	preserve; send empty array or null to clear. Maximum of 128 tools across all

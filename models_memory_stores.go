@@ -8,7 +8,6 @@ import (
 	"fmt"
 )
 
-// BetaManagedAgentsDeleteMemoryStoreResponse represents a union type.
 type BetaManagedAgentsDeleteMemoryStoreResponse struct {
 	BetaManagedAgentsDeletedMemoryStore *BetaManagedAgentsDeletedMemoryStore
 
@@ -75,7 +74,6 @@ func UnmarshalBetaManagedAgentsDeleteMemoryStoreResponse(v any) BetaManagedAgent
 
 // BetaManagedAgentsDeletedMemoryStore Confirmation that a `memory_store` was deleted.
 type BetaManagedAgentsDeletedMemoryStore struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsDeletedMemoryStoreTypeEnum `json:"type"`
 	// Id ID of the deleted memory store (a `memstore_...` identifier). The store and all its memories and versions are no longer retrievable.
 	Id string `json:"id"`
@@ -113,12 +111,18 @@ func NewBetaManagedAgentsDeletedMemoryStore(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsDeletedMemoryStoreTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsDeletedMemoryStoreTypeEnum string
 
 const (
 	BetaManagedAgentsDeletedMemoryStoreTypeEnumMemoryStoreDeleted BetaManagedAgentsDeletedMemoryStoreTypeEnum = "memory_store_deleted"
 )
+
+func (value BetaManagedAgentsDeletedMemoryStoreTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsDeletedMemoryStoreTypeEnumMemoryStoreDeleted,
+	)
+}
 
 func (value *BetaManagedAgentsDeletedMemoryStoreTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string
@@ -138,7 +142,6 @@ func (value *BetaManagedAgentsDeletedMemoryStoreTypeEnum) UnmarshalJSON(data []b
 	}
 }
 
-// BetaManagedAgentsGetMemoryStoreResponse represents a union type.
 type BetaManagedAgentsGetMemoryStoreResponse struct {
 	BetaManagedAgentsMemoryStore *BetaManagedAgentsMemoryStore
 
@@ -203,7 +206,6 @@ func UnmarshalBetaManagedAgentsGetMemoryStoreResponse(v any) BetaManagedAgentsGe
 	return result
 }
 
-// BetaManagedAgentsUpdateMemoryStoreRequestBody Typed representation of the `BetaManagedAgentsUpdateMemoryStoreRequestBody` API schema.
 type BetaManagedAgentsUpdateMemoryStoreRequestBody struct {
 	// Name New human-readable name for the store. 1–255 characters; no control characters. Renaming
 	// changes the slug used for the store's `mount_path` in sessions created after the update.
@@ -236,7 +238,6 @@ func NewBetaManagedAgentsUpdateMemoryStoreRequestBody(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsUpdateMemoryStoreResponse represents a union type.
 type BetaManagedAgentsUpdateMemoryStoreResponse struct {
 	BetaManagedAgentsMemoryStore *BetaManagedAgentsMemoryStore
 

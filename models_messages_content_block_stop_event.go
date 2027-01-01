@@ -5,12 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// ContentBlockStopEvent Typed representation of the `ContentBlockStopEvent` API schema.
 type ContentBlockStopEvent struct {
-	// Index Required `integer` value serialized in the `index` wire field.
-	Index int64 `json:"index"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Index int64  `json:"index"`
+	Type  string `json:"type"`
 }
 
 func (value *ContentBlockStopEvent) UnmarshalJSON(data []byte) error {

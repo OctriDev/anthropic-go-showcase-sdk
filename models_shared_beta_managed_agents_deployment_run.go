@@ -7,7 +7,6 @@ import "encoding/json"
 
 // BetaManagedAgentsDeploymentRun A persistent, append-only record of a single deployment execution. Records session creation success or failure — no session lifecycle tracking.
 type BetaManagedAgentsDeploymentRun struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsDeploymentRunTypeEnum `json:"type"`
 	// Id Unique identifier for this run (`drun_...`).
 	Id string `json:"id"`
@@ -78,9 +77,15 @@ func (value *BetaManagedAgentsDeploymentRun) bindResource(state *resourceState) 
 	value.resource = state
 }
 
-// BetaManagedAgentsDeploymentRunTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsDeploymentRunTypeEnum string
 
 const (
 	BetaManagedAgentsDeploymentRunTypeEnumDeploymentRun BetaManagedAgentsDeploymentRunTypeEnum = "deployment_run"
 )
+
+func (value BetaManagedAgentsDeploymentRunTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsDeploymentRunTypeEnumDeploymentRun,
+	)
+}

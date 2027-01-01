@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaApprovalMetrics Typed representation of the `BetaApprovalMetrics` API schema.
 type BetaApprovalMetrics struct {
 	// Accepted Number of tool action proposals that the user accepted.
 	Accepted int64 `json:"accepted"`
@@ -40,7 +39,6 @@ func NewBetaApprovalMetrics(fields BetaApprovalMetrics) (*BetaApprovalMetrics, e
 	return ConstructModel(fields)
 }
 
-// BetaClaudeCodeApiActor Typed representation of the `BetaClaudeCodeApiActor` API schema.
 type BetaClaudeCodeApiActor struct {
 	// ApiKeyName Name of the API key used to perform Claude Code actions.
 	ApiKeyName string `json:"api_key_name"`
@@ -75,7 +73,6 @@ func NewBetaClaudeCodeApiActor(fields BetaClaudeCodeApiActor) (*BetaClaudeCodeAp
 	return ConstructModel(fields)
 }
 
-// BetaClaudeCodeUsageReportItem Typed representation of the `BetaClaudeCodeUsageReportItem` API schema.
 type BetaClaudeCodeUsageReportItem struct {
 	// Actor The user or API key that performed the Claude Code actions.
 	Actor BetaClaudeCodeUsageReportItemActor `json:"actor"`
@@ -143,7 +140,6 @@ func NewBetaClaudeCodeUsageReportItem(fields BetaClaudeCodeUsageReportItem) (*Be
 	return ConstructModel(fields)
 }
 
-// BetaClaudeCodeUserActor Typed representation of the `BetaClaudeCodeUserActor` API schema.
 type BetaClaudeCodeUserActor struct {
 	// EmailAddress Email address of the user who performed Claude Code actions.
 	EmailAddress string `json:"email_address"`
@@ -178,7 +174,6 @@ func NewBetaClaudeCodeUserActor(fields BetaClaudeCodeUserActor) (*BetaClaudeCode
 	return ConstructModel(fields)
 }
 
-// BetaCoreMetrics Typed representation of the `BetaCoreMetrics` API schema.
 type BetaCoreMetrics struct {
 	// CommitsByClaudeCode Number of git commits created through Claude Code's commit functionality.
 	CommitsByClaudeCode int64 `json:"commits_by_claude_code"`
@@ -223,7 +218,6 @@ func NewBetaCoreMetrics(fields BetaCoreMetrics) (*BetaCoreMetrics, error) {
 	return ConstructModel(fields)
 }
 
-// BetaCustomerType Typed representation of the `BetaCustomerType` API schema.
 type BetaCustomerType string
 
 const (
@@ -231,7 +225,6 @@ const (
 	BetaCustomerTypeSubscription BetaCustomerType = "subscription"
 )
 
-// BetaEstimatedCost Typed representation of the `BetaEstimatedCost` API schema.
 type BetaEstimatedCost struct {
 	// Amount Estimated cost amount in minor currency units (e.g., cents for USD).
 	Amount int64 `json:"amount"`
@@ -266,7 +259,6 @@ func NewBetaEstimatedCost(fields BetaEstimatedCost) (*BetaEstimatedCost, error) 
 	return ConstructModel(fields)
 }
 
-// BetaGetClaudeCodeUsageReportResponse Typed representation of the `BetaGetClaudeCodeUsageReportResponse` API schema.
 type BetaGetClaudeCodeUsageReportResponse struct {
 	// Data List of Claude Code usage records for the requested date.
 	Data []BetaClaudeCodeUsageReportItem `json:"data"`
@@ -325,7 +317,6 @@ func (value *BetaGetClaudeCodeUsageReportResponse) bindResource(state *resourceS
 	value.resource = state
 }
 
-// BetaLinesOfCode Typed representation of the `BetaLinesOfCode` API schema.
 type BetaLinesOfCode struct {
 	// Added Total number of lines of code added across all files by Claude Code.
 	Added int64 `json:"added"`
@@ -360,7 +351,6 @@ func NewBetaLinesOfCode(fields BetaLinesOfCode) (*BetaLinesOfCode, error) {
 	return ConstructModel(fields)
 }
 
-// BetaModelBreakdown Typed representation of the `BetaModelBreakdown` API schema.
 type BetaModelBreakdown struct {
 	// EstimatedCost Estimated cost for using this model
 	EstimatedCost BetaEstimatedCost `json:"estimated_cost"`
@@ -397,7 +387,6 @@ func NewBetaModelBreakdown(fields BetaModelBreakdown) (*BetaModelBreakdown, erro
 	return ConstructModel(fields)
 }
 
-// BetaSubscriptionType Typed representation of the `BetaSubscriptionType` API schema.
 type BetaSubscriptionType string
 
 const (
@@ -405,7 +394,6 @@ const (
 	BetaSubscriptionTypeTeam       BetaSubscriptionType = "team"
 )
 
-// BetaTokenUsage Typed representation of the `BetaTokenUsage` API schema.
 type BetaTokenUsage struct {
 	// CacheCreation Number of cache creation tokens consumed by this model.
 	CacheCreation int64 `json:"cache_creation"`
@@ -444,7 +432,6 @@ func NewBetaTokenUsage(fields BetaTokenUsage) (*BetaTokenUsage, error) {
 	return ConstructModel(fields)
 }
 
-// BetaClaudeCodeUsageReportItemActor represents a union type.
 type BetaClaudeCodeUsageReportItemActor struct {
 	BetaClaudeCodeUserActor *BetaClaudeCodeUserActor
 	BetaClaudeCodeApiActor  *BetaClaudeCodeApiActor
@@ -455,7 +442,6 @@ type BetaClaudeCodeUsageReportItemActor struct {
 
 func (u *BetaClaudeCodeUsageReportItemActor) UnmarshalJSON(data []byte) error {
 	*u = BetaClaudeCodeUsageReportItemActor{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -477,31 +463,18 @@ func (u *BetaClaudeCodeUsageReportItemActor) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaClaudeCodeUserActor](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaClaudeCodeUserActor = member
-			return nil
-		}
-		if member, err := decodeMember[BetaClaudeCodeApiActor](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaClaudeCodeApiActor = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaClaudeCodeUserActor); closest.offer(member) {
+		*u = BetaClaudeCodeUsageReportItemActor{BetaClaudeCodeUserActor: member}
 	}
-	if member, err := decodeMember[BetaClaudeCodeUserActor](data); err == nil && hasContent(member) {
-		u.BetaClaudeCodeUserActor = member
+	if member := new(BetaClaudeCodeApiActor); closest.offer(member) {
+		*u = BetaClaudeCodeUsageReportItemActor{BetaClaudeCodeApiActor: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaClaudeCodeApiActor](data); err == nil && hasContent(member) {
-		u.BetaClaudeCodeApiActor = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

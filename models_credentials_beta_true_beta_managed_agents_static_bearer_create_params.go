@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsStaticBearerCreateParams Parameters for creating a static bearer token credential.
 type BetaManagedAgentsStaticBearerCreateParams struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsStaticBearerCreateParamsTypeEnum `json:"type"`
 	// Token Static bearer token value.
 	Token string `json:"token"`
@@ -60,12 +59,18 @@ func NewBetaManagedAgentsStaticBearerCreateParams(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsStaticBearerCreateParamsTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsStaticBearerCreateParamsTypeEnum string
 
 const (
 	BetaManagedAgentsStaticBearerCreateParamsTypeEnumStaticBearer BetaManagedAgentsStaticBearerCreateParamsTypeEnum = "static_bearer"
 )
+
+func (value BetaManagedAgentsStaticBearerCreateParamsTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsStaticBearerCreateParamsTypeEnumStaticBearer,
+	)
+}
 
 func (value *BetaManagedAgentsStaticBearerCreateParamsTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

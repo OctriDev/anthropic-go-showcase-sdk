@@ -3,7 +3,6 @@
 
 package sdk
 
-// Metadata Typed representation of the `Metadata` API schema.
 type Metadata struct {
 	// UserId An external identifier for the user who is associated with the request.
 	//

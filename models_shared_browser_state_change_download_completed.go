@@ -16,8 +16,7 @@ type BrowserStateChangeDownloadCompleted struct {
 	Path *string `json:"path,omitempty"`
 	// SizeBytes The completed download's size.
 	SizeBytes *int64 `json:"size_bytes,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type      string `json:"type"`
 	// Url The final post-redirect URL the download was served from.
 	Url string `json:"url"`
 	// NullFields names the fields to send as null, such as "Path".

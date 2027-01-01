@@ -5,12 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// BetaFileDocumentSource Typed representation of the `BetaFileDocumentSource` API schema.
 type BetaFileDocumentSource struct {
-	// FileId Required `string` value serialized in the `file_id` wire field.
 	FileId string `json:"file_id"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type   string `json:"type"`
 }
 
 func (value *BetaFileDocumentSource) UnmarshalJSON(data []byte) error {
@@ -40,12 +37,9 @@ func NewBetaFileDocumentSource(fields BetaFileDocumentSource) (*BetaFileDocument
 	return ConstructModel(fields)
 }
 
-// BetaFileImageSource Typed representation of the `BetaFileImageSource` API schema.
 type BetaFileImageSource struct {
-	// FileId Required `string` value serialized in the `file_id` wire field.
 	FileId string `json:"file_id"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type   string `json:"type"`
 }
 
 func (value *BetaFileImageSource) UnmarshalJSON(data []byte) error {
@@ -75,7 +69,6 @@ func NewBetaFileImageSource(fields BetaFileImageSource) (*BetaFileImageSource, e
 	return ConstructModel(fields)
 }
 
-// BetaFileMetadataSchema Typed representation of the `BetaFileMetadataSchema` API schema.
 type BetaFileMetadataSchema struct {
 	// CreatedAt RFC 3339 datetime string representing when the file was created.
 	CreatedAt string `json:"created_at"`
@@ -172,7 +165,6 @@ func (value *BetaFileMetadataSchema) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// BetaFileScope Typed representation of the `BetaFileScope` API schema.
 type BetaFileScope struct {
 	// Id The ID of the scoping resource (e.g., the session ID).
 	Id string `json:"id"`

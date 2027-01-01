@@ -5,12 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// InputJsonContentBlockDelta Typed representation of the `InputJsonContentBlockDelta` API schema.
 type InputJsonContentBlockDelta struct {
-	// PartialJson Required `string` value serialized in the `partial_json` wire field.
 	PartialJson string `json:"partial_json"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type        string `json:"type"`
 }
 
 func (value *InputJsonContentBlockDelta) UnmarshalJSON(data []byte) error {

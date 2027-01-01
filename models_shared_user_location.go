@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// UserLocation Typed representation of the `UserLocation` API schema.
 type UserLocation struct {
 	// City The city of the user.
 	City *string `json:"city,omitempty"`
@@ -15,8 +14,7 @@ type UserLocation struct {
 	Region *string `json:"region,omitempty"`
 	// Timezone The [IANA timezone](https://nodatime.org/TimeZones) of the user.
 	Timezone *string `json:"timezone,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type     string  `json:"type"`
 	// NullFields names the fields to send as null, such as "City".
 	NullFields []string `json:"-"`
 }

@@ -5,14 +5,10 @@ package sdk
 
 import "encoding/json"
 
-// BetaPlainTextSource Typed representation of the `BetaPlainTextSource` API schema.
 type BetaPlainTextSource struct {
-	// Data Required `string` value serialized in the `data` wire field.
-	Data string `json:"data"`
-	// MediaType Required `string` value serialized in the `media_type` wire field.
+	Data      string `json:"data"`
 	MediaType string `json:"media_type"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type      string `json:"type"`
 }
 
 func (value *BetaPlainTextSource) UnmarshalJSON(data []byte) error {

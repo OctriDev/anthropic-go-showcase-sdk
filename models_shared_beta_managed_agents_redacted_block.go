@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsRedactedBlock Placeholder for content withheld by Anthropic model policy.
 type BetaManagedAgentsRedactedBlock struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsRedactedBlockTypeEnum `json:"type"`
 }
 
@@ -44,12 +43,18 @@ func NewBetaManagedAgentsRedactedBlock(fields BetaManagedAgentsRedactedBlock) (*
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsRedactedBlockTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsRedactedBlockTypeEnum string
 
 const (
 	BetaManagedAgentsRedactedBlockTypeEnumRedacted BetaManagedAgentsRedactedBlockTypeEnum = "redacted"
 )
+
+func (value BetaManagedAgentsRedactedBlockTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsRedactedBlockTypeEnumRedacted,
+	)
+}
 
 func (value *BetaManagedAgentsRedactedBlockTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

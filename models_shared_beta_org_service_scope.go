@@ -5,12 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// BetaOrgServiceScope Typed representation of the `BetaOrgServiceScope` API schema.
 type BetaOrgServiceScope struct {
-	// Service Required `string` value serialized in the `service` wire field.
 	Service string `json:"service"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type    string `json:"type"`
 }
 
 func (value *BetaOrgServiceScope) UnmarshalJSON(data []byte) error {

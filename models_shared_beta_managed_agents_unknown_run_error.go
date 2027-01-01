@@ -11,7 +11,6 @@ import (
 // BetaManagedAgentsUnknownRunError An unknown or unexpected error caused the run to fail. A
 // fallback variant; clients that do not recognize a new error type can match on message alone.
 type BetaManagedAgentsUnknownRunError struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsUnknownRunErrorTypeEnum `json:"type"`
 	// Message Human-readable error description.
 	Message string `json:"message"`
@@ -49,12 +48,18 @@ func NewBetaManagedAgentsUnknownRunError(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsUnknownRunErrorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsUnknownRunErrorTypeEnum string
 
 const (
 	BetaManagedAgentsUnknownRunErrorTypeEnumUnknownError BetaManagedAgentsUnknownRunErrorTypeEnum = "unknown_error"
 )
+
+func (value BetaManagedAgentsUnknownRunErrorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsUnknownRunErrorTypeEnumUnknownError,
+	)
+}
 
 func (value *BetaManagedAgentsUnknownRunErrorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

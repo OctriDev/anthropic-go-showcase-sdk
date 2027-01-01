@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsUnrestrictedCredentialNetworkingResponse The secret is substituted on any host the session's Environment network policy permits egress to.
 type BetaManagedAgentsUnrestrictedCredentialNetworkingResponse struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsUnrestrictedCredentialNetworkingResponseTypeEnum `json:"type"`
 }
 
@@ -46,12 +45,18 @@ func NewBetaManagedAgentsUnrestrictedCredentialNetworkingResponse(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsUnrestrictedCredentialNetworkingResponseTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsUnrestrictedCredentialNetworkingResponseTypeEnum string
 
 const (
 	BetaManagedAgentsUnrestrictedCredentialNetworkingResponseTypeEnumUnrestricted BetaManagedAgentsUnrestrictedCredentialNetworkingResponseTypeEnum = "unrestricted"
 )
+
+func (value BetaManagedAgentsUnrestrictedCredentialNetworkingResponseTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsUnrestrictedCredentialNetworkingResponseTypeEnumUnrestricted,
+	)
+}
 
 func (value *BetaManagedAgentsUnrestrictedCredentialNetworkingResponseTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

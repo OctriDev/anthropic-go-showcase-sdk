@@ -94,7 +94,6 @@ func NewBetaAdvisorMessageIterationUsage(
 	return ConstructModel(fields)
 }
 
-// BetaAdvisorToolResultErrorCode Typed representation of the `BetaAdvisorToolResultErrorCode` API schema.
 type BetaAdvisorToolResultErrorCode string
 
 const (
@@ -107,9 +106,7 @@ const (
 	BetaAdvisorToolResultErrorCodeModelNotFound         BetaAdvisorToolResultErrorCode = "model_not_found"
 )
 
-// BetaAdvisorTool20260301 Typed representation of the `BetaAdvisorTool_20260301` API schema.
 type BetaAdvisorTool20260301 struct {
-	// AllowedCallers Optional array value serialized in the `allowed_callers` wire field.
 	AllowedCallers []BetaAllowedCaller `json:"allowed_callers,omitempty"`
 	// CacheControl Create a cache control breakpoint at this content block.
 	CacheControl *BetaCacheControlEphemeral `json:"cache_control,omitempty"`
@@ -137,9 +134,8 @@ type BetaAdvisorTool20260301 struct {
 	// This is how the tool will be called by the model and in `tool_use` blocks.
 	Name string `json:"name"`
 	// Strict When true, guarantees schema validation on tool names and inputs
-	Strict *bool `json:"strict,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Strict *bool  `json:"strict,omitempty"`
+	Type   string `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }

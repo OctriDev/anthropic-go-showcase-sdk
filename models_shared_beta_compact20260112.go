@@ -13,8 +13,7 @@ type BetaCompact20260112 struct {
 	PauseAfterCompaction *bool `json:"pause_after_compaction,omitempty"`
 	// Trigger When to trigger compaction. Defaults to 150000 input tokens.
 	Trigger *BetaInputTokensTrigger `json:"trigger,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type    string                  `json:"type"`
 	// NullFields names the fields to send as null, such as "Instructions".
 	NullFields []string `json:"-"`
 }

@@ -12,7 +12,6 @@ import "encoding/json"
 // the holding dream when the server can identify it (rarely omitted); poll it to a terminal state
 // or cancel it, then retry. Carried with `x-should-retry: false`.
 type BetaTargetStoreHeldError struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 	// Message Human-readable description of the conflict, naming the dream that holds the target store when the server can identify it.
 	Message *string `json:"message,omitempty"`

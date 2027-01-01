@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsDeploymentUserMessageEvent A user message sent to the session.
 type BetaManagedAgentsDeploymentUserMessageEvent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsDeploymentUserMessageEventTypeEnum `json:"type"`
 	// Content Array of content blocks for the user message.
 	Content []BetaManagedAgentsUserContentBlock `json:"content"`
@@ -48,12 +47,18 @@ func NewBetaManagedAgentsDeploymentUserMessageEvent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsDeploymentUserMessageEventTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsDeploymentUserMessageEventTypeEnum string
 
 const (
 	BetaManagedAgentsDeploymentUserMessageEventTypeEnumUserMessage BetaManagedAgentsDeploymentUserMessageEventTypeEnum = "user.message"
 )
+
+func (value BetaManagedAgentsDeploymentUserMessageEventTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsDeploymentUserMessageEventTypeEnumUserMessage,
+	)
+}
 
 func (value *BetaManagedAgentsDeploymentUserMessageEventTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

@@ -10,12 +10,9 @@ import (
 
 // BetaManagedAgentsAnthropicSkill A resolved Anthropic-managed skill.
 type BetaManagedAgentsAnthropicSkill struct {
-	// Type Required enumerated value serialized in the `type` wire field.
-	Type BetaManagedAgentsAnthropicSkillTypeEnum `json:"type"`
-	// SkillId Required `string` value serialized in the `skill_id` wire field.
-	SkillId string `json:"skill_id"`
-	// Version Required `string` value serialized in the `version` wire field.
-	Version string `json:"version"`
+	Type    BetaManagedAgentsAnthropicSkillTypeEnum `json:"type"`
+	SkillId string                                  `json:"skill_id"`
+	Version string                                  `json:"version"`
 }
 
 func (value *BetaManagedAgentsAnthropicSkill) UnmarshalJSON(data []byte) error {
@@ -50,12 +47,18 @@ func NewBetaManagedAgentsAnthropicSkill(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsAnthropicSkillTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsAnthropicSkillTypeEnum string
 
 const (
 	BetaManagedAgentsAnthropicSkillTypeEnumAnthropic BetaManagedAgentsAnthropicSkillTypeEnum = "anthropic"
 )
+
+func (value BetaManagedAgentsAnthropicSkillTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsAnthropicSkillTypeEnumAnthropic,
+	)
+}
 
 func (value *BetaManagedAgentsAnthropicSkillTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

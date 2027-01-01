@@ -5,12 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// ResponseBashCodeExecutionOutputBlock Typed representation of the `ResponseBashCodeExecutionOutputBlock` API schema.
 type ResponseBashCodeExecutionOutputBlock struct {
-	// FileId Required `string` value serialized in the `file_id` wire field.
 	FileId string `json:"file_id"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type   string `json:"type"`
 }
 
 func (value *ResponseBashCodeExecutionOutputBlock) UnmarshalJSON(data []byte) error {
@@ -42,18 +39,12 @@ func NewResponseBashCodeExecutionOutputBlock(
 	return ConstructModel(fields)
 }
 
-// ResponseBashCodeExecutionResultBlock Typed representation of the `ResponseBashCodeExecutionResultBlock` API schema.
 type ResponseBashCodeExecutionResultBlock struct {
-	// Content Required array value serialized in the `content` wire field.
-	Content []ResponseBashCodeExecutionOutputBlock `json:"content"`
-	// ReturnCode Required `integer` value serialized in the `return_code` wire field.
-	ReturnCode int64 `json:"return_code"`
-	// Stderr Required `string` value serialized in the `stderr` wire field.
-	Stderr string `json:"stderr"`
-	// Stdout Required `string` value serialized in the `stdout` wire field.
-	Stdout string `json:"stdout"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Content    []ResponseBashCodeExecutionOutputBlock `json:"content"`
+	ReturnCode int64                                  `json:"return_code"`
+	Stderr     string                                 `json:"stderr"`
+	Stdout     string                                 `json:"stdout"`
+	Type       string                                 `json:"type"`
 }
 
 func (value *ResponseBashCodeExecutionResultBlock) UnmarshalJSON(data []byte) error {
@@ -85,14 +76,10 @@ func NewResponseBashCodeExecutionResultBlock(
 	return ConstructModel(fields)
 }
 
-// ResponseBashCodeExecutionToolResultBlock Typed representation of the `ResponseBashCodeExecutionToolResultBlock` API schema.
 type ResponseBashCodeExecutionToolResultBlock struct {
-	// Content Required API value serialized in the `content` wire field.
-	Content ResponseBashCodeExecutionToolResultBlockContent `json:"content"`
-	// ToolUseId Required `string` value serialized in the `tool_use_id` wire field.
-	ToolUseId string `json:"tool_use_id"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Content   ResponseBashCodeExecutionToolResultBlockContent `json:"content"`
+	ToolUseId string                                          `json:"tool_use_id"`
+	Type      string                                          `json:"type"`
 }
 
 func (value *ResponseBashCodeExecutionToolResultBlock) UnmarshalJSON(data []byte) error {
@@ -127,12 +114,9 @@ func NewResponseBashCodeExecutionToolResultBlock(
 	return ConstructModel(fields)
 }
 
-// ResponseBashCodeExecutionToolResultError Typed representation of the `ResponseBashCodeExecutionToolResultError` API schema.
 type ResponseBashCodeExecutionToolResultError struct {
-	// ErrorCode Required enumerated value serialized in the `error_code` wire field.
 	ErrorCode BashCodeExecutionToolResultErrorCode `json:"error_code"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type      string                               `json:"type"`
 }
 
 func (value *ResponseBashCodeExecutionToolResultError) UnmarshalJSON(data []byte) error {
@@ -164,7 +148,6 @@ func NewResponseBashCodeExecutionToolResultError(
 	return ConstructModel(fields)
 }
 
-// ResponseBashCodeExecutionToolResultBlockContent represents a union type.
 type ResponseBashCodeExecutionToolResultBlockContent struct {
 	ResponseBashCodeExecutionToolResultError *ResponseBashCodeExecutionToolResultError
 	ResponseBashCodeExecutionResultBlock     *ResponseBashCodeExecutionResultBlock
@@ -175,7 +158,6 @@ type ResponseBashCodeExecutionToolResultBlockContent struct {
 
 func (u *ResponseBashCodeExecutionToolResultBlockContent) UnmarshalJSON(data []byte) error {
 	*u = ResponseBashCodeExecutionToolResultBlockContent{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -197,33 +179,18 @@ func (u *ResponseBashCodeExecutionToolResultBlockContent) UnmarshalJSON(data []b
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[ResponseBashCodeExecutionToolResultError](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.ResponseBashCodeExecutionToolResultError = member
-			return nil
-		}
-		if member, err := decodeMember[ResponseBashCodeExecutionResultBlock](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.ResponseBashCodeExecutionResultBlock = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(ResponseBashCodeExecutionToolResultError); closest.offer(member) {
+		*u = ResponseBashCodeExecutionToolResultBlockContent{ResponseBashCodeExecutionToolResultError: member}
 	}
-	if member, err := decodeMember[ResponseBashCodeExecutionToolResultError](data); err == nil && hasContent(member) {
-		u.ResponseBashCodeExecutionToolResultError = member
+	if member := new(ResponseBashCodeExecutionResultBlock); closest.offer(member) {
+		*u = ResponseBashCodeExecutionToolResultBlockContent{ResponseBashCodeExecutionResultBlock: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[ResponseBashCodeExecutionResultBlock](data); err == nil && hasContent(member) {
-		u.ResponseBashCodeExecutionResultBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsEnvironmentNotFoundRunError The deployment's environment no longer exists.
 type BetaManagedAgentsEnvironmentNotFoundRunError struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsEnvironmentNotFoundRunErrorTypeEnum `json:"type"`
 	// Message Human-readable error description.
 	Message string `json:"message"`
@@ -48,12 +47,18 @@ func NewBetaManagedAgentsEnvironmentNotFoundRunError(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsEnvironmentNotFoundRunErrorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsEnvironmentNotFoundRunErrorTypeEnum string
 
 const (
 	BetaManagedAgentsEnvironmentNotFoundRunErrorTypeEnumEnvironmentNotFoundError BetaManagedAgentsEnvironmentNotFoundRunErrorTypeEnum = "environment_not_found_error"
 )
+
+func (value BetaManagedAgentsEnvironmentNotFoundRunErrorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsEnvironmentNotFoundRunErrorTypeEnumEnvironmentNotFoundError,
+	)
+}
 
 func (value *BetaManagedAgentsEnvironmentNotFoundRunErrorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

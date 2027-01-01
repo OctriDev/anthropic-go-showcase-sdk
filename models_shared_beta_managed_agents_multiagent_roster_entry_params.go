@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsMultiagentRosterEntryParams represents a union type.
 type BetaManagedAgentsMultiagentRosterEntryParams struct {
 	String                                *string
 	BetaManagedAgentsAgentParams          *BetaManagedAgentsAgentParams
@@ -22,7 +21,6 @@ func (u *BetaManagedAgentsMultiagentRosterEntryParams) UnmarshalJSON(data []byte
 		u.Unknown = json.RawMessage("null")
 		return nil
 	}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -49,43 +47,21 @@ func (u *BetaManagedAgentsMultiagentRosterEntryParams) UnmarshalJSON(data []byte
 		u.String = member
 		return nil
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaManagedAgentsAgentParams](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsAgentParams = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsMultiagentSelfParams](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsMultiagentSelfParams = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsAdvisorParams](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsAdvisorParams = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaManagedAgentsAgentParams); closest.offer(member) {
+		*u = BetaManagedAgentsMultiagentRosterEntryParams{BetaManagedAgentsAgentParams: member}
 	}
-	if member, err := decodeMember[BetaManagedAgentsAgentParams](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsAgentParams = member
+	if member := new(BetaManagedAgentsMultiagentSelfParams); closest.offer(member) {
+		*u = BetaManagedAgentsMultiagentRosterEntryParams{BetaManagedAgentsMultiagentSelfParams: member}
+	}
+	if member := new(BetaManagedAgentsAdvisorParams); closest.offer(member) {
+		*u = BetaManagedAgentsMultiagentRosterEntryParams{BetaManagedAgentsAdvisorParams: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaManagedAgentsMultiagentSelfParams](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsMultiagentSelfParams = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsAdvisorParams](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsAdvisorParams = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

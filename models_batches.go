@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaDeleteMessageBatchResponse Typed representation of the `BetaDeleteMessageBatchResponse` API schema.
 type BetaDeleteMessageBatchResponse struct {
 	// Id ID of the Message Batch.
 	Id string `json:"id"`
@@ -62,7 +61,6 @@ func (value *BetaDeleteMessageBatchResponse) bindResource(state *resourceState) 
 	value.resource = state
 }
 
-// CreateMessageBatchParams Typed representation of the `CreateMessageBatchParams` API schema.
 type CreateMessageBatchParams struct {
 	// Requests List of requests for prompt completion. Each is an individual request to create a Message.
 	Requests []MessageBatchIndividualRequestParams `json:"requests"`
@@ -102,7 +100,6 @@ func NewCreateMessageBatchParams(fields CreateMessageBatchParams) (*CreateMessag
 	return ConstructModel(fields)
 }
 
-// DeleteMessageBatchResponse Typed representation of the `DeleteMessageBatchResponse` API schema.
 type DeleteMessageBatchResponse struct {
 	// Id ID of the Message Batch.
 	Id string `json:"id"`
@@ -159,9 +156,7 @@ func (value *DeleteMessageBatchResponse) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// ListResponseMessageBatch Typed representation of the `ListResponse_MessageBatch_` API schema.
 type ListResponseMessageBatch struct {
-	// Data Required array value serialized in the `data` wire field.
 	Data []MessageBatch `json:"data"`
 	// FirstId First ID in the `data` list. Can be used as the `before_id` for the previous page.
 	FirstId *string `json:"first_id"`
@@ -218,7 +213,6 @@ func (value *ListResponseMessageBatch) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// MessageBatchIndividualRequestParams Typed representation of the `MessageBatchIndividualRequestParams` API schema.
 type MessageBatchIndividualRequestParams struct {
 	// CustomId Developer-provided ID created for each request in a Message Batch. Useful for matching results to requests, as results may be given out of request order.
 	//

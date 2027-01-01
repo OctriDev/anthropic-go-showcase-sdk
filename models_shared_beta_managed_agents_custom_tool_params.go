@@ -13,7 +13,6 @@ import (
 // session goes idle, waiting for the client to provide the result via a `user.custom_tool_result`
 // event.
 type BetaManagedAgentsCustomToolParams struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsCustomToolParamsTypeEnum `json:"type"`
 	// Name Unique name for the tool. 1-128 characters; letters, digits, underscores, and hyphens.
 	Name string `json:"name"`
@@ -61,12 +60,18 @@ func NewBetaManagedAgentsCustomToolParams(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsCustomToolParamsTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsCustomToolParamsTypeEnum string
 
 const (
 	BetaManagedAgentsCustomToolParamsTypeEnumCustom BetaManagedAgentsCustomToolParamsTypeEnum = "custom"
 )
+
+func (value BetaManagedAgentsCustomToolParamsTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsCustomToolParamsTypeEnumCustom,
+	)
+}
 
 func (value *BetaManagedAgentsCustomToolParamsTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

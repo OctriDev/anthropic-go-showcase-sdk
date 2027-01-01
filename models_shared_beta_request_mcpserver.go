@@ -5,12 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// BetaRequestMCPServerToolConfiguration Typed representation of the `BetaRequestMCPServerToolConfiguration` API schema.
 type BetaRequestMCPServerToolConfiguration struct {
-	// AllowedTools Optional array value serialized in the `allowed_tools` wire field.
 	AllowedTools []string `json:"allowed_tools,omitempty"`
-	// Enabled Optional `boolean` value serialized in the `enabled` wire field.
-	Enabled *bool `json:"enabled,omitempty"`
+	Enabled      *bool    `json:"enabled,omitempty"`
 	// NullFields names the fields to send as null, such as "AllowedTools".
 	NullFields []string `json:"-"`
 }
@@ -33,18 +30,12 @@ func NewBetaRequestMCPServerToolConfiguration(
 	return ConstructModel(fields)
 }
 
-// BetaRequestMCPServerURLDefinition Typed representation of the `BetaRequestMCPServerURLDefinition` API schema.
 type BetaRequestMCPServerURLDefinition struct {
-	// AuthorizationToken Optional `string` value serialized in the `authorization_token` wire field.
-	AuthorizationToken *string `json:"authorization_token,omitempty"`
-	// Name Required `string` value serialized in the `name` wire field.
-	Name string `json:"name"`
-	// ToolConfiguration Optional API value serialized in the `tool_configuration` wire field.
-	ToolConfiguration *BetaRequestMCPServerToolConfiguration `json:"tool_configuration,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
-	// Url Required `string` value serialized in the `url` wire field.
-	Url string `json:"url"`
+	AuthorizationToken *string                                `json:"authorization_token,omitempty"`
+	Name               string                                 `json:"name"`
+	ToolConfiguration  *BetaRequestMCPServerToolConfiguration `json:"tool_configuration,omitempty"`
+	Type               string                                 `json:"type"`
+	Url                string                                 `json:"url"`
 	// NullFields names the fields to send as null, such as "AuthorizationToken".
 	NullFields []string `json:"-"`
 }

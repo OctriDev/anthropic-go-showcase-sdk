@@ -5,12 +5,10 @@ package sdk
 
 import "encoding/json"
 
-// BetaJsonOutputFormat Typed representation of the `BetaJsonOutputFormat` API schema.
 type BetaJsonOutputFormat struct {
 	// Schema The JSON schema of the format
 	Schema map[string]any `json:"schema"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type   string         `json:"type"`
 }
 
 func (value *BetaJsonOutputFormat) UnmarshalJSON(data []byte) error {
@@ -40,6 +38,5 @@ func NewBetaJsonOutputFormat(fields BetaJsonOutputFormat) (*BetaJsonOutputFormat
 	return ConstructModel(fields)
 }
 
-// BetaJsonValue Typed representation of the `BetaJsonValue` API schema.
 type BetaJsonValue struct {
 }

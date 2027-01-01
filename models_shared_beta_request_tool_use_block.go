@@ -5,22 +5,16 @@ package sdk
 
 import "encoding/json"
 
-// BetaRequestToolUseBlock Typed representation of the `BetaRequestToolUseBlock` API schema.
 type BetaRequestToolUseBlock struct {
 	// CacheControl Create a cache control breakpoint at this content block.
-	CacheControl *BetaCacheControlEphemeral `json:"cache_control,omitempty"`
-	// Caller Optional API value serialized in the `caller` wire field.
-	Caller *BetaRequestToolUseBlockCaller `json:"caller,omitempty"`
-	// Id Required `string` value serialized in the `id` wire field.
-	Id string `json:"id"`
-	// Input Required object value serialized in the `input` wire field.
-	Input map[string]any `json:"input"`
-	// Name Required `string` value serialized in the `name` wire field.
-	Name string `json:"name"`
+	CacheControl *BetaCacheControlEphemeral     `json:"cache_control,omitempty"`
+	Caller       *BetaRequestToolUseBlockCaller `json:"caller,omitempty"`
+	Id           string                         `json:"id"`
+	Input        map[string]any                 `json:"input"`
+	Name         string                         `json:"name"`
 	// ToolsetName For a toolset member tool_use, the toolset family this member belongs to.
 	ToolsetName *string `json:"toolset_name,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type        string  `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }

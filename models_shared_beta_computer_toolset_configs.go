@@ -10,40 +10,23 @@ package sdk
 // absent. Unknown keys are rejected: the field set is this toolset
 // version's complete member set.
 type BetaComputerToolsetConfigs struct {
-	// CursorPosition Optional API value serialized in the `cursor_position` wire field.
 	CursorPosition *BetaComputerCursorPositionConfig `json:"cursor_position,omitempty"`
-	// DoubleClick Optional API value serialized in the `double_click` wire field.
-	DoubleClick *BetaComputerDoubleClickConfig `json:"double_click,omitempty"`
-	// HoldKey Optional API value serialized in the `hold_key` wire field.
-	HoldKey *BetaComputerHoldKeyConfig `json:"hold_key,omitempty"`
-	// Key Optional API value serialized in the `key` wire field.
-	Key *BetaComputerKeyConfig `json:"key,omitempty"`
-	// LeftClick Optional API value serialized in the `left_click` wire field.
-	LeftClick *BetaComputerLeftClickConfig `json:"left_click,omitempty"`
-	// LeftClickDrag Optional API value serialized in the `left_click_drag` wire field.
-	LeftClickDrag *BetaComputerLeftClickDragConfig `json:"left_click_drag,omitempty"`
-	// LeftMouseDown Optional API value serialized in the `left_mouse_down` wire field.
-	LeftMouseDown *BetaComputerLeftMouseDownConfig `json:"left_mouse_down,omitempty"`
-	// LeftMouseUp Optional API value serialized in the `left_mouse_up` wire field.
-	LeftMouseUp *BetaComputerLeftMouseUpConfig `json:"left_mouse_up,omitempty"`
-	// MiddleClick Optional API value serialized in the `middle_click` wire field.
-	MiddleClick *BetaComputerMiddleClickConfig `json:"middle_click,omitempty"`
-	// MouseMove Optional API value serialized in the `mouse_move` wire field.
-	MouseMove *BetaComputerMouseMoveConfig `json:"mouse_move,omitempty"`
-	// RightClick Optional API value serialized in the `right_click` wire field.
-	RightClick *BetaComputerRightClickConfig `json:"right_click,omitempty"`
-	// Screenshot Optional API value serialized in the `screenshot` wire field.
-	Screenshot *BetaComputerScreenshotConfig `json:"screenshot,omitempty"`
-	// Scroll Optional API value serialized in the `scroll` wire field.
-	Scroll *BetaComputerScrollConfig `json:"scroll,omitempty"`
-	// TripleClick Optional API value serialized in the `triple_click` wire field.
-	TripleClick *BetaComputerTripleClickConfig `json:"triple_click,omitempty"`
-	// Type Optional API value serialized in the `type` wire field.
-	Type *BetaComputerTypeConfig `json:"type,omitempty"`
-	// Wait Optional API value serialized in the `wait` wire field.
-	Wait *BetaComputerWaitConfig `json:"wait,omitempty"`
-	// Zoom Optional API value serialized in the `zoom` wire field.
-	Zoom *BetaComputerZoomConfig `json:"zoom,omitempty"`
+	DoubleClick    *BetaComputerDoubleClickConfig    `json:"double_click,omitempty"`
+	HoldKey        *BetaComputerHoldKeyConfig        `json:"hold_key,omitempty"`
+	Key            *BetaComputerKeyConfig            `json:"key,omitempty"`
+	LeftClick      *BetaComputerLeftClickConfig      `json:"left_click,omitempty"`
+	LeftClickDrag  *BetaComputerLeftClickDragConfig  `json:"left_click_drag,omitempty"`
+	LeftMouseDown  *BetaComputerLeftMouseDownConfig  `json:"left_mouse_down,omitempty"`
+	LeftMouseUp    *BetaComputerLeftMouseUpConfig    `json:"left_mouse_up,omitempty"`
+	MiddleClick    *BetaComputerMiddleClickConfig    `json:"middle_click,omitempty"`
+	MouseMove      *BetaComputerMouseMoveConfig      `json:"mouse_move,omitempty"`
+	RightClick     *BetaComputerRightClickConfig     `json:"right_click,omitempty"`
+	Screenshot     *BetaComputerScreenshotConfig     `json:"screenshot,omitempty"`
+	Scroll         *BetaComputerScrollConfig         `json:"scroll,omitempty"`
+	TripleClick    *BetaComputerTripleClickConfig    `json:"triple_click,omitempty"`
+	Type           *BetaComputerTypeConfig           `json:"type,omitempty"`
+	Wait           *BetaComputerWaitConfig           `json:"wait,omitempty"`
+	Zoom           *BetaComputerZoomConfig           `json:"zoom,omitempty"`
 	// NullFields names the fields to send as null, such as "CursorPosition".
 	NullFields []string `json:"-"`
 }

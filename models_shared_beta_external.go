@@ -16,8 +16,7 @@ type BetaExternalKey struct {
 	// deleted ones. Only an attached config is used by the encryption path; an `unattached` config is
 	// inert and can be deleted.
 	Attachment BetaExternalKeyAttachment `json:"attachment"`
-	// CreatedAt Required `date-time`-formatted value serialized in the `created_at` wire field.
-	CreatedAt string `json:"created_at"`
+	CreatedAt  string                    `json:"created_at"`
 	// DisplayName Human-friendly display name. Null if none was set.
 	DisplayName *string `json:"display_name"`
 	// Geo Data residency geo. Selects which regional validator handles this key's encrypt/decrypt roundtrips.
@@ -26,10 +25,8 @@ type BetaExternalKey struct {
 	Id string `json:"id"`
 	// ProviderConfig KMS provider identity and auth coordinates.
 	ProviderConfig BetaExternalKeyProviderConfig `json:"provider_config"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
-	// UpdatedAt Required `date-time`-formatted value serialized in the `updated_at` wire field.
-	UpdatedAt string `json:"updated_at"`
+	Type           string                        `json:"type"`
+	UpdatedAt      string                        `json:"updated_at"`
 
 	resource *resourceState
 }
@@ -91,7 +88,6 @@ func (value *BetaExternalKey) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// BetaExternalKeyAttachment represents a union type.
 type BetaExternalKeyAttachment struct {
 	BetaAttachedAttachment   *BetaAttachedAttachment
 	BetaUnattachedAttachment *BetaUnattachedAttachment
@@ -102,7 +98,6 @@ type BetaExternalKeyAttachment struct {
 
 func (u *BetaExternalKeyAttachment) UnmarshalJSON(data []byte) error {
 	*u = BetaExternalKeyAttachment{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -124,31 +119,18 @@ func (u *BetaExternalKeyAttachment) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaAttachedAttachment](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaAttachedAttachment = member
-			return nil
-		}
-		if member, err := decodeMember[BetaUnattachedAttachment](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaUnattachedAttachment = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaAttachedAttachment); closest.offer(member) {
+		*u = BetaExternalKeyAttachment{BetaAttachedAttachment: member}
 	}
-	if member, err := decodeMember[BetaAttachedAttachment](data); err == nil && hasContent(member) {
-		u.BetaAttachedAttachment = member
+	if member := new(BetaUnattachedAttachment); closest.offer(member) {
+		*u = BetaExternalKeyAttachment{BetaUnattachedAttachment: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaUnattachedAttachment](data); err == nil && hasContent(member) {
-		u.BetaUnattachedAttachment = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil
@@ -181,7 +163,6 @@ func UnmarshalBetaExternalKeyAttachment(v any) BetaExternalKeyAttachment {
 	return result
 }
 
-// BetaExternalKeyProviderConfig represents a union type.
 type BetaExternalKeyProviderConfig struct {
 	BetaAwsExternalKeyConfig   *BetaAwsExternalKeyConfig
 	BetaGcpExternalKeyConfig   *BetaGcpExternalKeyConfig
@@ -193,7 +174,6 @@ type BetaExternalKeyProviderConfig struct {
 
 func (u *BetaExternalKeyProviderConfig) UnmarshalJSON(data []byte) error {
 	*u = BetaExternalKeyProviderConfig{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -219,41 +199,21 @@ func (u *BetaExternalKeyProviderConfig) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaAwsExternalKeyConfig](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaAwsExternalKeyConfig = member
-			return nil
-		}
-		if member, err := decodeMember[BetaGcpExternalKeyConfig](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaGcpExternalKeyConfig = member
-			return nil
-		}
-		if member, err := decodeMember[BetaAzureExternalKeyConfig](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaAzureExternalKeyConfig = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaAwsExternalKeyConfig); closest.offer(member) {
+		*u = BetaExternalKeyProviderConfig{BetaAwsExternalKeyConfig: member}
 	}
-	if member, err := decodeMember[BetaAwsExternalKeyConfig](data); err == nil && hasContent(member) {
-		u.BetaAwsExternalKeyConfig = member
+	if member := new(BetaGcpExternalKeyConfig); closest.offer(member) {
+		*u = BetaExternalKeyProviderConfig{BetaGcpExternalKeyConfig: member}
+	}
+	if member := new(BetaAzureExternalKeyConfig); closest.offer(member) {
+		*u = BetaExternalKeyProviderConfig{BetaAzureExternalKeyConfig: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaGcpExternalKeyConfig](data); err == nil && hasContent(member) {
-		u.BetaGcpExternalKeyConfig = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaAzureExternalKeyConfig](data); err == nil && hasContent(member) {
-		u.BetaAzureExternalKeyConfig = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

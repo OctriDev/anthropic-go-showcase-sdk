@@ -84,9 +84,7 @@ func (value *BetaListTunnelsResponse) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// BetaTunnelListResponse Typed representation of the `BetaTunnelListResponse` API schema.
 type BetaTunnelListResponse struct {
-	// Data Required array value serialized in the `data` wire field.
 	Data []BetaOrganizationTunnel `json:"data"`
 	// NextPage Opaque cursor for the next page, or `null` if there are no more results.
 	NextPage *string `json:"next_page"`

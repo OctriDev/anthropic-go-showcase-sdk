@@ -5,12 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// BetaNotFoundError Typed representation of the `BetaNotFoundError` API schema.
 type BetaNotFoundError struct {
-	// Message Required `string` value serialized in the `message` wire field.
 	Message string `json:"message"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type    string `json:"type"`
 }
 
 func (value *BetaNotFoundError) UnmarshalJSON(data []byte) error {

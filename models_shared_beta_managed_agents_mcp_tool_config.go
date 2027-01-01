@@ -7,10 +7,8 @@ import "encoding/json"
 
 // BetaManagedAgentsMCPToolConfig Resolved configuration for a specific MCP tool.
 type BetaManagedAgentsMCPToolConfig struct {
-	// Name Required `string` value serialized in the `name` wire field.
-	Name string `json:"name"`
-	// Enabled Required `boolean` value serialized in the `enabled` wire field.
-	Enabled bool `json:"enabled"`
+	Name    string `json:"name"`
+	Enabled bool   `json:"enabled"`
 	// PermissionPolicy Permission policy for tool execution.
 	PermissionPolicy BetaManagedAgentsPermissionPolicy `json:"permission_policy"`
 }

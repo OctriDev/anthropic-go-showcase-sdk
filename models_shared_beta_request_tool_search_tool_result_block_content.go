@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaRequestToolSearchToolResultBlockContent represents a union type.
 type BetaRequestToolSearchToolResultBlockContent struct {
 	BetaRequestToolSearchToolResultError       *BetaRequestToolSearchToolResultError
 	BetaRequestToolSearchToolSearchResultBlock *BetaRequestToolSearchToolSearchResultBlock
@@ -16,7 +15,6 @@ type BetaRequestToolSearchToolResultBlockContent struct {
 
 func (u *BetaRequestToolSearchToolResultBlockContent) UnmarshalJSON(data []byte) error {
 	*u = BetaRequestToolSearchToolResultBlockContent{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -38,33 +36,18 @@ func (u *BetaRequestToolSearchToolResultBlockContent) UnmarshalJSON(data []byte)
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaRequestToolSearchToolResultError](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaRequestToolSearchToolResultError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaRequestToolSearchToolSearchResultBlock](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaRequestToolSearchToolSearchResultBlock = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaRequestToolSearchToolResultError); closest.offer(member) {
+		*u = BetaRequestToolSearchToolResultBlockContent{BetaRequestToolSearchToolResultError: member}
 	}
-	if member, err := decodeMember[BetaRequestToolSearchToolResultError](data); err == nil && hasContent(member) {
-		u.BetaRequestToolSearchToolResultError = member
+	if member := new(BetaRequestToolSearchToolSearchResultBlock); closest.offer(member) {
+		*u = BetaRequestToolSearchToolResultBlockContent{BetaRequestToolSearchToolSearchResultBlock: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaRequestToolSearchToolSearchResultBlock](data); err == nil && hasContent(member) {
-		u.BetaRequestToolSearchToolSearchResultBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

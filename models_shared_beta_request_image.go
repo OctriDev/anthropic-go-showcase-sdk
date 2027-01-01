@@ -5,19 +5,16 @@ package sdk
 
 import "encoding/json"
 
-// BetaRequestImageBlock Typed representation of the `BetaRequestImageBlock` API schema.
 type BetaRequestImageBlock struct {
 	// CacheControl Create a cache control breakpoint at this content block.
-	CacheControl *BetaCacheControlEphemeral `json:"cache_control,omitempty"`
-	// Source Required API value serialized in the `source` wire field.
-	Source BetaRequestImageBlockSource `json:"source"`
+	CacheControl *BetaCacheControlEphemeral  `json:"cache_control,omitempty"`
+	Source       BetaRequestImageBlockSource `json:"source"`
 	// Transformations Configures the transformations the server applies to this image before the model
 	// observes it. Each key names a condition the server transforms images for; its value selects the
 	// transformation applied. Omitted keys keep their default behavior, and an empty object is
 	// equivalent to omitting the field.
 	Transformations *BetaRequestImageTransformations `json:"transformations,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type            string                           `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }
@@ -92,7 +89,6 @@ const (
 	BetaRequestImageTransformationsOversizedImageEnumError    BetaRequestImageTransformationsOversizedImageEnum = "error"
 )
 
-// BetaRequestImageBlockSource represents a union type.
 type BetaRequestImageBlockSource struct {
 	BetaBase64ImageSource *BetaBase64ImageSource
 	BetaURLImageSource    *BetaURLImageSource
@@ -104,7 +100,6 @@ type BetaRequestImageBlockSource struct {
 
 func (u *BetaRequestImageBlockSource) UnmarshalJSON(data []byte) error {
 	*u = BetaRequestImageBlockSource{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -130,41 +125,21 @@ func (u *BetaRequestImageBlockSource) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaBase64ImageSource](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaBase64ImageSource = member
-			return nil
-		}
-		if member, err := decodeMember[BetaURLImageSource](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaURLImageSource = member
-			return nil
-		}
-		if member, err := decodeMember[BetaFileImageSource](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaFileImageSource = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaBase64ImageSource); closest.offer(member) {
+		*u = BetaRequestImageBlockSource{BetaBase64ImageSource: member}
 	}
-	if member, err := decodeMember[BetaBase64ImageSource](data); err == nil && hasContent(member) {
-		u.BetaBase64ImageSource = member
+	if member := new(BetaURLImageSource); closest.offer(member) {
+		*u = BetaRequestImageBlockSource{BetaURLImageSource: member}
+	}
+	if member := new(BetaFileImageSource); closest.offer(member) {
+		*u = BetaRequestImageBlockSource{BetaFileImageSource: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaURLImageSource](data); err == nil && hasContent(member) {
-		u.BetaURLImageSource = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaFileImageSource](data); err == nil && hasContent(member) {
-		u.BetaFileImageSource = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

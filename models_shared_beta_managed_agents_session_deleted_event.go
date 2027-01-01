@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsSessionDeletedEvent Emitted when a session has been deleted. Terminates any active event stream — no further events will be emitted for this session.
 type BetaManagedAgentsSessionDeletedEvent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSessionDeletedEventTypeEnum `json:"type"`
 	// Id Unique identifier for this event.
 	Id string `json:"id"`
@@ -50,12 +49,18 @@ func NewBetaManagedAgentsSessionDeletedEvent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSessionDeletedEventTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSessionDeletedEventTypeEnum string
 
 const (
 	BetaManagedAgentsSessionDeletedEventTypeEnumSessionDeleted BetaManagedAgentsSessionDeletedEventTypeEnum = "session.deleted"
 )
+
+func (value BetaManagedAgentsSessionDeletedEventTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSessionDeletedEventTypeEnumSessionDeleted,
+	)
+}
 
 func (value *BetaManagedAgentsSessionDeletedEventTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

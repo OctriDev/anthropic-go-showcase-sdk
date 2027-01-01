@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonError The deployment configures resources, but its environment is self-hosted and cannot mount them.
 type BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonError struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonErrorTypeEnum `json:"type"`
 }
 
@@ -52,12 +51,18 @@ func NewBetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonErr
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonErrorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonErrorTypeEnum string
 
 const (
 	BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonErrorTypeEnumSelfHostedResourcesUnsupportedError BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonErrorTypeEnum = "self_hosted_resources_unsupported_error"
 )
+
+func (value BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonErrorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonErrorTypeEnumSelfHostedResourcesUnsupportedError,
+	)
+}
 
 func (value *BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonErrorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

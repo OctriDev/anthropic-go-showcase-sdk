@@ -5,14 +5,10 @@ package sdk
 
 import "encoding/json"
 
-// ContentBlockStartEvent Typed representation of the `ContentBlockStartEvent` API schema.
 type ContentBlockStartEvent struct {
-	// ContentBlock Required API value serialized in the `content_block` wire field.
 	ContentBlock ContentBlockStartEventContentBlock `json:"content_block"`
-	// Index Required `integer` value serialized in the `index` wire field.
-	Index int64 `json:"index"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Index        int64                              `json:"index"`
+	Type         string                             `json:"type"`
 }
 
 func (value *ContentBlockStartEvent) UnmarshalJSON(data []byte) error {

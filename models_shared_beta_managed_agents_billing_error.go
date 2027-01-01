@@ -12,7 +12,6 @@ import (
 // out of credits or spend limit reached. Retrying with the same credentials will not succeed; the
 // caller must resolve the billing state.
 type BetaManagedAgentsBillingError struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsBillingErrorTypeEnum `json:"type"`
 	// Message Human-readable error description.
 	Message string `json:"message"`
@@ -50,12 +49,18 @@ func NewBetaManagedAgentsBillingError(fields BetaManagedAgentsBillingError) (*Be
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsBillingErrorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsBillingErrorTypeEnum string
 
 const (
 	BetaManagedAgentsBillingErrorTypeEnumBillingError BetaManagedAgentsBillingErrorTypeEnum = "billing_error"
 )
+
+func (value BetaManagedAgentsBillingErrorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsBillingErrorTypeEnumBillingError,
+	)
+}
 
 func (value *BetaManagedAgentsBillingErrorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

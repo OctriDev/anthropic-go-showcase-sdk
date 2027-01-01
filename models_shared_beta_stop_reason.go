@@ -3,7 +3,6 @@
 
 package sdk
 
-// BetaStopReason Typed representation of the `BetaStopReason` API schema.
 type BetaStopReason string
 
 const (

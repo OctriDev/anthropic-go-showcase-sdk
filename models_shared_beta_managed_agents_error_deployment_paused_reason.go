@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsErrorDeploymentPausedReason A scheduled fire recorded a failed run whose error auto-pauses the deployment.
 type BetaManagedAgentsErrorDeploymentPausedReason struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsErrorDeploymentPausedReasonTypeEnum `json:"type"`
 	// Error The failed run's error.
 	Error BetaManagedAgentsDeploymentPausedReasonError `json:"error"`
@@ -48,12 +47,18 @@ func NewBetaManagedAgentsErrorDeploymentPausedReason(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsErrorDeploymentPausedReasonTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsErrorDeploymentPausedReasonTypeEnum string
 
 const (
 	BetaManagedAgentsErrorDeploymentPausedReasonTypeEnumError BetaManagedAgentsErrorDeploymentPausedReasonTypeEnum = "error"
 )
+
+func (value BetaManagedAgentsErrorDeploymentPausedReasonTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsErrorDeploymentPausedReasonTypeEnumError,
+	)
+}
 
 func (value *BetaManagedAgentsErrorDeploymentPausedReasonTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

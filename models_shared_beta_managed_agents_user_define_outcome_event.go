@@ -11,7 +11,6 @@ import (
 // BetaManagedAgentsUserDefineOutcomeEvent Echo of a `user.define_outcome` input event. Carries the
 // server-generated `outcome_id` that subsequent `span.outcome_evaluation_*` events reference.
 type BetaManagedAgentsUserDefineOutcomeEvent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsUserDefineOutcomeEventTypeEnum `json:"type"`
 	// Id Unique identifier for this event.
 	Id string `json:"id"`
@@ -65,12 +64,18 @@ func NewBetaManagedAgentsUserDefineOutcomeEvent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsUserDefineOutcomeEventTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsUserDefineOutcomeEventTypeEnum string
 
 const (
 	BetaManagedAgentsUserDefineOutcomeEventTypeEnumUserDefineOutcome BetaManagedAgentsUserDefineOutcomeEventTypeEnum = "user.define_outcome"
 )
+
+func (value BetaManagedAgentsUserDefineOutcomeEventTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsUserDefineOutcomeEventTypeEnumUserDefineOutcome,
+	)
+}
 
 func (value *BetaManagedAgentsUserDefineOutcomeEventTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

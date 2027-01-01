@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsAgentThreadContextCompactedEvent Indicates that context compaction (summarization) occurred during the session.
 type BetaManagedAgentsAgentThreadContextCompactedEvent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsAgentThreadContextCompactedEventTypeEnum `json:"type"`
 	// Id Unique identifier for this event.
 	Id string `json:"id"`
@@ -50,12 +49,18 @@ func NewBetaManagedAgentsAgentThreadContextCompactedEvent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsAgentThreadContextCompactedEventTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsAgentThreadContextCompactedEventTypeEnum string
 
 const (
 	BetaManagedAgentsAgentThreadContextCompactedEventTypeEnumAgentThreadContextCompacted BetaManagedAgentsAgentThreadContextCompactedEventTypeEnum = "agent.thread_context_compacted"
 )
+
+func (value BetaManagedAgentsAgentThreadContextCompactedEventTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsAgentThreadContextCompactedEventTypeEnumAgentThreadContextCompacted,
+	)
+}
 
 func (value *BetaManagedAgentsAgentThreadContextCompactedEventTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

@@ -7,7 +7,6 @@ import "encoding/json"
 
 // BetaDirectCaller Tool invocation directly from the model.
 type BetaDirectCaller struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 }
 

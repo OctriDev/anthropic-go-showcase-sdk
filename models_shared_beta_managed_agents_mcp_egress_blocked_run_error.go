@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsMcpEgressBlockedRunError An MCP server host used by the deployment's agent is blocked by the environment's network policy.
 type BetaManagedAgentsMcpEgressBlockedRunError struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsMcpEgressBlockedRunErrorTypeEnum `json:"type"`
 	// Message Human-readable error description.
 	Message string `json:"message"`
@@ -48,12 +47,18 @@ func NewBetaManagedAgentsMcpEgressBlockedRunError(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsMcpEgressBlockedRunErrorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsMcpEgressBlockedRunErrorTypeEnum string
 
 const (
 	BetaManagedAgentsMcpEgressBlockedRunErrorTypeEnumMcpEgressBlockedError BetaManagedAgentsMcpEgressBlockedRunErrorTypeEnum = "mcp_egress_blocked_error"
 )
+
+func (value BetaManagedAgentsMcpEgressBlockedRunErrorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsMcpEgressBlockedRunErrorTypeEnumMcpEgressBlockedError,
+	)
+}
 
 func (value *BetaManagedAgentsMcpEgressBlockedRunErrorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

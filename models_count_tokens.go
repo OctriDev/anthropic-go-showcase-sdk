@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// CountMessageTokensParams Typed representation of the `CountMessageTokensParams` API schema.
 type CountMessageTokensParams struct {
 	// CacheControl Top-level cache control automatically applies a cache_control marker to the last cacheable block in the request.
 	CacheControl *CacheControlEphemeral `json:"cache_control,omitempty"`
@@ -199,7 +198,6 @@ func NewCountMessageTokensParams(fields CountMessageTokensParams) (*CountMessage
 	return ConstructModel(fields)
 }
 
-// CountMessageTokensResponse Typed representation of the `CountMessageTokensResponse` API schema.
 type CountMessageTokensResponse struct {
 	// InputTokens The total number of tokens across the provided list of messages, system prompt, and tools.
 	InputTokens int64 `json:"input_tokens"`
@@ -252,7 +250,6 @@ func (value *CountMessageTokensResponse) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// CountMessageTokensParamsToolsItem represents a union type.
 type CountMessageTokensParamsToolsItem struct {
 	Tool                        *Tool
 	BashTool20250124            *BashTool20250124
@@ -282,7 +279,6 @@ type CountMessageTokensParamsToolsItem struct {
 
 func (u *CountMessageTokensParamsToolsItem) UnmarshalJSON(data []byte) error {
 	*u = CountMessageTokensParamsToolsItem{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -365,221 +361,75 @@ func (u *CountMessageTokensParamsToolsItem) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[Tool](data); err == nil && keepsEveryKey(raw, *member) {
-			u.Tool = member
-			return nil
-		}
-		if member, err := decodeMember[BashTool20250124](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BashTool20250124 = member
-			return nil
-		}
-		if member, err := decodeMember[CodeExecutionTool20250522](data); err == nil && keepsEveryKey(raw, *member) {
-			u.CodeExecutionTool20250522 = member
-			return nil
-		}
-		if member, err := decodeMember[CodeExecutionTool20250825](data); err == nil && keepsEveryKey(raw, *member) {
-			u.CodeExecutionTool20250825 = member
-			return nil
-		}
-		if member, err := decodeMember[CodeExecutionTool20260120](data); err == nil && keepsEveryKey(raw, *member) {
-			u.CodeExecutionTool20260120 = member
-			return nil
-		}
-		if member, err := decodeMember[CodeExecutionTool20260521](data); err == nil && keepsEveryKey(raw, *member) {
-			u.CodeExecutionTool20260521 = member
-			return nil
-		}
-		if member, err := decodeMember[BrowserToolset20260801](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BrowserToolset20260801 = member
-			return nil
-		}
-		if member, err := decodeMember[MemoryTool20250818](data); err == nil && keepsEveryKey(raw, *member) {
-			u.MemoryTool20250818 = member
-			return nil
-		}
-		if member, err := decodeMember[ComputerToolset20260801](data); err == nil && keepsEveryKey(raw, *member) {
-			u.ComputerToolset20260801 = member
-			return nil
-		}
-		if member, err := decodeMember[TextEditor20250124](data); err == nil && keepsEveryKey(raw, *member) {
-			u.TextEditor20250124 = member
-			return nil
-		}
-		if member, err := decodeMember[TextEditor20250429](data); err == nil && keepsEveryKey(raw, *member) {
-			u.TextEditor20250429 = member
-			return nil
-		}
-		if member, err := decodeMember[TextEditor20250728](data); err == nil && keepsEveryKey(raw, *member) {
-			u.TextEditor20250728 = member
-			return nil
-		}
-		if member, err := decodeMember[WebSearchTool20250305](data); err == nil && keepsEveryKey(raw, *member) {
-			u.WebSearchTool20250305 = member
-			return nil
-		}
-		if member, err := decodeMember[WebFetchTool20250910](data); err == nil && keepsEveryKey(raw, *member) {
-			u.WebFetchTool20250910 = member
-			return nil
-		}
-		if member, err := decodeMember[WebSearchTool20260209](data); err == nil && keepsEveryKey(raw, *member) {
-			u.WebSearchTool20260209 = member
-			return nil
-		}
-		if member, err := decodeMember[WebFetchTool20260209](data); err == nil && keepsEveryKey(raw, *member) {
-			u.WebFetchTool20260209 = member
-			return nil
-		}
-		if member, err := decodeMember[WebFetchTool20260309](data); err == nil && keepsEveryKey(raw, *member) {
-			u.WebFetchTool20260309 = member
-			return nil
-		}
-		if member, err := decodeMember[WebSearchTool20260318](data); err == nil && keepsEveryKey(raw, *member) {
-			u.WebSearchTool20260318 = member
-			return nil
-		}
-		if member, err := decodeMember[WebFetchTool20260318](data); err == nil && keepsEveryKey(raw, *member) {
-			u.WebFetchTool20260318 = member
-			return nil
-		}
-		if member, err := decodeMember[ToolSearchToolBM2520251119](data); err == nil && keepsEveryKey(raw, *member) {
-			u.ToolSearchToolBM2520251119 = member
-			return nil
-		}
-		if member, err := decodeMember[ToolSearchToolRegex20251119](data); err == nil && keepsEveryKey(raw, *member) {
-			u.ToolSearchToolRegex20251119 = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(Tool); closest.offer(member) {
+		*u = CountMessageTokensParamsToolsItem{Tool: member}
 	}
-	if member, err := decodeMember[Tool](data); err == nil && hasContent(member) {
-		u.Tool = member
+	if member := new(BashTool20250124); closest.offer(member) {
+		*u = CountMessageTokensParamsToolsItem{BashTool20250124: member}
+	}
+	if member := new(CodeExecutionTool20250522); closest.offer(member) {
+		*u = CountMessageTokensParamsToolsItem{CodeExecutionTool20250522: member}
+	}
+	if member := new(CodeExecutionTool20250825); closest.offer(member) {
+		*u = CountMessageTokensParamsToolsItem{CodeExecutionTool20250825: member}
+	}
+	if member := new(CodeExecutionTool20260120); closest.offer(member) {
+		*u = CountMessageTokensParamsToolsItem{CodeExecutionTool20260120: member}
+	}
+	if member := new(CodeExecutionTool20260521); closest.offer(member) {
+		*u = CountMessageTokensParamsToolsItem{CodeExecutionTool20260521: member}
+	}
+	if member := new(BrowserToolset20260801); closest.offer(member) {
+		*u = CountMessageTokensParamsToolsItem{BrowserToolset20260801: member}
+	}
+	if member := new(MemoryTool20250818); closest.offer(member) {
+		*u = CountMessageTokensParamsToolsItem{MemoryTool20250818: member}
+	}
+	if member := new(ComputerToolset20260801); closest.offer(member) {
+		*u = CountMessageTokensParamsToolsItem{ComputerToolset20260801: member}
+	}
+	if member := new(TextEditor20250124); closest.offer(member) {
+		*u = CountMessageTokensParamsToolsItem{TextEditor20250124: member}
+	}
+	if member := new(TextEditor20250429); closest.offer(member) {
+		*u = CountMessageTokensParamsToolsItem{TextEditor20250429: member}
+	}
+	if member := new(TextEditor20250728); closest.offer(member) {
+		*u = CountMessageTokensParamsToolsItem{TextEditor20250728: member}
+	}
+	if member := new(WebSearchTool20250305); closest.offer(member) {
+		*u = CountMessageTokensParamsToolsItem{WebSearchTool20250305: member}
+	}
+	if member := new(WebFetchTool20250910); closest.offer(member) {
+		*u = CountMessageTokensParamsToolsItem{WebFetchTool20250910: member}
+	}
+	if member := new(WebSearchTool20260209); closest.offer(member) {
+		*u = CountMessageTokensParamsToolsItem{WebSearchTool20260209: member}
+	}
+	if member := new(WebFetchTool20260209); closest.offer(member) {
+		*u = CountMessageTokensParamsToolsItem{WebFetchTool20260209: member}
+	}
+	if member := new(WebFetchTool20260309); closest.offer(member) {
+		*u = CountMessageTokensParamsToolsItem{WebFetchTool20260309: member}
+	}
+	if member := new(WebSearchTool20260318); closest.offer(member) {
+		*u = CountMessageTokensParamsToolsItem{WebSearchTool20260318: member}
+	}
+	if member := new(WebFetchTool20260318); closest.offer(member) {
+		*u = CountMessageTokensParamsToolsItem{WebFetchTool20260318: member}
+	}
+	if member := new(ToolSearchToolBM2520251119); closest.offer(member) {
+		*u = CountMessageTokensParamsToolsItem{ToolSearchToolBM2520251119: member}
+	}
+	if member := new(ToolSearchToolRegex20251119); closest.offer(member) {
+		*u = CountMessageTokensParamsToolsItem{ToolSearchToolRegex20251119: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BashTool20250124](data); err == nil && hasContent(member) {
-		u.BashTool20250124 = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[CodeExecutionTool20250522](data); err == nil && hasContent(member) {
-		u.CodeExecutionTool20250522 = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[CodeExecutionTool20250825](data); err == nil && hasContent(member) {
-		u.CodeExecutionTool20250825 = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[CodeExecutionTool20260120](data); err == nil && hasContent(member) {
-		u.CodeExecutionTool20260120 = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[CodeExecutionTool20260521](data); err == nil && hasContent(member) {
-		u.CodeExecutionTool20260521 = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BrowserToolset20260801](data); err == nil && hasContent(member) {
-		u.BrowserToolset20260801 = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[MemoryTool20250818](data); err == nil && hasContent(member) {
-		u.MemoryTool20250818 = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[ComputerToolset20260801](data); err == nil && hasContent(member) {
-		u.ComputerToolset20260801 = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[TextEditor20250124](data); err == nil && hasContent(member) {
-		u.TextEditor20250124 = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[TextEditor20250429](data); err == nil && hasContent(member) {
-		u.TextEditor20250429 = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[TextEditor20250728](data); err == nil && hasContent(member) {
-		u.TextEditor20250728 = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[WebSearchTool20250305](data); err == nil && hasContent(member) {
-		u.WebSearchTool20250305 = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[WebFetchTool20250910](data); err == nil && hasContent(member) {
-		u.WebFetchTool20250910 = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[WebSearchTool20260209](data); err == nil && hasContent(member) {
-		u.WebSearchTool20260209 = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[WebFetchTool20260209](data); err == nil && hasContent(member) {
-		u.WebFetchTool20260209 = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[WebFetchTool20260309](data); err == nil && hasContent(member) {
-		u.WebFetchTool20260309 = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[WebSearchTool20260318](data); err == nil && hasContent(member) {
-		u.WebSearchTool20260318 = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[WebFetchTool20260318](data); err == nil && hasContent(member) {
-		u.WebFetchTool20260318 = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[ToolSearchToolBM2520251119](data); err == nil && hasContent(member) {
-		u.ToolSearchToolBM2520251119 = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[ToolSearchToolRegex20251119](data); err == nil && hasContent(member) {
-		u.ToolSearchToolRegex20251119 = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil
@@ -669,7 +519,6 @@ func UnmarshalCountMessageTokensParamsToolsItem(v any) CountMessageTokensParamsT
 	return result
 }
 
-// CountMessageTokensParamsSystem represents a union type.
 type CountMessageTokensParamsSystem struct {
 	String                 *string
 	ListOfRequestTextBlock *[]RequestTextBlock

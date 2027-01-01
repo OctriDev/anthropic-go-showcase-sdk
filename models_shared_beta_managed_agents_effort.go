@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsEffort represents a union type.
 type BetaManagedAgentsEffort struct {
 	BetaManagedAgentsEffortLow    *BetaManagedAgentsEffortLow
 	BetaManagedAgentsEffortMedium *BetaManagedAgentsEffortMedium
@@ -19,7 +18,6 @@ type BetaManagedAgentsEffort struct {
 
 func (u *BetaManagedAgentsEffort) UnmarshalJSON(data []byte) error {
 	*u = BetaManagedAgentsEffort{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -53,61 +51,27 @@ func (u *BetaManagedAgentsEffort) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaManagedAgentsEffortLow](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsEffortLow = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsEffortMedium](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsEffortMedium = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsEffortHigh](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsEffortHigh = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsEffortXhigh](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsEffortXhigh = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsEffortMax](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsEffortMax = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaManagedAgentsEffortLow); closest.offer(member) {
+		*u = BetaManagedAgentsEffort{BetaManagedAgentsEffortLow: member}
 	}
-	if member, err := decodeMember[BetaManagedAgentsEffortLow](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsEffortLow = member
+	if member := new(BetaManagedAgentsEffortMedium); closest.offer(member) {
+		*u = BetaManagedAgentsEffort{BetaManagedAgentsEffortMedium: member}
+	}
+	if member := new(BetaManagedAgentsEffortHigh); closest.offer(member) {
+		*u = BetaManagedAgentsEffort{BetaManagedAgentsEffortHigh: member}
+	}
+	if member := new(BetaManagedAgentsEffortXhigh); closest.offer(member) {
+		*u = BetaManagedAgentsEffort{BetaManagedAgentsEffortXhigh: member}
+	}
+	if member := new(BetaManagedAgentsEffortMax); closest.offer(member) {
+		*u = BetaManagedAgentsEffort{BetaManagedAgentsEffortMax: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaManagedAgentsEffortMedium](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsEffortMedium = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsEffortHigh](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsEffortHigh = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsEffortXhigh](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsEffortXhigh = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsEffortMax](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsEffortMax = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

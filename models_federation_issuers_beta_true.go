@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaFederationIssuerCreateParams Typed representation of the `BetaFederationIssuerCreateParams` API schema.
 type BetaFederationIssuerCreateParams struct {
 	// CheckJti Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for tokens
 	// from this issuer. Defaults to true. Applies only to assertions carrying a `jti` claim; tokens
@@ -69,9 +68,7 @@ func NewBetaFederationIssuerCreateParams(
 	return ConstructModel(fields)
 }
 
-// BetaFederationIssuerListResponse Typed representation of the `BetaFederationIssuerListResponse` API schema.
 type BetaFederationIssuerListResponse struct {
-	// Data Required array value serialized in the `data` wire field.
 	Data []BetaFederationIssuer `json:"data"`
 	// NextPage Opaque cursor for the next page, or null if no more results.
 	NextPage *string `json:"next_page"`
@@ -126,7 +123,6 @@ func (value *BetaFederationIssuerListResponse) bindResource(state *resourceState
 	value.resource = state
 }
 
-// BetaFederationIssuerCreateParamsJwks represents a union type.
 type BetaFederationIssuerCreateParamsJwks struct {
 	BetaJwksDiscovery   *BetaJwksDiscovery
 	BetaJwksExplicitUrl *BetaJwksExplicitUrl
@@ -138,7 +134,6 @@ type BetaFederationIssuerCreateParamsJwks struct {
 
 func (u *BetaFederationIssuerCreateParamsJwks) UnmarshalJSON(data []byte) error {
 	*u = BetaFederationIssuerCreateParamsJwks{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -164,41 +159,21 @@ func (u *BetaFederationIssuerCreateParamsJwks) UnmarshalJSON(data []byte) error 
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaJwksDiscovery](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaJwksDiscovery = member
-			return nil
-		}
-		if member, err := decodeMember[BetaJwksExplicitUrl](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaJwksExplicitUrl = member
-			return nil
-		}
-		if member, err := decodeMember[BetaJwksInline](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaJwksInline = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaJwksDiscovery); closest.offer(member) {
+		*u = BetaFederationIssuerCreateParamsJwks{BetaJwksDiscovery: member}
 	}
-	if member, err := decodeMember[BetaJwksDiscovery](data); err == nil && hasContent(member) {
-		u.BetaJwksDiscovery = member
+	if member := new(BetaJwksExplicitUrl); closest.offer(member) {
+		*u = BetaFederationIssuerCreateParamsJwks{BetaJwksExplicitUrl: member}
+	}
+	if member := new(BetaJwksInline); closest.offer(member) {
+		*u = BetaFederationIssuerCreateParamsJwks{BetaJwksInline: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaJwksExplicitUrl](data); err == nil && hasContent(member) {
-		u.BetaJwksExplicitUrl = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaJwksInline](data); err == nil && hasContent(member) {
-		u.BetaJwksInline = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

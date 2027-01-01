@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaDeleteRbacGroupResponse Typed representation of the `BetaDeleteRbacGroupResponse` API schema.
 type BetaDeleteRbacGroupResponse struct {
 	// Id ID of the RBAC Group.
 	Id string `json:"id"`
@@ -62,7 +61,6 @@ func (value *BetaDeleteRbacGroupResponse) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// BetaUpdateRbacGroupParams Typed representation of the `BetaUpdateRbacGroupParams` API schema.
 type BetaUpdateRbacGroupParams struct {
 	// Name Name of the RBAC Group. Not uniqueness-enforced.
 	Name *string `json:"name,omitempty"`

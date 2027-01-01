@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsMultiagentSelfParams Sentinel roster entry meaning "the agent that owns this configuration". Resolved server-side to a concrete agent reference.
 type BetaManagedAgentsMultiagentSelfParams struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsMultiagentSelfParamsTypeEnum `json:"type"`
 }
 
@@ -46,12 +45,18 @@ func NewBetaManagedAgentsMultiagentSelfParams(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsMultiagentSelfParamsTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsMultiagentSelfParamsTypeEnum string
 
 const (
 	BetaManagedAgentsMultiagentSelfParamsTypeEnumSelf BetaManagedAgentsMultiagentSelfParamsTypeEnum = "self"
 )
+
+func (value BetaManagedAgentsMultiagentSelfParamsTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsMultiagentSelfParamsTypeEnumSelf,
+	)
+}
 
 func (value *BetaManagedAgentsMultiagentSelfParamsTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

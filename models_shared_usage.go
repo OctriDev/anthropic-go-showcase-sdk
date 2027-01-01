@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// Usage Typed representation of the `Usage` API schema.
 type Usage struct {
 	// CacheCreation Breakdown of cached tokens by TTL
 	CacheCreation *CacheCreation `json:"cache_creation"`
@@ -65,7 +64,6 @@ func NewUsage(fields Usage) (*Usage, error) {
 	return ConstructModel(fields)
 }
 
-// UsageServiceTierPresetEnum Required enumerated value serialized in the `service_tier` wire field.
 type UsageServiceTierPresetEnum string
 
 const (

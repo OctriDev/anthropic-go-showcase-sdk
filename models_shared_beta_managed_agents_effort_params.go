@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsEffortParams represents a union type.
 type BetaManagedAgentsEffortParams struct {
 	BetaManagedAgentsEffortLevel *BetaManagedAgentsEffortLevel
 	BetaManagedAgentsEffort      *BetaManagedAgentsEffort
@@ -16,32 +15,18 @@ type BetaManagedAgentsEffortParams struct {
 
 func (u *BetaManagedAgentsEffortParams) UnmarshalJSON(data []byte) error {
 	*u = BetaManagedAgentsEffortParams{}
-	var refusal error
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaManagedAgentsEffortLevel](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsEffortLevel = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsEffort](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsEffort = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaManagedAgentsEffortLevel); closest.offer(member) {
+		*u = BetaManagedAgentsEffortParams{BetaManagedAgentsEffortLevel: member}
 	}
-	if member, err := decodeMember[BetaManagedAgentsEffortLevel](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsEffortLevel = member
+	if member := new(BetaManagedAgentsEffort); closest.offer(member) {
+		*u = BetaManagedAgentsEffortParams{BetaManagedAgentsEffort: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaManagedAgentsEffort](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsEffort = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

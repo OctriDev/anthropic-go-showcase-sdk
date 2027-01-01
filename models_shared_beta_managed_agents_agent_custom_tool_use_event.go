@@ -11,7 +11,6 @@ import (
 // BetaManagedAgentsAgentCustomToolUseEvent Event emitted when the agent calls a custom tool. The
 // session goes idle until the client sends a `user.custom_tool_result` event with the result.
 type BetaManagedAgentsAgentCustomToolUseEvent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsAgentCustomToolUseEventTypeEnum `json:"type"`
 	// Id Unique identifier for this event.
 	Id string `json:"id"`
@@ -59,12 +58,18 @@ func NewBetaManagedAgentsAgentCustomToolUseEvent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsAgentCustomToolUseEventTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsAgentCustomToolUseEventTypeEnum string
 
 const (
 	BetaManagedAgentsAgentCustomToolUseEventTypeEnumAgentCustomToolUse BetaManagedAgentsAgentCustomToolUseEventTypeEnum = "agent.custom_tool_use"
 )
+
+func (value BetaManagedAgentsAgentCustomToolUseEventTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsAgentCustomToolUseEventTypeEnumAgentCustomToolUse,
+	)
+}
 
 func (value *BetaManagedAgentsAgentCustomToolUseEventTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

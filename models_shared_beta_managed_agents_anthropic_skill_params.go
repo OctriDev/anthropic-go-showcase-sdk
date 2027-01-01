@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsAnthropicSkillParams An Anthropic-managed skill.
 type BetaManagedAgentsAnthropicSkillParams struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsAnthropicSkillParamsTypeEnum `json:"type"`
 	// SkillId Identifier of the Anthropic skill (e.g., "xlsx").
 	SkillId string `json:"skill_id"`
@@ -64,12 +63,18 @@ func NewBetaManagedAgentsAnthropicSkillParams(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsAnthropicSkillParamsTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsAnthropicSkillParamsTypeEnum string
 
 const (
 	BetaManagedAgentsAnthropicSkillParamsTypeEnumAnthropic BetaManagedAgentsAnthropicSkillParamsTypeEnum = "anthropic"
 )
+
+func (value BetaManagedAgentsAnthropicSkillParamsTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsAnthropicSkillParamsTypeEnumAnthropic,
+	)
+}
 
 func (value *BetaManagedAgentsAnthropicSkillParamsTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

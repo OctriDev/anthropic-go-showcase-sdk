@@ -11,7 +11,6 @@ import (
 // BetaManagedAgentsCredentialHostUnreachableError An `environment_variable` credential's
 // `auth.networking.allowed_hosts` includes a host the environment's network policy does not permit.
 type BetaManagedAgentsCredentialHostUnreachableError struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsCredentialHostUnreachableErrorTypeEnum `json:"type"`
 	// Message Human-readable error description.
 	Message string `json:"message"`
@@ -61,12 +60,18 @@ func NewBetaManagedAgentsCredentialHostUnreachableError(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsCredentialHostUnreachableErrorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsCredentialHostUnreachableErrorTypeEnum string
 
 const (
 	BetaManagedAgentsCredentialHostUnreachableErrorTypeEnumCredentialHostUnreachableError BetaManagedAgentsCredentialHostUnreachableErrorTypeEnum = "credential_host_unreachable_error"
 )
+
+func (value BetaManagedAgentsCredentialHostUnreachableErrorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsCredentialHostUnreachableErrorTypeEnumCredentialHostUnreachableError,
+	)
+}
 
 func (value *BetaManagedAgentsCredentialHostUnreachableErrorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

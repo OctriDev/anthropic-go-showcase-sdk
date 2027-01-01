@@ -5,12 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// RateLimitError Typed representation of the `RateLimitError` API schema.
 type RateLimitError struct {
-	// Message Required `string` value serialized in the `message` wire field.
 	Message string `json:"message"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type    string `json:"type"`
 }
 
 func (value *RateLimitError) UnmarshalJSON(data []byte) error {

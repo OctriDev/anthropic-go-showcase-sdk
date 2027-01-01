@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaAnalyticsUsageUsersItem Typed representation of the `BetaAnalyticsUsageUsersItem` API schema.
 type BetaAnalyticsUsageUsersItem struct {
 	// Actor The user this row's usage or cost is attributed to. Always a `user_actor`.
 	Actor BetaAnalyticsUserActor `json:"actor"`
@@ -113,7 +112,6 @@ func NewBetaAnalyticsUsageUsersItem(fields BetaAnalyticsUsageUsersItem) (*BetaAn
 	return ConstructModel(fields)
 }
 
-// BetaAnalyticsUsageUsersItemSpeedPresetEnum Required enumerated value serialized in the `speed` wire field.
 type BetaAnalyticsUsageUsersItemSpeedPresetEnum string
 
 const (
@@ -121,7 +119,6 @@ const (
 	BetaAnalyticsUsageUsersItemSpeedPresetEnumStandard BetaAnalyticsUsageUsersItemSpeedPresetEnum = "standard"
 )
 
-// BetaAnalyticsUsageUsersOrderBy Typed representation of the `BetaAnalyticsUsageUsersOrderBy` API schema.
 type BetaAnalyticsUsageUsersOrderBy string
 
 const (
@@ -131,7 +128,6 @@ const (
 	BetaAnalyticsUsageUsersOrderByUncachedInputTokens BetaAnalyticsUsageUsersOrderBy = "uncached_input_tokens"
 )
 
-// BetaAnalyticsUsageUsersResponse Typed representation of the `BetaAnalyticsUsageUsersResponse` API schema.
 type BetaAnalyticsUsageUsersResponse struct {
 	// Data Rows for this page, ranked by `order_by` in the `order` direction. One row per user, or
 	// several per user when `group_by[]` or `bucket_width` breaks that user's usage or cost out across

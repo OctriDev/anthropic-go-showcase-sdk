@@ -7,7 +7,6 @@ import "encoding/json"
 
 // BetaManagedAgentsWebFetchToolConfigParams Configuration override for the web_fetch tool.
 type BetaManagedAgentsWebFetchToolConfigParams struct {
-	// Type Optional `string` value serialized in the `type` wire field.
 	Type *string `json:"type,omitempty"`
 	// Name Must be "web_fetch".
 	Name string `json:"name"`

@@ -5,13 +5,11 @@ package sdk
 
 import "encoding/json"
 
-// ThinkingContentBlockDelta Typed representation of the `ThinkingContentBlockDelta` API schema.
 type ThinkingContentBlockDelta struct {
 	// Thinking The incremental `thinking` text for this content block. Concatenate the `thinking`
 	// values of successive `thinking_delta` events to assemble the block's full `thinking` value.
 	Thinking string `json:"thinking"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type     string `json:"type"`
 }
 
 func (value *ThinkingContentBlockDelta) UnmarshalJSON(data []byte) error {

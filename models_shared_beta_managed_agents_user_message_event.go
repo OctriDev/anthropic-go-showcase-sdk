@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsUserMessageEvent A user message event in the session conversation.
 type BetaManagedAgentsUserMessageEvent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsUserMessageEventTypeEnum `json:"type"`
 	// Id Unique identifier for this event.
 	Id string `json:"id"`
@@ -52,12 +51,18 @@ func NewBetaManagedAgentsUserMessageEvent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsUserMessageEventTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsUserMessageEventTypeEnum string
 
 const (
 	BetaManagedAgentsUserMessageEventTypeEnumUserMessage BetaManagedAgentsUserMessageEventTypeEnum = "user.message"
 )
+
+func (value BetaManagedAgentsUserMessageEventTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsUserMessageEventTypeEnumUserMessage,
+	)
+}
 
 func (value *BetaManagedAgentsUserMessageEventTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

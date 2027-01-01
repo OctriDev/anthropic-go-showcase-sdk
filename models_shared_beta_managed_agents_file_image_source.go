@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsFileImageSource Image referenced by file ID.
 type BetaManagedAgentsFileImageSource struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsFileImageSourceTypeEnum `json:"type"`
 	// FileId ID of a previously uploaded file.
 	FileId string `json:"file_id"`
@@ -51,12 +50,18 @@ func NewBetaManagedAgentsFileImageSource(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsFileImageSourceTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsFileImageSourceTypeEnum string
 
 const (
 	BetaManagedAgentsFileImageSourceTypeEnumFile BetaManagedAgentsFileImageSourceTypeEnum = "file"
 )
+
+func (value BetaManagedAgentsFileImageSourceTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsFileImageSourceTypeEnumFile,
+	)
+}
 
 func (value *BetaManagedAgentsFileImageSourceTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

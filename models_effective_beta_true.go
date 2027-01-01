@@ -5,12 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// BetaListEffectiveSpendLimitsResponse Typed representation of the `BetaListEffectiveSpendLimitsResponse` API schema.
 type BetaListEffectiveSpendLimitsResponse struct {
-	// Data Required array value serialized in the `data` wire field.
-	Data []BetaSpendSummary `json:"data"`
-	// NextPage Required `string` value serialized in the `next_page` wire field.
-	NextPage *string `json:"next_page"`
+	Data     []BetaSpendSummary `json:"data"`
+	NextPage *string            `json:"next_page"`
 
 	resource *resourceState
 }

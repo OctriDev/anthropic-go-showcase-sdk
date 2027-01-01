@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsUserCustomToolResultEvent Event sent by the client providing the result of a custom tool execution.
 type BetaManagedAgentsUserCustomToolResultEvent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsUserCustomToolResultEventTypeEnum `json:"type"`
 	// Id Unique identifier for this event.
 	Id string `json:"id"`
@@ -61,12 +60,18 @@ func NewBetaManagedAgentsUserCustomToolResultEvent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsUserCustomToolResultEventTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsUserCustomToolResultEventTypeEnum string
 
 const (
 	BetaManagedAgentsUserCustomToolResultEventTypeEnumUserCustomToolResult BetaManagedAgentsUserCustomToolResultEventTypeEnum = "user.custom_tool_result"
 )
+
+func (value BetaManagedAgentsUserCustomToolResultEventTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsUserCustomToolResultEventTypeEnumUserCustomToolResult,
+	)
+}
 
 func (value *BetaManagedAgentsUserCustomToolResultEventTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

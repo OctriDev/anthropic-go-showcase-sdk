@@ -3,7 +3,6 @@
 
 package sdk
 
-// BetaUpdateUserProfileRequestBody Typed representation of the `BetaUpdateUserProfileRequestBody` API schema.
 type BetaUpdateUserProfileRequestBody struct {
 	// ExternalId If present, replaces the stored external_id. Omit to leave unchanged. Maximum 255 characters.
 	ExternalId *string `json:"external_id,omitempty"`

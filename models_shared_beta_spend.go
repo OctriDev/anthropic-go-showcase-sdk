@@ -95,28 +95,19 @@ const (
 	BetaSpendLimitPeriodEnumWeekly  BetaSpendLimitPeriodEnum = "weekly"
 )
 
-// BetaSpendLimitIncreaseRequestSchema Typed representation of the `BetaSpendLimitIncreaseRequestSchema` API schema.
 type BetaSpendLimitIncreaseRequestSchema struct {
 	// Actor A user within the organization. `name` and `email_address` are
 	// null when the underlying account is unavailable or has been deleted;
 	// `deleted` is true only for deleted accounts.
-	Actor BetaUserActorSchema `json:"actor"`
-	// CreatedAt Required `date-time`-formatted value serialized in the `created_at` wire field.
-	CreatedAt string `json:"created_at"`
-	// Id Required `string` value serialized in the `id` wire field.
-	Id string `json:"id"`
-	// Period Required enumerated value serialized in the `period` wire field.
-	Period BetaSpendLimitIncreaseRequestSchemaPeriodEnum `json:"period"`
-	// ResolvedAt Required API value serialized in the `resolved_at` wire field.
-	ResolvedAt *string `json:"resolved_at"`
-	// ResolvedBy Required API value serialized in the `resolved_by` wire field.
-	ResolvedBy *BetaSpendLimitIncreaseRequestSchemaResolvedBy `json:"resolved_by"`
-	// SpendSummary Required API value serialized in the `spend_summary` wire field.
-	SpendSummary *BetaSpendSummary `json:"spend_summary"`
-	// Status Required enumerated value serialized in the `status` wire field.
-	Status BetaSpendLimitIncreaseRequestSchemaStatusEnum `json:"status"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Actor        BetaUserActorSchema                            `json:"actor"`
+	CreatedAt    string                                         `json:"created_at"`
+	Id           string                                         `json:"id"`
+	Period       BetaSpendLimitIncreaseRequestSchemaPeriodEnum  `json:"period"`
+	ResolvedAt   *string                                        `json:"resolved_at"`
+	ResolvedBy   *BetaSpendLimitIncreaseRequestSchemaResolvedBy `json:"resolved_by"`
+	SpendSummary *BetaSpendSummary                              `json:"spend_summary"`
+	Status       BetaSpendLimitIncreaseRequestSchemaStatusEnum  `json:"status"`
+	Type         string                                         `json:"type"`
 
 	resource *resourceState
 }
@@ -177,7 +168,6 @@ func (value *BetaSpendLimitIncreaseRequestSchema) bindResource(state *resourceSt
 	value.resource = state
 }
 
-// BetaSpendLimitIncreaseRequestSchemaPeriodEnum Required enumerated value serialized in the `period` wire field.
 type BetaSpendLimitIncreaseRequestSchemaPeriodEnum string
 
 const (
@@ -186,7 +176,6 @@ const (
 	BetaSpendLimitIncreaseRequestSchemaPeriodEnumWeekly  BetaSpendLimitIncreaseRequestSchemaPeriodEnum = "weekly"
 )
 
-// BetaSpendLimitIncreaseRequestSchemaStatusEnum Required enumerated value serialized in the `status` wire field.
 type BetaSpendLimitIncreaseRequestSchemaStatusEnum string
 
 const (
@@ -215,11 +204,9 @@ type BetaSpendSummary struct {
 	// `"0"` when the spend reading is temporarily unavailable.
 	PeriodToDateSpend string `json:"period_to_date_spend"`
 	// Scope Scope selecting a single member of the organization.
-	Scope BetaUserScope `json:"scope"`
-	// Source Required API value serialized in the `source` wire field.
-	Source BetaSpendSummarySource `json:"source"`
-	// SpendLimitId Required `string` value serialized in the `spend_limit_id` wire field.
-	SpendLimitId string `json:"spend_limit_id"`
+	Scope        BetaUserScope          `json:"scope"`
+	Source       BetaSpendSummarySource `json:"source"`
+	SpendLimitId string                 `json:"spend_limit_id"`
 }
 
 func (value *BetaSpendSummary) UnmarshalJSON(data []byte) error {
@@ -264,7 +251,6 @@ const (
 	BetaSpendSummaryPeriodEnumWeekly  BetaSpendSummaryPeriodEnum = "weekly"
 )
 
-// BetaSpendLimitScope represents a union type.
 type BetaSpendLimitScope struct {
 	BetaUserScope         *BetaUserScope
 	BetaSeatTierScope     *BetaSeatTierScope
@@ -278,7 +264,6 @@ type BetaSpendLimitScope struct {
 
 func (u *BetaSpendLimitScope) UnmarshalJSON(data []byte) error {
 	*u = BetaSpendLimitScope{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -312,61 +297,27 @@ func (u *BetaSpendLimitScope) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaUserScope](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaUserScope = member
-			return nil
-		}
-		if member, err := decodeMember[BetaSeatTierScope](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaSeatTierScope = member
-			return nil
-		}
-		if member, err := decodeMember[BetaRbacGroupScope](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaRbacGroupScope = member
-			return nil
-		}
-		if member, err := decodeMember[BetaOrgServiceScope](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaOrgServiceScope = member
-			return nil
-		}
-		if member, err := decodeMember[BetaOrganizationScope](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaOrganizationScope = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaUserScope); closest.offer(member) {
+		*u = BetaSpendLimitScope{BetaUserScope: member}
 	}
-	if member, err := decodeMember[BetaUserScope](data); err == nil && hasContent(member) {
-		u.BetaUserScope = member
+	if member := new(BetaSeatTierScope); closest.offer(member) {
+		*u = BetaSpendLimitScope{BetaSeatTierScope: member}
+	}
+	if member := new(BetaRbacGroupScope); closest.offer(member) {
+		*u = BetaSpendLimitScope{BetaRbacGroupScope: member}
+	}
+	if member := new(BetaOrgServiceScope); closest.offer(member) {
+		*u = BetaSpendLimitScope{BetaOrgServiceScope: member}
+	}
+	if member := new(BetaOrganizationScope); closest.offer(member) {
+		*u = BetaSpendLimitScope{BetaOrganizationScope: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaSeatTierScope](data); err == nil && hasContent(member) {
-		u.BetaSeatTierScope = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaRbacGroupScope](data); err == nil && hasContent(member) {
-		u.BetaRbacGroupScope = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaOrgServiceScope](data); err == nil && hasContent(member) {
-		u.BetaOrgServiceScope = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaOrganizationScope](data); err == nil && hasContent(member) {
-		u.BetaOrganizationScope = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil
@@ -408,7 +359,6 @@ func UnmarshalBetaSpendLimitScope(v any) BetaSpendLimitScope {
 	return result
 }
 
-// BetaSpendSummarySource represents a union type.
 type BetaSpendSummarySource struct {
 	BetaUserScope         *BetaUserScope
 	BetaSeatTierScope     *BetaSeatTierScope
@@ -422,7 +372,6 @@ type BetaSpendSummarySource struct {
 
 func (u *BetaSpendSummarySource) UnmarshalJSON(data []byte) error {
 	*u = BetaSpendSummarySource{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -456,61 +405,27 @@ func (u *BetaSpendSummarySource) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaUserScope](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaUserScope = member
-			return nil
-		}
-		if member, err := decodeMember[BetaSeatTierScope](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaSeatTierScope = member
-			return nil
-		}
-		if member, err := decodeMember[BetaRbacGroupScope](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaRbacGroupScope = member
-			return nil
-		}
-		if member, err := decodeMember[BetaOrgServiceScope](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaOrgServiceScope = member
-			return nil
-		}
-		if member, err := decodeMember[BetaOrganizationScope](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaOrganizationScope = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaUserScope); closest.offer(member) {
+		*u = BetaSpendSummarySource{BetaUserScope: member}
 	}
-	if member, err := decodeMember[BetaUserScope](data); err == nil && hasContent(member) {
-		u.BetaUserScope = member
+	if member := new(BetaSeatTierScope); closest.offer(member) {
+		*u = BetaSpendSummarySource{BetaSeatTierScope: member}
+	}
+	if member := new(BetaRbacGroupScope); closest.offer(member) {
+		*u = BetaSpendSummarySource{BetaRbacGroupScope: member}
+	}
+	if member := new(BetaOrgServiceScope); closest.offer(member) {
+		*u = BetaSpendSummarySource{BetaOrgServiceScope: member}
+	}
+	if member := new(BetaOrganizationScope); closest.offer(member) {
+		*u = BetaSpendSummarySource{BetaOrganizationScope: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaSeatTierScope](data); err == nil && hasContent(member) {
-		u.BetaSeatTierScope = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaRbacGroupScope](data); err == nil && hasContent(member) {
-		u.BetaRbacGroupScope = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaOrgServiceScope](data); err == nil && hasContent(member) {
-		u.BetaOrgServiceScope = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaOrganizationScope](data); err == nil && hasContent(member) {
-		u.BetaOrganizationScope = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil
@@ -552,7 +467,6 @@ func UnmarshalBetaSpendSummarySource(v any) BetaSpendSummarySource {
 	return result
 }
 
-// BetaSpendLimitIncreaseRequestSchemaResolvedBy represents a union type.
 type BetaSpendLimitIncreaseRequestSchemaResolvedBy struct {
 	BetaUserActorSchema         *BetaUserActorSchema
 	BetaScopedApiKeyActorSchema *BetaScopedApiKeyActorSchema
@@ -563,7 +477,6 @@ type BetaSpendLimitIncreaseRequestSchemaResolvedBy struct {
 
 func (u *BetaSpendLimitIncreaseRequestSchemaResolvedBy) UnmarshalJSON(data []byte) error {
 	*u = BetaSpendLimitIncreaseRequestSchemaResolvedBy{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -585,31 +498,18 @@ func (u *BetaSpendLimitIncreaseRequestSchemaResolvedBy) UnmarshalJSON(data []byt
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaUserActorSchema](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaUserActorSchema = member
-			return nil
-		}
-		if member, err := decodeMember[BetaScopedApiKeyActorSchema](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaScopedApiKeyActorSchema = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaUserActorSchema); closest.offer(member) {
+		*u = BetaSpendLimitIncreaseRequestSchemaResolvedBy{BetaUserActorSchema: member}
 	}
-	if member, err := decodeMember[BetaUserActorSchema](data); err == nil && hasContent(member) {
-		u.BetaUserActorSchema = member
+	if member := new(BetaScopedApiKeyActorSchema); closest.offer(member) {
+		*u = BetaSpendLimitIncreaseRequestSchemaResolvedBy{BetaScopedApiKeyActorSchema: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaScopedApiKeyActorSchema](data); err == nil && hasContent(member) {
-		u.BetaScopedApiKeyActorSchema = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

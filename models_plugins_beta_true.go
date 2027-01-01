@@ -145,7 +145,6 @@ func NewBetaAnalyticsPluginCoworkMetrics(
 
 // BetaAnalyticsPluginsResponse Response for GET /v1/organizations/analytics/plugins.
 type BetaAnalyticsPluginsResponse struct {
-	// Data Required array value serialized in the `data` wire field.
 	Data []BetaAnalyticsPluginActivity `json:"data"`
 	// NextPage Opaque cursor for the next page, or null if no more results
 	NextPage *string `json:"next_page"`

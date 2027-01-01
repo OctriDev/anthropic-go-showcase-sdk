@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaAllConnectorsPermissionResource Typed representation of the `BetaAllConnectorsPermissionResource` API schema.
 type BetaAllConnectorsPermissionResource struct {
 	// Type Kind of resource the permission applies to.
 	Type string `json:"type"`
@@ -40,7 +39,6 @@ func NewBetaAllConnectorsPermissionResource(
 	return ConstructModel(fields)
 }
 
-// BetaConnectorPermissionResource Typed representation of the `BetaConnectorPermissionResource` API schema.
 type BetaConnectorPermissionResource struct {
 	// ConnectorId ID of the connector the permission applies to.
 	ConnectorId string `json:"connector_id"`
@@ -77,7 +75,6 @@ func NewBetaConnectorPermissionResource(
 	return ConstructModel(fields)
 }
 
-// BetaConnectorScopePermissionResource Typed representation of the `BetaConnectorScopePermissionResource` API schema.
 type BetaConnectorScopePermissionResource struct {
 	// ConnectorId ID of the connector the permission applies to.
 	ConnectorId string `json:"connector_id"`
@@ -122,7 +119,6 @@ func NewBetaConnectorScopePermissionResource(
 	return ConstructModel(fields)
 }
 
-// BetaConnectorToolPermissionResource Typed representation of the `BetaConnectorToolPermissionResource` API schema.
 type BetaConnectorToolPermissionResource struct {
 	// ConnectorId ID of the connector the permission applies to.
 	ConnectorId string `json:"connector_id"`
@@ -166,7 +162,6 @@ func NewBetaConnectorToolPermissionResource(
 	return ConstructModel(fields)
 }
 
-// BetaOrganizationPermissionResource Typed representation of the `BetaOrganizationPermissionResource` API schema.
 type BetaOrganizationPermissionResource struct {
 	// OrganizationId UUID of the organization the permission applies to.
 	OrganizationId string `json:"organization_id"`
@@ -203,7 +198,6 @@ func NewBetaOrganizationPermissionResource(
 	return ConstructModel(fields)
 }
 
-// BetaRbacRolePermission Typed representation of the `BetaRbacRolePermission` API schema.
 type BetaRbacRolePermission struct {
 	// Action Action the permission grants on the resource.
 	//
@@ -260,9 +254,7 @@ func NewBetaRbacRolePermission(fields BetaRbacRolePermission) (*BetaRbacRolePerm
 	return ConstructModel(fields)
 }
 
-// BetaRbacRolePermissionList Typed representation of the `BetaRbacRolePermissionList` API schema.
 type BetaRbacRolePermissionList struct {
-	// Data Required array value serialized in the `data` wire field.
 	Data []BetaRbacRolePermission `json:"data"`
 	// HasMore Indicates whether there are more results beyond this page.
 	HasMore bool `json:"has_more"`
@@ -318,7 +310,6 @@ func (value *BetaRbacRolePermissionList) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// BetaRbacRolePermissionResource represents a union type.
 type BetaRbacRolePermissionResource struct {
 	BetaOrganizationPermissionResource   *BetaOrganizationPermissionResource
 	BetaConnectorToolPermissionResource  *BetaConnectorToolPermissionResource
@@ -332,7 +323,6 @@ type BetaRbacRolePermissionResource struct {
 
 func (u *BetaRbacRolePermissionResource) UnmarshalJSON(data []byte) error {
 	*u = BetaRbacRolePermissionResource{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -366,66 +356,27 @@ func (u *BetaRbacRolePermissionResource) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaOrganizationPermissionResource](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaOrganizationPermissionResource = member
-			return nil
-		}
-		if member, err := decodeMember[BetaConnectorToolPermissionResource](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaConnectorToolPermissionResource = member
-			return nil
-		}
-		if member, err := decodeMember[BetaConnectorScopePermissionResource](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaConnectorScopePermissionResource = member
-			return nil
-		}
-		if member, err := decodeMember[BetaConnectorPermissionResource](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaConnectorPermissionResource = member
-			return nil
-		}
-		if member, err := decodeMember[BetaAllConnectorsPermissionResource](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaAllConnectorsPermissionResource = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaOrganizationPermissionResource); closest.offer(member) {
+		*u = BetaRbacRolePermissionResource{BetaOrganizationPermissionResource: member}
 	}
-	if member, err := decodeMember[BetaOrganizationPermissionResource](data); err == nil && hasContent(member) {
-		u.BetaOrganizationPermissionResource = member
+	if member := new(BetaConnectorToolPermissionResource); closest.offer(member) {
+		*u = BetaRbacRolePermissionResource{BetaConnectorToolPermissionResource: member}
+	}
+	if member := new(BetaConnectorScopePermissionResource); closest.offer(member) {
+		*u = BetaRbacRolePermissionResource{BetaConnectorScopePermissionResource: member}
+	}
+	if member := new(BetaConnectorPermissionResource); closest.offer(member) {
+		*u = BetaRbacRolePermissionResource{BetaConnectorPermissionResource: member}
+	}
+	if member := new(BetaAllConnectorsPermissionResource); closest.offer(member) {
+		*u = BetaRbacRolePermissionResource{BetaAllConnectorsPermissionResource: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaConnectorToolPermissionResource](data); err == nil && hasContent(member) {
-		u.BetaConnectorToolPermissionResource = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaConnectorScopePermissionResource](data); err == nil && hasContent(member) {
-		u.BetaConnectorScopePermissionResource = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaConnectorPermissionResource](data); err == nil && hasContent(member) {
-		u.BetaConnectorPermissionResource = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaAllConnectorsPermissionResource](data); err == nil && hasContent(member) {
-		u.BetaAllConnectorsPermissionResource = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

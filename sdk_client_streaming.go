@@ -112,6 +112,9 @@ type StreamShape struct {
 	Format         string
 	MediaType      string
 	DeclaresErrors bool
+	// ErrorFrames says that no event has an "error" field, so a frame that is an
+	// object with an "error" object in it is the API's error.
+	ErrorFrames bool
 }
 
 var eventStream = StreamShape{Format: "sse", MediaType: "text/event-stream"}
@@ -191,9 +194,7 @@ func StreamCfg(
 	if err != nil {
 		return nil, err
 	}
-	for k, v := range headers {
-		req.Header.Set(k, v)
-	}
+	setHeaders(req.Header, headers)
 	resp, err := httpClient.Do(req)
 	if err != nil {
 		return nil, &SdkNetworkError{Cause: err}
@@ -232,6 +233,8 @@ func StreamCfg(
 			return event, &SdkNetworkError{Cause: err}
 		case shape.Format == "sse" && event.Event == "error" && !shape.DeclaresErrors:
 			// What came before it would otherwise look like the whole answer.
+			return event, streamError(event.Data, resp.StatusCode, respHeaders)
+		case shape.ErrorFrames && isErrorFrame(event.Data):
 			return event, streamError(event.Data, resp.StatusCode, respHeaders)
 		}
 		return event, nil

@@ -5,12 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// BetaCitationsDelta Typed representation of the `BetaCitationsDelta` API schema.
 type BetaCitationsDelta struct {
-	// Citation Required API value serialized in the `citation` wire field.
 	Citation BetaCitationsDeltaCitation `json:"citation"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type     string                     `json:"type"`
 }
 
 func (value *BetaCitationsDelta) UnmarshalJSON(data []byte) error {
@@ -40,7 +37,6 @@ func NewBetaCitationsDelta(fields BetaCitationsDelta) (*BetaCitationsDelta, erro
 	return ConstructModel(fields)
 }
 
-// BetaCitationsDeltaCitation represents a union type.
 type BetaCitationsDeltaCitation struct {
 	BetaResponseCharLocationCitation            *BetaResponseCharLocationCitation
 	BetaResponsePageLocationCitation            *BetaResponsePageLocationCitation
@@ -54,7 +50,6 @@ type BetaCitationsDeltaCitation struct {
 
 func (u *BetaCitationsDeltaCitation) UnmarshalJSON(data []byte) error {
 	*u = BetaCitationsDeltaCitation{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -88,66 +83,27 @@ func (u *BetaCitationsDeltaCitation) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaResponseCharLocationCitation](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaResponseCharLocationCitation = member
-			return nil
-		}
-		if member, err := decodeMember[BetaResponsePageLocationCitation](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaResponsePageLocationCitation = member
-			return nil
-		}
-		if member, err := decodeMember[BetaResponseContentBlockLocationCitation](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaResponseContentBlockLocationCitation = member
-			return nil
-		}
-		if member, err := decodeMember[BetaResponseWebSearchResultLocationCitation](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaResponseWebSearchResultLocationCitation = member
-			return nil
-		}
-		if member, err := decodeMember[BetaResponseSearchResultLocationCitation](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaResponseSearchResultLocationCitation = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaResponseCharLocationCitation); closest.offer(member) {
+		*u = BetaCitationsDeltaCitation{BetaResponseCharLocationCitation: member}
 	}
-	if member, err := decodeMember[BetaResponseCharLocationCitation](data); err == nil && hasContent(member) {
-		u.BetaResponseCharLocationCitation = member
+	if member := new(BetaResponsePageLocationCitation); closest.offer(member) {
+		*u = BetaCitationsDeltaCitation{BetaResponsePageLocationCitation: member}
+	}
+	if member := new(BetaResponseContentBlockLocationCitation); closest.offer(member) {
+		*u = BetaCitationsDeltaCitation{BetaResponseContentBlockLocationCitation: member}
+	}
+	if member := new(BetaResponseWebSearchResultLocationCitation); closest.offer(member) {
+		*u = BetaCitationsDeltaCitation{BetaResponseWebSearchResultLocationCitation: member}
+	}
+	if member := new(BetaResponseSearchResultLocationCitation); closest.offer(member) {
+		*u = BetaCitationsDeltaCitation{BetaResponseSearchResultLocationCitation: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaResponsePageLocationCitation](data); err == nil && hasContent(member) {
-		u.BetaResponsePageLocationCitation = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaResponseContentBlockLocationCitation](data); err == nil && hasContent(member) {
-		u.BetaResponseContentBlockLocationCitation = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaResponseWebSearchResultLocationCitation](data); err == nil && hasContent(member) {
-		u.BetaResponseWebSearchResultLocationCitation = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaResponseSearchResultLocationCitation](data); err == nil && hasContent(member) {
-		u.BetaResponseSearchResultLocationCitation = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

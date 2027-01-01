@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsBase64DocumentSource Base64-encoded document data.
 type BetaManagedAgentsBase64DocumentSource struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsBase64DocumentSourceTypeEnum `json:"type"`
 	// MediaType MIME type of the document (e.g., "application/pdf").
 	MediaType string `json:"media_type"`
@@ -56,12 +55,18 @@ func NewBetaManagedAgentsBase64DocumentSource(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsBase64DocumentSourceTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsBase64DocumentSourceTypeEnum string
 
 const (
 	BetaManagedAgentsBase64DocumentSourceTypeEnumBase64 BetaManagedAgentsBase64DocumentSourceTypeEnum = "base64"
 )
+
+func (value BetaManagedAgentsBase64DocumentSourceTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsBase64DocumentSourceTypeEnumBase64,
+	)
+}
 
 func (value *BetaManagedAgentsBase64DocumentSourceTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

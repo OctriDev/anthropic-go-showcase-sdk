@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsAgentToolConfigUnionParams represents a union type.
 type BetaManagedAgentsAgentToolConfigUnionParams struct {
 	BetaManagedAgentsBashToolConfigParams      *BetaManagedAgentsBashToolConfigParams
 	BetaManagedAgentsEditToolConfigParams      *BetaManagedAgentsEditToolConfigParams
@@ -22,7 +21,6 @@ type BetaManagedAgentsAgentToolConfigUnionParams struct {
 
 func (u *BetaManagedAgentsAgentToolConfigUnionParams) UnmarshalJSON(data []byte) error {
 	*u = BetaManagedAgentsAgentToolConfigUnionParams{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -68,99 +66,36 @@ func (u *BetaManagedAgentsAgentToolConfigUnionParams) UnmarshalJSON(data []byte)
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaManagedAgentsBashToolConfigParams](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsBashToolConfigParams = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsEditToolConfigParams](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsEditToolConfigParams = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsReadToolConfigParams](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsReadToolConfigParams = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsWriteToolConfigParams](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsWriteToolConfigParams = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsGlobToolConfigParams](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsGlobToolConfigParams = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsGrepToolConfigParams](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsGrepToolConfigParams = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsWebFetchToolConfigParams](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsWebFetchToolConfigParams = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsWebSearchToolConfigParams](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsWebSearchToolConfigParams = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaManagedAgentsBashToolConfigParams); closest.offer(member) {
+		*u = BetaManagedAgentsAgentToolConfigUnionParams{BetaManagedAgentsBashToolConfigParams: member}
 	}
-	if member, err := decodeMember[BetaManagedAgentsBashToolConfigParams](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsBashToolConfigParams = member
+	if member := new(BetaManagedAgentsEditToolConfigParams); closest.offer(member) {
+		*u = BetaManagedAgentsAgentToolConfigUnionParams{BetaManagedAgentsEditToolConfigParams: member}
+	}
+	if member := new(BetaManagedAgentsReadToolConfigParams); closest.offer(member) {
+		*u = BetaManagedAgentsAgentToolConfigUnionParams{BetaManagedAgentsReadToolConfigParams: member}
+	}
+	if member := new(BetaManagedAgentsWriteToolConfigParams); closest.offer(member) {
+		*u = BetaManagedAgentsAgentToolConfigUnionParams{BetaManagedAgentsWriteToolConfigParams: member}
+	}
+	if member := new(BetaManagedAgentsGlobToolConfigParams); closest.offer(member) {
+		*u = BetaManagedAgentsAgentToolConfigUnionParams{BetaManagedAgentsGlobToolConfigParams: member}
+	}
+	if member := new(BetaManagedAgentsGrepToolConfigParams); closest.offer(member) {
+		*u = BetaManagedAgentsAgentToolConfigUnionParams{BetaManagedAgentsGrepToolConfigParams: member}
+	}
+	if member := new(BetaManagedAgentsWebFetchToolConfigParams); closest.offer(member) {
+		*u = BetaManagedAgentsAgentToolConfigUnionParams{BetaManagedAgentsWebFetchToolConfigParams: member}
+	}
+	if member := new(BetaManagedAgentsWebSearchToolConfigParams); closest.offer(member) {
+		*u = BetaManagedAgentsAgentToolConfigUnionParams{BetaManagedAgentsWebSearchToolConfigParams: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaManagedAgentsEditToolConfigParams](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsEditToolConfigParams = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsReadToolConfigParams](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsReadToolConfigParams = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsWriteToolConfigParams](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsWriteToolConfigParams = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsGlobToolConfigParams](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsGlobToolConfigParams = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsGrepToolConfigParams](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsGrepToolConfigParams = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsWebFetchToolConfigParams](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsWebFetchToolConfigParams = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaManagedAgentsWebSearchToolConfigParams](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsWebSearchToolConfigParams = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

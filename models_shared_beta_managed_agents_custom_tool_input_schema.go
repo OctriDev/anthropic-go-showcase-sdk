@@ -7,11 +7,8 @@ import "encoding/json"
 
 // BetaManagedAgentsCustomToolInputSchema JSON Schema for custom tool input parameters.
 type BetaManagedAgentsCustomToolInputSchema struct {
-	// Properties Optional object value serialized in the `properties` wire field.
-	Properties map[string]any `json:"properties,omitempty"`
-	// Required Optional array value serialized in the `required` wire field.
-	Required []string `json:"required,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
+	Properties           map[string]any `json:"properties,omitempty"`
+	Required             []string       `json:"required,omitempty"`
 	Type                 string         `json:"type"`
 	AdditionalProperties map[string]any `json:"-"`
 	// NullFields names the fields to send as null, such as "Properties".

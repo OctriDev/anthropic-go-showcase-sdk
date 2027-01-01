@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsSessionResourceNotFoundRunError A referenced resource no longer exists and its kind was not reported.
 type BetaManagedAgentsSessionResourceNotFoundRunError struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSessionResourceNotFoundRunErrorTypeEnum `json:"type"`
 	// Message Human-readable error description.
 	Message string `json:"message"`
@@ -48,12 +47,18 @@ func NewBetaManagedAgentsSessionResourceNotFoundRunError(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSessionResourceNotFoundRunErrorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSessionResourceNotFoundRunErrorTypeEnum string
 
 const (
 	BetaManagedAgentsSessionResourceNotFoundRunErrorTypeEnumSessionResourceNotFoundError BetaManagedAgentsSessionResourceNotFoundRunErrorTypeEnum = "session_resource_not_found_error"
 )
+
+func (value BetaManagedAgentsSessionResourceNotFoundRunErrorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSessionResourceNotFoundRunErrorTypeEnumSessionResourceNotFoundError,
+	)
+}
 
 func (value *BetaManagedAgentsSessionResourceNotFoundRunErrorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

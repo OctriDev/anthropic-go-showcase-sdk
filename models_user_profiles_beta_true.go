@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaCreateUserProfileRequest Typed representation of the `BetaCreateUserProfileRequest` API schema.
 type BetaCreateUserProfileRequest struct {
 	// ExternalId Platform's own identifier for this user. Not enforced unique. Maximum 255 characters.
 	ExternalId *string `json:"external_id,omitempty"`
@@ -45,7 +44,6 @@ func NewBetaCreateUserProfileRequest(fields BetaCreateUserProfileRequest) (*Beta
 	return ConstructModel(fields)
 }
 
-// BetaListUserProfilesResponse Typed representation of the `BetaListUserProfilesResponse` API schema.
 type BetaListUserProfilesResponse struct {
 	// Data User profiles on this page.
 	Data []BetaUserProfile `json:"data"`

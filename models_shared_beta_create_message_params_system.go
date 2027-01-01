@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaCreateMessageParamsSystem represents a union type.
 type BetaCreateMessageParamsSystem struct {
 	String                     *string
 	ListOfBetaRequestTextBlock *[]BetaRequestTextBlock

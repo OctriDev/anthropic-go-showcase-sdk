@@ -5,14 +5,10 @@ package sdk
 
 import "encoding/json"
 
-// ErrorResponse Typed representation of the `ErrorResponse` API schema.
 type ErrorResponse struct {
-	// Error Required API value serialized in the `error` wire field.
-	Error ErrorResponseError `json:"error"`
-	// RequestId Required `string` value serialized in the `request_id` wire field.
-	RequestId *string `json:"request_id"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Error     ErrorResponseError `json:"error"`
+	RequestId *string            `json:"request_id"`
+	Type      string             `json:"type"`
 }
 
 func (value *ErrorResponse) UnmarshalJSON(data []byte) error {
@@ -42,7 +38,6 @@ func NewErrorResponse(fields ErrorResponse) (*ErrorResponse, error) {
 	return ConstructModel(fields)
 }
 
-// ErrorResponseError represents a union type.
 type ErrorResponseError struct {
 	InvalidRequestError *InvalidRequestError
 	AuthenticationError *AuthenticationError
@@ -60,7 +55,6 @@ type ErrorResponseError struct {
 
 func (u *ErrorResponseError) UnmarshalJSON(data []byte) error {
 	*u = ErrorResponseError{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -110,101 +104,39 @@ func (u *ErrorResponseError) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[InvalidRequestError](data); err == nil && keepsEveryKey(raw, *member) {
-			u.InvalidRequestError = member
-			return nil
-		}
-		if member, err := decodeMember[AuthenticationError](data); err == nil && keepsEveryKey(raw, *member) {
-			u.AuthenticationError = member
-			return nil
-		}
-		if member, err := decodeMember[BillingError](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BillingError = member
-			return nil
-		}
-		if member, err := decodeMember[PermissionError](data); err == nil && keepsEveryKey(raw, *member) {
-			u.PermissionError = member
-			return nil
-		}
-		if member, err := decodeMember[NotFoundError](data); err == nil && keepsEveryKey(raw, *member) {
-			u.NotFoundError = member
-			return nil
-		}
-		if member, err := decodeMember[RateLimitError](data); err == nil && keepsEveryKey(raw, *member) {
-			u.RateLimitError = member
-			return nil
-		}
-		if member, err := decodeMember[GatewayTimeoutError](data); err == nil && keepsEveryKey(raw, *member) {
-			u.GatewayTimeoutError = member
-			return nil
-		}
-		if member, err := decodeMember[APIError](data); err == nil && keepsEveryKey(raw, *member) {
-			u.APIError = member
-			return nil
-		}
-		if member, err := decodeMember[OverloadedError](data); err == nil && keepsEveryKey(raw, *member) {
-			u.OverloadedError = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(InvalidRequestError); closest.offer(member) {
+		*u = ErrorResponseError{InvalidRequestError: member}
 	}
-	if member, err := decodeMember[InvalidRequestError](data); err == nil && hasContent(member) {
-		u.InvalidRequestError = member
+	if member := new(AuthenticationError); closest.offer(member) {
+		*u = ErrorResponseError{AuthenticationError: member}
+	}
+	if member := new(BillingError); closest.offer(member) {
+		*u = ErrorResponseError{BillingError: member}
+	}
+	if member := new(PermissionError); closest.offer(member) {
+		*u = ErrorResponseError{PermissionError: member}
+	}
+	if member := new(NotFoundError); closest.offer(member) {
+		*u = ErrorResponseError{NotFoundError: member}
+	}
+	if member := new(RateLimitError); closest.offer(member) {
+		*u = ErrorResponseError{RateLimitError: member}
+	}
+	if member := new(GatewayTimeoutError); closest.offer(member) {
+		*u = ErrorResponseError{GatewayTimeoutError: member}
+	}
+	if member := new(APIError); closest.offer(member) {
+		*u = ErrorResponseError{APIError: member}
+	}
+	if member := new(OverloadedError); closest.offer(member) {
+		*u = ErrorResponseError{OverloadedError: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[AuthenticationError](data); err == nil && hasContent(member) {
-		u.AuthenticationError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BillingError](data); err == nil && hasContent(member) {
-		u.BillingError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[PermissionError](data); err == nil && hasContent(member) {
-		u.PermissionError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[NotFoundError](data); err == nil && hasContent(member) {
-		u.NotFoundError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[RateLimitError](data); err == nil && hasContent(member) {
-		u.RateLimitError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[GatewayTimeoutError](data); err == nil && hasContent(member) {
-		u.GatewayTimeoutError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[APIError](data); err == nil && hasContent(member) {
-		u.APIError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[OverloadedError](data); err == nil && hasContent(member) {
-		u.OverloadedError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

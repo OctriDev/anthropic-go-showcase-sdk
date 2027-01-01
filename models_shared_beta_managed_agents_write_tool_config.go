@@ -7,12 +7,9 @@ import "encoding/json"
 
 // BetaManagedAgentsWriteToolConfig Configuration for the write tool.
 type BetaManagedAgentsWriteToolConfig struct {
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
-	// Name Required `string` value serialized in the `name` wire field.
-	Name string `json:"name"`
-	// Enabled Required `boolean` value serialized in the `enabled` wire field.
-	Enabled bool `json:"enabled"`
+	Type    string `json:"type"`
+	Name    string `json:"name"`
+	Enabled bool   `json:"enabled"`
 	// PermissionPolicy Permission policy for tool execution.
 	PermissionPolicy BetaManagedAgentsPermissionPolicy `json:"permission_policy"`
 }

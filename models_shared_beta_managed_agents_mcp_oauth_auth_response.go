@@ -10,12 +10,10 @@ import (
 
 // BetaManagedAgentsMcpOauthAuthResponse OAuth credential details for an MCP server.
 type BetaManagedAgentsMcpOauthAuthResponse struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsMcpOauthAuthResponseTypeEnum `json:"type"`
 	// McpServerUrl URL of the MCP server this credential authenticates against.
-	McpServerUrl string `json:"mcp_server_url"`
-	// ExpiresAt Optional API value serialized in the `expires_at` wire field.
-	ExpiresAt *string `json:"expires_at,omitempty"`
+	McpServerUrl string  `json:"mcp_server_url"`
+	ExpiresAt    *string `json:"expires_at,omitempty"`
 	// Refresh Refresh token configuration, if the credential supports token refresh.
 	Refresh *BetaManagedAgentsMcpOauthRefreshResponse `json:"refresh,omitempty"`
 }
@@ -52,12 +50,18 @@ func NewBetaManagedAgentsMcpOauthAuthResponse(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsMcpOauthAuthResponseTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsMcpOauthAuthResponseTypeEnum string
 
 const (
 	BetaManagedAgentsMcpOauthAuthResponseTypeEnumMcpOauth BetaManagedAgentsMcpOauthAuthResponseTypeEnum = "mcp_oauth"
 )
+
+func (value BetaManagedAgentsMcpOauthAuthResponseTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsMcpOauthAuthResponseTypeEnumMcpOauth,
+	)
+}
 
 func (value *BetaManagedAgentsMcpOauthAuthResponseTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

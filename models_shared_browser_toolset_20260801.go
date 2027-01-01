@@ -14,8 +14,7 @@ type BrowserToolset20260801 struct {
 	CacheControl *CacheControlEphemeral `json:"cache_control,omitempty"`
 	// Configs Sparse per-member overrides, keyed by member name. Absent, null, and {} are equivalent; a member's defaults apply wherever its key is absent.
 	Configs *BrowserToolsetConfigs `json:"configs,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type    string                 `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }

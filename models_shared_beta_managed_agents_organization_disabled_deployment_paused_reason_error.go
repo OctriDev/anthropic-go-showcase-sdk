@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonError The deployment's organization is disabled.
 type BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonError struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonErrorTypeEnum `json:"type"`
 }
 
@@ -46,12 +45,18 @@ func NewBetaManagedAgentsOrganizationDisabledDeploymentPausedReasonError(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonErrorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonErrorTypeEnum string
 
 const (
 	BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonErrorTypeEnumOrganizationDisabledError BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonErrorTypeEnum = "organization_disabled_error"
 )
+
+func (value BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonErrorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonErrorTypeEnumOrganizationDisabledError,
+	)
+}
 
 func (value *BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonErrorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

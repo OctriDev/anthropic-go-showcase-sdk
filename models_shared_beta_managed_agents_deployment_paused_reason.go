@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsDeploymentPausedReason represents a union type.
 type BetaManagedAgentsDeploymentPausedReason struct {
 	BetaManagedAgentsManualDeploymentPausedReason *BetaManagedAgentsManualDeploymentPausedReason
 	BetaManagedAgentsErrorDeploymentPausedReason  *BetaManagedAgentsErrorDeploymentPausedReason
@@ -16,7 +15,6 @@ type BetaManagedAgentsDeploymentPausedReason struct {
 
 func (u *BetaManagedAgentsDeploymentPausedReason) UnmarshalJSON(data []byte) error {
 	*u = BetaManagedAgentsDeploymentPausedReason{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -38,37 +36,18 @@ func (u *BetaManagedAgentsDeploymentPausedReason) UnmarshalJSON(data []byte) err
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaManagedAgentsManualDeploymentPausedReason](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsManualDeploymentPausedReason = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsErrorDeploymentPausedReason](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsErrorDeploymentPausedReason = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaManagedAgentsManualDeploymentPausedReason); closest.offer(member) {
+		*u = BetaManagedAgentsDeploymentPausedReason{BetaManagedAgentsManualDeploymentPausedReason: member}
 	}
-	if member, err := decodeMember[BetaManagedAgentsManualDeploymentPausedReason](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsManualDeploymentPausedReason = member
+	if member := new(BetaManagedAgentsErrorDeploymentPausedReason); closest.offer(member) {
+		*u = BetaManagedAgentsDeploymentPausedReason{BetaManagedAgentsErrorDeploymentPausedReason: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaManagedAgentsErrorDeploymentPausedReason](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsErrorDeploymentPausedReason = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

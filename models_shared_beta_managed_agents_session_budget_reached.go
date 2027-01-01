@@ -13,7 +13,6 @@ import (
 // cannot measure). Raise the budget to continue — or, if raising is rejected because a model has no
 // list price, remove the budget.
 type BetaManagedAgentsSessionBudgetReached struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSessionBudgetReachedTypeEnum `json:"type"`
 }
 
@@ -49,12 +48,18 @@ func NewBetaManagedAgentsSessionBudgetReached(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSessionBudgetReachedTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSessionBudgetReachedTypeEnum string
 
 const (
 	BetaManagedAgentsSessionBudgetReachedTypeEnumBudgetReached BetaManagedAgentsSessionBudgetReachedTypeEnum = "budget_reached"
 )
+
+func (value BetaManagedAgentsSessionBudgetReachedTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSessionBudgetReachedTypeEnumBudgetReached,
+	)
+}
 
 func (value *BetaManagedAgentsSessionBudgetReachedTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

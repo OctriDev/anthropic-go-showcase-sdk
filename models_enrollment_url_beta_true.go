@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaEnrollmentUrl Typed representation of the `BetaEnrollmentUrl` API schema.
 type BetaEnrollmentUrl struct {
 	// Url Enrollment URL to send to the end user. Valid until `expires_at`.
 	Url string `json:"url"`
@@ -68,3 +67,10 @@ type BetaEnrollmentUrlTypeEnum string
 const (
 	BetaEnrollmentUrlTypeEnumEnrollmentUrl BetaEnrollmentUrlTypeEnum = "enrollment_url"
 )
+
+func (value BetaEnrollmentUrlTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaEnrollmentUrlTypeEnumEnrollmentUrl,
+	)
+}

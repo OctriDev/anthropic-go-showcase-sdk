@@ -5,9 +5,7 @@ package sdk
 
 import "encoding/json"
 
-// BetaTool Typed representation of the `BetaTool` API schema.
 type BetaTool struct {
-	// Type Optional API value serialized in the `type` wire field.
 	Type *string `json:"type,omitempty"`
 	// Description Description of what this tool does.
 	//
@@ -32,12 +30,10 @@ type BetaTool struct {
 	// rather than buffering the full JSON output. When false, streaming is disabled for this tool even
 	// if the fine-grained-tool-streaming beta is active. When null (default), uses the default behavior
 	// based on beta headers.
-	EagerInputStreaming *bool `json:"eager_input_streaming,omitempty"`
-	// AllowedCallers Optional array value serialized in the `allowed_callers` wire field.
-	AllowedCallers []BetaAllowedCaller `json:"allowed_callers,omitempty"`
+	EagerInputStreaming *bool               `json:"eager_input_streaming,omitempty"`
+	AllowedCallers      []BetaAllowedCaller `json:"allowed_callers,omitempty"`
 	// DeferLoading If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
-	DeferLoading *bool `json:"defer_loading,omitempty"`
-	// InputExamples Optional array value serialized in the `input_examples` wire field.
+	DeferLoading  *bool                      `json:"defer_loading,omitempty"`
 	InputExamples []map[string]BetaJsonValue `json:"input_examples,omitempty"`
 	// NullFields names the fields to send as null, such as "Type".
 	NullFields []string `json:"-"`
@@ -92,12 +88,9 @@ func NewBetaTool(fields BetaTool) (*BetaTool, error) {
 // BetaToolChangeMCPToolReference Reference to a single MCP tool by its server and remote name — the
 // same “server_name“/“name“ pair “mcp_tool_use“ carries.
 type BetaToolChangeMCPToolReference struct {
-	// Name Required `string` value serialized in the `name` wire field.
-	Name string `json:"name"`
-	// ServerName Required `string` value serialized in the `server_name` wire field.
+	Name       string `json:"name"`
 	ServerName string `json:"server_name"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type       string `json:"type"`
 }
 
 func (value *BetaToolChangeMCPToolReference) UnmarshalJSON(data []byte) error {
@@ -129,10 +122,8 @@ func NewBetaToolChangeMCPToolReference(fields BetaToolChangeMCPToolReference) (*
 
 // BetaToolChangeMCPToolsetReference Reference to every tool in the named MCP server's toolset.
 type BetaToolChangeMCPToolsetReference struct {
-	// ServerName Required `string` value serialized in the `server_name` wire field.
 	ServerName string `json:"server_name"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type       string `json:"type"`
 }
 
 func (value *BetaToolChangeMCPToolsetReference) UnmarshalJSON(data []byte) error {
@@ -169,9 +160,7 @@ func NewBetaToolChangeMCPToolsetReference(
 // server assigns to MCP-resolved tools — use “mcp_tool_reference“ or
 // “mcp_toolset_reference“ for those.
 type BetaToolChangeToolReference struct {
-	// Name Required `string` value serialized in the `name` wire field.
 	Name string `json:"name"`
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 }
 
@@ -210,9 +199,8 @@ type BetaToolChoiceAny struct {
 	// DisableParallelToolUse Whether to disable parallel tool use.
 	//
 	// Defaults to `false`. If set to `true`, the model will output exactly one tool use.
-	DisableParallelToolUse *bool `json:"disable_parallel_tool_use,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	DisableParallelToolUse *bool  `json:"disable_parallel_tool_use,omitempty"`
+	Type                   string `json:"type"`
 }
 
 func (value *BetaToolChoiceAny) UnmarshalJSON(data []byte) error {
@@ -247,9 +235,8 @@ type BetaToolChoiceAuto struct {
 	// DisableParallelToolUse Whether to disable parallel tool use.
 	//
 	// Defaults to `false`. If set to `true`, the model will output at most one tool use.
-	DisableParallelToolUse *bool `json:"disable_parallel_tool_use,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	DisableParallelToolUse *bool  `json:"disable_parallel_tool_use,omitempty"`
+	Type                   string `json:"type"`
 }
 
 func (value *BetaToolChoiceAuto) UnmarshalJSON(data []byte) error {
@@ -281,7 +268,6 @@ func NewBetaToolChoiceAuto(fields BetaToolChoiceAuto) (*BetaToolChoiceAuto, erro
 
 // BetaToolChoiceNone The model will not be allowed to use tools.
 type BetaToolChoiceNone struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 }
 
@@ -320,7 +306,6 @@ type BetaToolChoiceTool struct {
 	DisableParallelToolUse *bool `json:"disable_parallel_tool_use,omitempty"`
 	// Name The name of the tool to use.
 	Name string `json:"name"`
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 }
 
@@ -351,9 +336,7 @@ func NewBetaToolChoiceTool(fields BetaToolChoiceTool) (*BetaToolChoiceTool, erro
 	return ConstructModel(fields)
 }
 
-// BetaToolSearchToolBM2520251119 Typed representation of the `BetaToolSearchToolBM25_20251119` API schema.
 type BetaToolSearchToolBM2520251119 struct {
-	// AllowedCallers Optional array value serialized in the `allowed_callers` wire field.
 	AllowedCallers []BetaAllowedCaller `json:"allowed_callers,omitempty"`
 	// CacheControl Create a cache control breakpoint at this content block.
 	CacheControl *BetaCacheControlEphemeral `json:"cache_control,omitempty"`
@@ -364,9 +347,8 @@ type BetaToolSearchToolBM2520251119 struct {
 	// This is how the tool will be called by the model and in `tool_use` blocks.
 	Name string `json:"name"`
 	// Strict When true, guarantees schema validation on tool names and inputs
-	Strict *bool `json:"strict,omitempty"`
-	// Type Required enumerated value serialized in the `type` wire field.
-	Type BetaToolSearchToolBM2520251119TypeEnum `json:"type"`
+	Strict *bool                                  `json:"strict,omitempty"`
+	Type   BetaToolSearchToolBM2520251119TypeEnum `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }
@@ -407,7 +389,6 @@ func NewBetaToolSearchToolBM2520251119(fields BetaToolSearchToolBM2520251119) (*
 	return ConstructModel(fields)
 }
 
-// BetaToolSearchToolBM2520251119TypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaToolSearchToolBM2520251119TypeEnum string
 
 const (
@@ -415,9 +396,7 @@ const (
 	BetaToolSearchToolBM2520251119TypeEnumToolSearchToolBm25         BetaToolSearchToolBM2520251119TypeEnum = "tool_search_tool_bm25"
 )
 
-// BetaToolSearchToolRegex20251119 Typed representation of the `BetaToolSearchToolRegex_20251119` API schema.
 type BetaToolSearchToolRegex20251119 struct {
-	// AllowedCallers Optional array value serialized in the `allowed_callers` wire field.
 	AllowedCallers []BetaAllowedCaller `json:"allowed_callers,omitempty"`
 	// CacheControl Create a cache control breakpoint at this content block.
 	CacheControl *BetaCacheControlEphemeral `json:"cache_control,omitempty"`
@@ -428,9 +407,8 @@ type BetaToolSearchToolRegex20251119 struct {
 	// This is how the tool will be called by the model and in `tool_use` blocks.
 	Name string `json:"name"`
 	// Strict When true, guarantees schema validation on tool names and inputs
-	Strict *bool `json:"strict,omitempty"`
-	// Type Required enumerated value serialized in the `type` wire field.
-	Type BetaToolSearchToolRegex20251119TypeEnum `json:"type"`
+	Strict *bool                                   `json:"strict,omitempty"`
+	Type   BetaToolSearchToolRegex20251119TypeEnum `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }
@@ -473,7 +451,6 @@ func NewBetaToolSearchToolRegex20251119(
 	return ConstructModel(fields)
 }
 
-// BetaToolSearchToolRegex20251119TypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaToolSearchToolRegex20251119TypeEnum string
 
 const (
@@ -481,7 +458,6 @@ const (
 	BetaToolSearchToolRegex20251119TypeEnumToolSearchToolRegex         BetaToolSearchToolRegex20251119TypeEnum = "tool_search_tool_regex"
 )
 
-// BetaToolSearchToolResultErrorCode Typed representation of the `BetaToolSearchToolResultErrorCode` API schema.
 type BetaToolSearchToolResultErrorCode string
 
 const (
@@ -491,12 +467,9 @@ const (
 	BetaToolSearchToolResultErrorCodeExecutionTimeExceeded BetaToolSearchToolResultErrorCode = "execution_time_exceeded"
 )
 
-// BetaToolUsesKeep Typed representation of the `BetaToolUsesKeep` API schema.
 type BetaToolUsesKeep struct {
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
-	// Value Required `integer` value serialized in the `value` wire field.
-	Value int64 `json:"value"`
+	Type  string `json:"type"`
+	Value int64  `json:"value"`
 }
 
 func (value *BetaToolUsesKeep) UnmarshalJSON(data []byte) error {
@@ -529,12 +502,9 @@ func NewBetaToolUsesKeep(fields BetaToolUsesKeep) (*BetaToolUsesKeep, error) {
 	return ConstructModel(fields)
 }
 
-// BetaToolUsesTrigger Typed representation of the `BetaToolUsesTrigger` API schema.
 type BetaToolUsesTrigger struct {
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
-	// Value Required `integer` value serialized in the `value` wire field.
-	Value int64 `json:"value"`
+	Type  string `json:"type"`
+	Value int64  `json:"value"`
 }
 
 func (value *BetaToolUsesTrigger) UnmarshalJSON(data []byte) error {
@@ -567,7 +537,6 @@ func NewBetaToolUsesTrigger(fields BetaToolUsesTrigger) (*BetaToolUsesTrigger, e
 	return ConstructModel(fields)
 }
 
-// BetaToolChoice represents a union type.
 type BetaToolChoice struct {
 	BetaToolChoiceAuto *BetaToolChoiceAuto
 	BetaToolChoiceAny  *BetaToolChoiceAny
@@ -580,7 +549,6 @@ type BetaToolChoice struct {
 
 func (u *BetaToolChoice) UnmarshalJSON(data []byte) error {
 	*u = BetaToolChoice{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -610,51 +578,24 @@ func (u *BetaToolChoice) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaToolChoiceAuto](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaToolChoiceAuto = member
-			return nil
-		}
-		if member, err := decodeMember[BetaToolChoiceAny](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaToolChoiceAny = member
-			return nil
-		}
-		if member, err := decodeMember[BetaToolChoiceTool](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaToolChoiceTool = member
-			return nil
-		}
-		if member, err := decodeMember[BetaToolChoiceNone](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaToolChoiceNone = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaToolChoiceAuto); closest.offer(member) {
+		*u = BetaToolChoice{BetaToolChoiceAuto: member}
 	}
-	if member, err := decodeMember[BetaToolChoiceAuto](data); err == nil && hasContent(member) {
-		u.BetaToolChoiceAuto = member
+	if member := new(BetaToolChoiceAny); closest.offer(member) {
+		*u = BetaToolChoice{BetaToolChoiceAny: member}
+	}
+	if member := new(BetaToolChoiceTool); closest.offer(member) {
+		*u = BetaToolChoice{BetaToolChoiceTool: member}
+	}
+	if member := new(BetaToolChoiceNone); closest.offer(member) {
+		*u = BetaToolChoice{BetaToolChoiceNone: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaToolChoiceAny](data); err == nil && hasContent(member) {
-		u.BetaToolChoiceAny = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaToolChoiceTool](data); err == nil && hasContent(member) {
-		u.BetaToolChoiceTool = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaToolChoiceNone](data); err == nil && hasContent(member) {
-		u.BetaToolChoiceNone = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

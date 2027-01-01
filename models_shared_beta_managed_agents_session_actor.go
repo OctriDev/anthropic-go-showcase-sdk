@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsSessionActor Attribution for a write made by an agent during a session, through the mounted filesystem at `/mnt/memory/`.
 type BetaManagedAgentsSessionActor struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSessionActorTypeEnum `json:"type"`
 	// SessionId ID of the session that performed the write (a `sesn_...` value). Look up the session via Retrieve a session for further provenance.
 	SessionId string `json:"session_id"`
@@ -49,12 +48,18 @@ func NewBetaManagedAgentsSessionActor(fields BetaManagedAgentsSessionActor) (*Be
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSessionActorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSessionActorTypeEnum string
 
 const (
 	BetaManagedAgentsSessionActorTypeEnumSessionActor BetaManagedAgentsSessionActorTypeEnum = "session_actor"
 )
+
+func (value BetaManagedAgentsSessionActorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSessionActorTypeEnumSessionActor,
+	)
+}
 
 func (value *BetaManagedAgentsSessionActorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

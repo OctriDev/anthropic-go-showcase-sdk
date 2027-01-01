@@ -3,7 +3,6 @@
 
 package sdk
 
-// StopReason Typed representation of the `StopReason` API schema.
 type StopReason string
 
 const (

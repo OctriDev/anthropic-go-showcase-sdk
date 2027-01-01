@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsSessionRetriesExhausted The turn ended because repeated errors exhausted the retry budget or an error escalated to `retry_status: 'exhausted'`.
 type BetaManagedAgentsSessionRetriesExhausted struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSessionRetriesExhaustedTypeEnum `json:"type"`
 }
 
@@ -46,12 +45,18 @@ func NewBetaManagedAgentsSessionRetriesExhausted(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSessionRetriesExhaustedTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSessionRetriesExhaustedTypeEnum string
 
 const (
 	BetaManagedAgentsSessionRetriesExhaustedTypeEnumRetriesExhausted BetaManagedAgentsSessionRetriesExhaustedTypeEnum = "retries_exhausted"
 )
+
+func (value BetaManagedAgentsSessionRetriesExhaustedTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSessionRetriesExhaustedTypeEnumRetriesExhausted,
+	)
+}
 
 func (value *BetaManagedAgentsSessionRetriesExhaustedTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

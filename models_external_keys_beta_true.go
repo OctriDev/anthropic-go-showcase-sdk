@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaExternalKeyCreateParams Typed representation of the `BetaExternalKeyCreateParams` API schema.
 type BetaExternalKeyCreateParams struct {
 	// DisplayName Human-friendly display name.
 	DisplayName *string `json:"display_name,omitempty"`
@@ -55,7 +54,6 @@ func NewBetaExternalKeyCreateParams(fields BetaExternalKeyCreateParams) (*BetaEx
 
 // BetaExternalKeyListResponse Opaque-cursor page of external keys, ordered by creation time (newest first).
 type BetaExternalKeyListResponse struct {
-	// Data Required array value serialized in the `data` wire field.
 	Data []BetaExternalKey `json:"data"`
 	// NextPage Opaque cursor for the next page, or null if no more results. Pass as `?page=` to fetch the next page.
 	NextPage *string `json:"next_page"`
@@ -108,7 +106,6 @@ func (value *BetaExternalKeyListResponse) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// BetaExternalKeyCreateParamsProviderConfig represents a union type.
 type BetaExternalKeyCreateParamsProviderConfig struct {
 	BetaAwsExternalKeyConfig         *BetaAwsExternalKeyConfig
 	BetaGcpExternalKeyConfig         *BetaGcpExternalKeyConfig
@@ -120,7 +117,6 @@ type BetaExternalKeyCreateParamsProviderConfig struct {
 
 func (u *BetaExternalKeyCreateParamsProviderConfig) UnmarshalJSON(data []byte) error {
 	*u = BetaExternalKeyCreateParamsProviderConfig{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -146,42 +142,21 @@ func (u *BetaExternalKeyCreateParamsProviderConfig) UnmarshalJSON(data []byte) e
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaAwsExternalKeyConfig](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaAwsExternalKeyConfig = member
-			return nil
-		}
-		if member, err := decodeMember[BetaGcpExternalKeyConfig](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaGcpExternalKeyConfig = member
-			return nil
-		}
-		if member, err := decodeMember[BetaAzureExternalKeyConfigParams](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaAzureExternalKeyConfigParams = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaAwsExternalKeyConfig); closest.offer(member) {
+		*u = BetaExternalKeyCreateParamsProviderConfig{BetaAwsExternalKeyConfig: member}
 	}
-	if member, err := decodeMember[BetaAwsExternalKeyConfig](data); err == nil && hasContent(member) {
-		u.BetaAwsExternalKeyConfig = member
+	if member := new(BetaGcpExternalKeyConfig); closest.offer(member) {
+		*u = BetaExternalKeyCreateParamsProviderConfig{BetaGcpExternalKeyConfig: member}
+	}
+	if member := new(BetaAzureExternalKeyConfigParams); closest.offer(member) {
+		*u = BetaExternalKeyCreateParamsProviderConfig{BetaAzureExternalKeyConfigParams: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaGcpExternalKeyConfig](data); err == nil && hasContent(member) {
-		u.BetaGcpExternalKeyConfig = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaAzureExternalKeyConfigParams](data); err == nil && hasContent(member) {
-		u.BetaAzureExternalKeyConfigParams = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

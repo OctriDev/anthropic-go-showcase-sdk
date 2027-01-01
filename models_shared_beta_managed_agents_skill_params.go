@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsSkillParams represents a union type.
 type BetaManagedAgentsSkillParams struct {
 	BetaManagedAgentsAnthropicSkillParams *BetaManagedAgentsAnthropicSkillParams
 	BetaManagedAgentsCustomSkillParams    *BetaManagedAgentsCustomSkillParams
@@ -16,7 +15,6 @@ type BetaManagedAgentsSkillParams struct {
 
 func (u *BetaManagedAgentsSkillParams) UnmarshalJSON(data []byte) error {
 	*u = BetaManagedAgentsSkillParams{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -38,33 +36,18 @@ func (u *BetaManagedAgentsSkillParams) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaManagedAgentsAnthropicSkillParams](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsAnthropicSkillParams = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsCustomSkillParams](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsCustomSkillParams = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaManagedAgentsAnthropicSkillParams); closest.offer(member) {
+		*u = BetaManagedAgentsSkillParams{BetaManagedAgentsAnthropicSkillParams: member}
 	}
-	if member, err := decodeMember[BetaManagedAgentsAnthropicSkillParams](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsAnthropicSkillParams = member
+	if member := new(BetaManagedAgentsCustomSkillParams); closest.offer(member) {
+		*u = BetaManagedAgentsSkillParams{BetaManagedAgentsCustomSkillParams: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaManagedAgentsCustomSkillParams](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsCustomSkillParams = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

@@ -9,7 +9,6 @@ import "encoding/json"
 // agent to everything needed to run it autonomously: an environment, credentials, initial events,
 // and an optional schedule.
 type BetaManagedAgentsDeployment struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsDeploymentTypeEnum `json:"type"`
 	// Id Unique identifier for this deployment.
 	Id string `json:"id"`
@@ -106,9 +105,15 @@ func (value *BetaManagedAgentsDeployment) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// BetaManagedAgentsDeploymentTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsDeploymentTypeEnum string
 
 const (
 	BetaManagedAgentsDeploymentTypeEnumDeployment BetaManagedAgentsDeploymentTypeEnum = "deployment"
 )
+
+func (value BetaManagedAgentsDeploymentTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsDeploymentTypeEnumDeployment,
+	)
+}

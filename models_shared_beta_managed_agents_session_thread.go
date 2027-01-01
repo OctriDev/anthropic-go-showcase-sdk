@@ -7,7 +7,6 @@ import "encoding/json"
 
 // BetaManagedAgentsSessionThread An execution thread within a `session`. Each session has one primary thread plus zero or more child threads spawned by the coordinator.
 type BetaManagedAgentsSessionThread struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSessionThreadTypeEnum `json:"type"`
 	// Id Unique identifier for this thread.
 	Id string `json:"id"`
@@ -84,9 +83,15 @@ func (value *BetaManagedAgentsSessionThread) bindResource(state *resourceState) 
 	value.resource = state
 }
 
-// BetaManagedAgentsSessionThreadTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSessionThreadTypeEnum string
 
 const (
 	BetaManagedAgentsSessionThreadTypeEnumSessionThread BetaManagedAgentsSessionThreadTypeEnum = "session_thread"
 )
+
+func (value BetaManagedAgentsSessionThreadTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSessionThreadTypeEnumSessionThread,
+	)
+}

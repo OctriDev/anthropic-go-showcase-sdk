@@ -5,20 +5,14 @@ package sdk
 
 import "encoding/json"
 
-// RequestSearchResultBlock Typed representation of the `RequestSearchResultBlock` API schema.
 type RequestSearchResultBlock struct {
 	// CacheControl Create a cache control breakpoint at this content block.
-	CacheControl *CacheControlEphemeral `json:"cache_control,omitempty"`
-	// Citations Optional object value serialized in the `citations` wire field.
-	Citations *RequestCitationsConfig `json:"citations,omitempty"`
-	// Content Required array value serialized in the `content` wire field.
-	Content []RequestTextBlock `json:"content"`
-	// Source Required `string` value serialized in the `source` wire field.
-	Source string `json:"source"`
-	// Title Required `string` value serialized in the `title` wire field.
-	Title string `json:"title"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	CacheControl *CacheControlEphemeral  `json:"cache_control,omitempty"`
+	Citations    *RequestCitationsConfig `json:"citations,omitempty"`
+	Content      []RequestTextBlock      `json:"content"`
+	Source       string                  `json:"source"`
+	Title        string                  `json:"title"`
+	Type         string                  `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }
@@ -59,7 +53,6 @@ func NewRequestSearchResultBlock(fields RequestSearchResultBlock) (*RequestSearc
 	return ConstructModel(fields)
 }
 
-// RequestSearchResultLocationCitation Typed representation of the `RequestSearchResultLocationCitation` API schema.
 type RequestSearchResultLocationCitation struct {
 	// CitedText The full text of the cited block range, concatenated.
 	//
@@ -75,15 +68,12 @@ type RequestSearchResultLocationCitation struct {
 	// SearchResultIndex 0-based index of the cited search result among all `search_result` content blocks in the request, in the order they appear across messages and tool results.
 	//
 	// Counted separately from `document_index`; server-side web search results are not included in this count.
-	SearchResultIndex int64 `json:"search_result_index"`
-	// Source Required `string` value serialized in the `source` wire field.
-	Source string `json:"source"`
+	SearchResultIndex int64  `json:"search_result_index"`
+	Source            string `json:"source"`
 	// StartBlockIndex 0-based index of the first cited block in the source's `content` array.
-	StartBlockIndex int64 `json:"start_block_index"`
-	// Title Required `string` value serialized in the `title` wire field.
-	Title *string `json:"title"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	StartBlockIndex int64   `json:"start_block_index"`
+	Title           *string `json:"title"`
+	Type            string  `json:"type"`
 }
 
 func (value *RequestSearchResultLocationCitation) UnmarshalJSON(data []byte) error {

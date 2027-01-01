@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsSessionRateLimitedRunError Session creation was rejected due to rate limiting. The schedule keeps firing; subsequent runs may succeed.
 type BetaManagedAgentsSessionRateLimitedRunError struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSessionRateLimitedRunErrorTypeEnum `json:"type"`
 	// Message Human-readable error description.
 	Message string `json:"message"`
@@ -48,12 +47,18 @@ func NewBetaManagedAgentsSessionRateLimitedRunError(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSessionRateLimitedRunErrorTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSessionRateLimitedRunErrorTypeEnum string
 
 const (
 	BetaManagedAgentsSessionRateLimitedRunErrorTypeEnumSessionRateLimitedError BetaManagedAgentsSessionRateLimitedRunErrorTypeEnum = "session_rate_limited_error"
 )
+
+func (value BetaManagedAgentsSessionRateLimitedRunErrorTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSessionRateLimitedRunErrorTypeEnumSessionRateLimitedError,
+	)
+}
 
 func (value *BetaManagedAgentsSessionRateLimitedRunErrorTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

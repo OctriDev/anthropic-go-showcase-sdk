@@ -5,14 +5,10 @@ package sdk
 
 import "encoding/json"
 
-// ContentBlockDeltaEvent Typed representation of the `ContentBlockDeltaEvent` API schema.
 type ContentBlockDeltaEvent struct {
-	// Delta Required API value serialized in the `delta` wire field.
 	Delta ContentBlockDeltaEventDelta `json:"delta"`
-	// Index Required `integer` value serialized in the `index` wire field.
-	Index int64 `json:"index"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Index int64                       `json:"index"`
+	Type  string                      `json:"type"`
 }
 
 func (value *ContentBlockDeltaEvent) UnmarshalJSON(data []byte) error {

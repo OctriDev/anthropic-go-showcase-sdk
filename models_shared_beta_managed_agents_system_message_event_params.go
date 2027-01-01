@@ -14,7 +14,6 @@ import (
 // immediately follow the `user.message`, `user.tool_result`, or `user.custom_tool_result` it
 // accompanies. Only supported on models that accept mid-conversation system messages.
 type BetaManagedAgentsSystemMessageEventParams struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSystemMessageEventParamsTypeEnum `json:"type"`
 	// Content System content blocks to append. Text-only.
 	Content []BetaManagedAgentsSystemContentBlock `json:"content"`
@@ -52,12 +51,18 @@ func NewBetaManagedAgentsSystemMessageEventParams(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSystemMessageEventParamsTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSystemMessageEventParamsTypeEnum string
 
 const (
 	BetaManagedAgentsSystemMessageEventParamsTypeEnumSystemMessage BetaManagedAgentsSystemMessageEventParamsTypeEnum = "system.message"
 )
+
+func (value BetaManagedAgentsSystemMessageEventParamsTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSystemMessageEventParamsTypeEnumSystemMessage,
+	)
+}
 
 func (value *BetaManagedAgentsSystemMessageEventParamsTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

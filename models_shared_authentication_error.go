@@ -5,12 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// AuthenticationError Typed representation of the `AuthenticationError` API schema.
 type AuthenticationError struct {
-	// Message Required `string` value serialized in the `message` wire field.
 	Message string `json:"message"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type    string `json:"type"`
 }
 
 func (value *AuthenticationError) UnmarshalJSON(data []byte) error {

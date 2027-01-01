@@ -14,8 +14,7 @@ type BetaManagedAgentsMcpOauthRefreshResponse struct {
 	// Resource OAuth resource indicator.
 	Resource *string `json:"resource,omitempty"`
 	// Scope OAuth scope for the refresh request.
-	Scope *string `json:"scope,omitempty"`
-	// TokenEndpointAuth Required object value serialized in the `token_endpoint_auth` wire field.
+	Scope             *string                                                   `json:"scope,omitempty"`
 	TokenEndpointAuth BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth `json:"token_endpoint_auth"`
 }
 

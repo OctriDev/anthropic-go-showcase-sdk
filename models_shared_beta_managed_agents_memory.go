@@ -14,7 +14,6 @@ import (
 // without fetching content. Memories are addressed by their `mem_...` ID; the path is the create
 // key and can be changed via update.
 type BetaManagedAgentsMemory struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsMemoryTypeEnum `json:"type"`
 	// Id Unique identifier for this memory (a `mem_...` value). Stable across renames; use this ID, not the path, to read, update, or delete the memory.
 	Id string `json:"id"`
@@ -107,12 +106,18 @@ func (value *BetaManagedAgentsMemory) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// BetaManagedAgentsMemoryTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsMemoryTypeEnum string
 
 const (
 	BetaManagedAgentsMemoryTypeEnumMemory BetaManagedAgentsMemoryTypeEnum = "memory"
 )
+
+func (value BetaManagedAgentsMemoryTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsMemoryTypeEnumMemory,
+	)
+}
 
 func (value *BetaManagedAgentsMemoryTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

@@ -5,9 +5,7 @@ package sdk
 
 import "encoding/json"
 
-// BetaCanceledResult Typed representation of the `BetaCanceledResult` API schema.
 type BetaCanceledResult struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 }
 
@@ -38,12 +36,9 @@ func NewBetaCanceledResult(fields BetaCanceledResult) (*BetaCanceledResult, erro
 	return ConstructModel(fields)
 }
 
-// BetaErroredResult Typed representation of the `BetaErroredResult` API schema.
 type BetaErroredResult struct {
-	// Error Required object value serialized in the `error` wire field.
 	Error BetaErrorResponse `json:"error"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type  string            `json:"type"`
 }
 
 func (value *BetaErroredResult) UnmarshalJSON(data []byte) error {
@@ -73,9 +68,7 @@ func NewBetaErroredResult(fields BetaErroredResult) (*BetaErroredResult, error) 
 	return ConstructModel(fields)
 }
 
-// BetaExpiredResult Typed representation of the `BetaExpiredResult` API schema.
 type BetaExpiredResult struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 }
 
@@ -168,12 +161,9 @@ func (value *BetaMessageBatchIndividualResponse) bindResource(state *resourceSta
 	value.resource = state
 }
 
-// BetaSucceededResult Typed representation of the `BetaSucceededResult` API schema.
 type BetaSucceededResult struct {
-	// Message Required object value serialized in the `message` wire field.
 	Message BetaMessage `json:"message"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type    string      `json:"type"`
 }
 
 func (value *BetaSucceededResult) UnmarshalJSON(data []byte) error {
@@ -203,7 +193,6 @@ func NewBetaSucceededResult(fields BetaSucceededResult) (*BetaSucceededResult, e
 	return ConstructModel(fields)
 }
 
-// BetaMessageBatchIndividualResponseResult represents a union type.
 type BetaMessageBatchIndividualResponseResult struct {
 	BetaSucceededResult *BetaSucceededResult
 	BetaErroredResult   *BetaErroredResult
@@ -216,7 +205,6 @@ type BetaMessageBatchIndividualResponseResult struct {
 
 func (u *BetaMessageBatchIndividualResponseResult) UnmarshalJSON(data []byte) error {
 	*u = BetaMessageBatchIndividualResponseResult{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -246,51 +234,24 @@ func (u *BetaMessageBatchIndividualResponseResult) UnmarshalJSON(data []byte) er
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaSucceededResult](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaSucceededResult = member
-			return nil
-		}
-		if member, err := decodeMember[BetaErroredResult](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaErroredResult = member
-			return nil
-		}
-		if member, err := decodeMember[BetaCanceledResult](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaCanceledResult = member
-			return nil
-		}
-		if member, err := decodeMember[BetaExpiredResult](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaExpiredResult = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaSucceededResult); closest.offer(member) {
+		*u = BetaMessageBatchIndividualResponseResult{BetaSucceededResult: member}
 	}
-	if member, err := decodeMember[BetaSucceededResult](data); err == nil && hasContent(member) {
-		u.BetaSucceededResult = member
+	if member := new(BetaErroredResult); closest.offer(member) {
+		*u = BetaMessageBatchIndividualResponseResult{BetaErroredResult: member}
+	}
+	if member := new(BetaCanceledResult); closest.offer(member) {
+		*u = BetaMessageBatchIndividualResponseResult{BetaCanceledResult: member}
+	}
+	if member := new(BetaExpiredResult); closest.offer(member) {
+		*u = BetaMessageBatchIndividualResponseResult{BetaExpiredResult: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaErroredResult](data); err == nil && hasContent(member) {
-		u.BetaErroredResult = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaCanceledResult](data); err == nil && hasContent(member) {
-		u.BetaCanceledResult = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaExpiredResult](data); err == nil && hasContent(member) {
-		u.BetaExpiredResult = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

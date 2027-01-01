@@ -5,14 +5,12 @@ package sdk
 
 import "encoding/json"
 
-// BetaSetSpendLimitParams Typed representation of the `BetaSetSpendLimitParams` API schema.
 type BetaSetSpendLimitParams struct {
 	// Amount Limit amount as a non-negative integer decimal string in the minor unit of the
 	// organization's billing currency (cents for USD): "50000" is $500.00. `null` sets an explicit
 	// no-limit override for this scope and `period` only — each period resolves independently, so caps
 	// for other periods still apply.
-	Amount *string `json:"amount"`
-	// Period Optional enumerated value serialized in the `period` wire field.
+	Amount *string                            `json:"amount"`
 	Period *BetaSetSpendLimitParamsPeriodEnum `json:"period,omitempty"`
 	// Scope Scope selecting a single member of the organization.
 	Scope BetaUserScope `json:"scope"`
@@ -45,7 +43,6 @@ func NewBetaSetSpendLimitParams(fields BetaSetSpendLimitParams) (*BetaSetSpendLi
 	return ConstructModel(fields)
 }
 
-// BetaSetSpendLimitParamsPeriodEnum Optional enumerated value serialized in the `period` wire field.
 type BetaSetSpendLimitParamsPeriodEnum string
 
 const (

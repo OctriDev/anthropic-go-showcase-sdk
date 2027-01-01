@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsURLMCPServerParams URL-based MCP server connection.
 type BetaManagedAgentsURLMCPServerParams struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsURLMCPServerParamsTypeEnum `json:"type"`
 	// Name Unique name for this server, referenced by mcp_toolset configurations. 1-255 characters.
 	Name string `json:"name"`
@@ -56,12 +55,18 @@ func NewBetaManagedAgentsURLMCPServerParams(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsURLMCPServerParamsTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsURLMCPServerParamsTypeEnum string
 
 const (
 	BetaManagedAgentsURLMCPServerParamsTypeEnumUrl BetaManagedAgentsURLMCPServerParamsTypeEnum = "url"
 )
+
+func (value BetaManagedAgentsURLMCPServerParamsTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsURLMCPServerParamsTypeEnumUrl,
+	)
+}
 
 func (value *BetaManagedAgentsURLMCPServerParamsTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

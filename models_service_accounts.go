@@ -31,7 +31,6 @@ func NewBetaServiceAccountUpdateParams(fields BetaServiceAccountUpdateParams) (*
 	return ConstructModel(fields)
 }
 
-// BetaServiceAccountUpdateParamsOrganizationRolePresetEnum Optional enumerated value serialized in the `organization_role` wire field.
 type BetaServiceAccountUpdateParamsOrganizationRolePresetEnum string
 
 const (
@@ -39,7 +38,6 @@ const (
 	BetaServiceAccountUpdateParamsOrganizationRolePresetEnumDeveloper BetaServiceAccountUpdateParamsOrganizationRolePresetEnum = "developer"
 )
 
-// BetaServiceAccountWorkspaceMemberUpdateParams Typed representation of the `BetaServiceAccountWorkspaceMemberUpdateParams` API schema.
 type BetaServiceAccountWorkspaceMemberUpdateParams struct {
 	// WorkspaceRole New role for the service account in this workspace.
 	WorkspaceRole BetaNoBillingWorkspaceRoleSchema `json:"workspace_role"`

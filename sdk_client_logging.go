@@ -262,6 +262,14 @@ func mergeLogging(override *LoggingConfig) LoggingConfig {
 	return l
 }
 
+// isErrorFrame reports whether a frame is an object that says what went wrong.
+func isErrorFrame(data string) bool {
+	var frame struct {
+		Error map[string]json.RawMessage `json:"error"`
+	}
+	return strings.Contains(data, `"error"`) && json.Unmarshal([]byte(data), &frame) == nil && frame.Error != nil
+}
+
 var piiKeys = map[string]struct{}{
 	"authorization": {}, "cookie": {}, "set_cookie": {}, "setcookie": {}, "password": {},
 	"passcode": {}, "secret": {}, "token": {}, "api_key": {}, "apikey": {},

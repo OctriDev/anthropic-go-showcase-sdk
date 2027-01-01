@@ -442,9 +442,7 @@ func coreTransport(timeout time.Duration) SdkNext {
 		if err != nil {
 			return nil, err
 		}
-		for k, v := range req.Headers {
-			httpReq.Header.Set(k, v)
-		}
+		setHeaders(httpReq.Header, req.Headers)
 
 		started := time.Now()
 		resp, err := httpClient.Do(httpReq)
@@ -485,9 +483,7 @@ func downloadTransport(timeout time.Duration, dst io.Writer) SdkNext {
 		if err != nil {
 			return nil, err
 		}
-		for k, v := range req.Headers {
-			httpReq.Header.Set(k, v)
-		}
+		setHeaders(httpReq.Header, req.Headers)
 		started := time.Now()
 		resp, err := httpClient.Do(httpReq)
 		if err != nil {

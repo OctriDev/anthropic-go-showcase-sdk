@@ -5,12 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// BetaGatewayTimeoutError Typed representation of the `BetaGatewayTimeoutError` API schema.
 type BetaGatewayTimeoutError struct {
-	// Message Required `string` value serialized in the `message` wire field.
 	Message string `json:"message"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type    string `json:"type"`
 }
 
 func (value *BetaGatewayTimeoutError) UnmarshalJSON(data []byte) error {

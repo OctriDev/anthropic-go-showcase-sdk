@@ -11,7 +11,6 @@ import (
 // BetaManagedAgentsSessionThreadStatusIdleEvent A session thread has yielded and is awaiting input.
 // Emitted on the thread's own stream and cross-posted to the primary stream for child threads.
 type BetaManagedAgentsSessionThreadStatusIdleEvent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSessionThreadStatusIdleEventTypeEnum `json:"type"`
 	// Id Unique identifier for this event.
 	Id string `json:"id"`
@@ -20,8 +19,7 @@ type BetaManagedAgentsSessionThreadStatusIdleEvent struct {
 	// ProcessedAt Timestamp of the status transition.
 	ProcessedAt string `json:"processed_at"`
 	// AgentName Name of the agent the thread runs.
-	AgentName string `json:"agent_name"`
-	// StopReason Required object value serialized in the `stop_reason` wire field.
+	AgentName  string                                                  `json:"agent_name"`
 	StopReason BetaManagedAgentsSessionThreadStatusIdleEventStopReason `json:"stop_reason"`
 }
 
@@ -63,12 +61,18 @@ func NewBetaManagedAgentsSessionThreadStatusIdleEvent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSessionThreadStatusIdleEventTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSessionThreadStatusIdleEventTypeEnum string
 
 const (
 	BetaManagedAgentsSessionThreadStatusIdleEventTypeEnumSessionThreadStatusIdle BetaManagedAgentsSessionThreadStatusIdleEventTypeEnum = "session.thread_status_idle"
 )
+
+func (value BetaManagedAgentsSessionThreadStatusIdleEventTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSessionThreadStatusIdleEventTypeEnumSessionThreadStatusIdle,
+	)
+}
 
 func (value *BetaManagedAgentsSessionThreadStatusIdleEventTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

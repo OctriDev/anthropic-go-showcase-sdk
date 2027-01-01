@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaDeletedSkill Typed representation of the `BetaDeletedSkill` API schema.
 type BetaDeletedSkill struct {
 	// Id Unique identifier for the skill.
 	//
@@ -64,7 +63,6 @@ func (value *BetaDeletedSkill) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// BodyCreateSkillV1SkillsPost Typed representation of the `Body_create_skill_v1_skills_post` API schema.
 type BodyCreateSkillV1SkillsPost struct {
 	// Files Files to upload for the skill.
 	//
@@ -114,7 +112,6 @@ func NewBodyCreateSkillV1SkillsPost(fields BodyCreateSkillV1SkillsPost) (*BodyCr
 	return ConstructModel(fields)
 }
 
-// DeletedSkill Typed representation of the `DeletedSkill` API schema.
 type DeletedSkill struct {
 	// Id Unique identifier for the skill.
 	//
@@ -173,7 +170,6 @@ func (value *DeletedSkill) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// ListSkillsResponse Typed representation of the `ListSkillsResponse` API schema.
 type ListSkillsResponse struct {
 	// Data List of skills.
 	Data []Skill `json:"data"`
@@ -230,7 +226,6 @@ func (value *ListSkillsResponse) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// Skill Typed representation of the `Skill` API schema.
 type Skill struct {
 	// CreatedAt ISO 8601 timestamp of when the skill was created.
 	CreatedAt string `json:"created_at"`
@@ -319,7 +314,6 @@ func (value *Skill) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// SkillSource Typed representation of the `SkillSource` API schema.
 type SkillSource struct {
 	// Type Where the Skill comes from.
 	//

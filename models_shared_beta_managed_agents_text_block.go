@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsTextBlock Regular text content.
 type BetaManagedAgentsTextBlock struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsTextBlockTypeEnum `json:"type"`
 	// Text The text content.
 	Text string `json:"text"`
@@ -49,12 +48,18 @@ func NewBetaManagedAgentsTextBlock(fields BetaManagedAgentsTextBlock) (*BetaMana
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsTextBlockTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsTextBlockTypeEnum string
 
 const (
 	BetaManagedAgentsTextBlockTypeEnumText BetaManagedAgentsTextBlockTypeEnum = "text"
 )
+
+func (value BetaManagedAgentsTextBlockTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsTextBlockTypeEnumText,
+	)
+}
 
 func (value *BetaManagedAgentsTextBlockTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

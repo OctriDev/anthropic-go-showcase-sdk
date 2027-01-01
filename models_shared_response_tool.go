@@ -5,12 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// ResponseToolReferenceBlock Typed representation of the `ResponseToolReferenceBlock` API schema.
 type ResponseToolReferenceBlock struct {
-	// ToolName Required `string` value serialized in the `tool_name` wire field.
 	ToolName string `json:"tool_name"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type     string `json:"type"`
 }
 
 func (value *ResponseToolReferenceBlock) UnmarshalJSON(data []byte) error {
@@ -50,14 +47,10 @@ func NewResponseToolReferenceBlock(fields ResponseToolReferenceBlock) (*Response
 	return ConstructModel(fields)
 }
 
-// ResponseToolSearchToolResultBlock Typed representation of the `ResponseToolSearchToolResultBlock` API schema.
 type ResponseToolSearchToolResultBlock struct {
-	// Content Required API value serialized in the `content` wire field.
-	Content ResponseToolSearchToolResultBlockContent `json:"content"`
-	// ToolUseId Required `string` value serialized in the `tool_use_id` wire field.
-	ToolUseId string `json:"tool_use_id"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Content   ResponseToolSearchToolResultBlockContent `json:"content"`
+	ToolUseId string                                   `json:"tool_use_id"`
+	Type      string                                   `json:"type"`
 }
 
 func (value *ResponseToolSearchToolResultBlock) UnmarshalJSON(data []byte) error {
@@ -92,14 +85,10 @@ func NewResponseToolSearchToolResultBlock(
 	return ConstructModel(fields)
 }
 
-// ResponseToolSearchToolResultError Typed representation of the `ResponseToolSearchToolResultError` API schema.
 type ResponseToolSearchToolResultError struct {
-	// ErrorCode Required enumerated value serialized in the `error_code` wire field.
-	ErrorCode ToolSearchToolResultErrorCode `json:"error_code"`
-	// ErrorMessage Required `string` value serialized in the `error_message` wire field.
-	ErrorMessage *string `json:"error_message"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	ErrorCode    ToolSearchToolResultErrorCode `json:"error_code"`
+	ErrorMessage *string                       `json:"error_message"`
+	Type         string                        `json:"type"`
 }
 
 func (value *ResponseToolSearchToolResultError) UnmarshalJSON(data []byte) error {
@@ -131,12 +120,9 @@ func NewResponseToolSearchToolResultError(
 	return ConstructModel(fields)
 }
 
-// ResponseToolSearchToolSearchResultBlock Typed representation of the `ResponseToolSearchToolSearchResultBlock` API schema.
 type ResponseToolSearchToolSearchResultBlock struct {
-	// ToolReferences Required array value serialized in the `tool_references` wire field.
 	ToolReferences []ResponseToolReferenceBlock `json:"tool_references"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type           string                       `json:"type"`
 }
 
 func (value *ResponseToolSearchToolSearchResultBlock) UnmarshalJSON(data []byte) error {
@@ -168,20 +154,14 @@ func NewResponseToolSearchToolSearchResultBlock(
 	return ConstructModel(fields)
 }
 
-// ResponseToolUseBlock Typed representation of the `ResponseToolUseBlock` API schema.
 type ResponseToolUseBlock struct {
-	// Caller Required API value serialized in the `caller` wire field.
 	Caller ResponseToolUseBlockCaller `json:"caller"`
-	// Id Required `string` value serialized in the `id` wire field.
-	Id string `json:"id"`
-	// Input Required object value serialized in the `input` wire field.
-	Input map[string]any `json:"input"`
-	// Name Required `string` value serialized in the `name` wire field.
-	Name string `json:"name"`
+	Id     string                     `json:"id"`
+	Input  map[string]any             `json:"input"`
+	Name   string                     `json:"name"`
 	// ToolsetName For a toolset member tool_use, the toolset family.
 	ToolsetName *string `json:"toolset_name,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type        string  `json:"type"`
 }
 
 func (value *ResponseToolUseBlock) UnmarshalJSON(data []byte) error {
@@ -217,7 +197,6 @@ func NewResponseToolUseBlock(fields ResponseToolUseBlock) (*ResponseToolUseBlock
 	return ConstructModel(fields)
 }
 
-// ResponseToolUseBlockCaller represents a union type.
 type ResponseToolUseBlockCaller struct {
 	DirectCaller             *DirectCaller
 	ServerToolCaller         *ServerToolCaller
@@ -229,7 +208,6 @@ type ResponseToolUseBlockCaller struct {
 
 func (u *ResponseToolUseBlockCaller) UnmarshalJSON(data []byte) error {
 	*u = ResponseToolUseBlockCaller{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -255,41 +233,21 @@ func (u *ResponseToolUseBlockCaller) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[DirectCaller](data); err == nil && keepsEveryKey(raw, *member) {
-			u.DirectCaller = member
-			return nil
-		}
-		if member, err := decodeMember[ServerToolCaller](data); err == nil && keepsEveryKey(raw, *member) {
-			u.ServerToolCaller = member
-			return nil
-		}
-		if member, err := decodeMember[ServerToolCaller20260120](data); err == nil && keepsEveryKey(raw, *member) {
-			u.ServerToolCaller20260120 = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(DirectCaller); closest.offer(member) {
+		*u = ResponseToolUseBlockCaller{DirectCaller: member}
 	}
-	if member, err := decodeMember[DirectCaller](data); err == nil && hasContent(member) {
-		u.DirectCaller = member
+	if member := new(ServerToolCaller); closest.offer(member) {
+		*u = ResponseToolUseBlockCaller{ServerToolCaller: member}
+	}
+	if member := new(ServerToolCaller20260120); closest.offer(member) {
+		*u = ResponseToolUseBlockCaller{ServerToolCaller20260120: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[ServerToolCaller](data); err == nil && hasContent(member) {
-		u.ServerToolCaller = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[ServerToolCaller20260120](data); err == nil && hasContent(member) {
-		u.ServerToolCaller20260120 = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil
@@ -325,7 +283,6 @@ func UnmarshalResponseToolUseBlockCaller(v any) ResponseToolUseBlockCaller {
 	return result
 }
 
-// ResponseToolSearchToolResultBlockContent represents a union type.
 type ResponseToolSearchToolResultBlockContent struct {
 	ResponseToolSearchToolResultError       *ResponseToolSearchToolResultError
 	ResponseToolSearchToolSearchResultBlock *ResponseToolSearchToolSearchResultBlock
@@ -336,7 +293,6 @@ type ResponseToolSearchToolResultBlockContent struct {
 
 func (u *ResponseToolSearchToolResultBlockContent) UnmarshalJSON(data []byte) error {
 	*u = ResponseToolSearchToolResultBlockContent{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -358,33 +314,18 @@ func (u *ResponseToolSearchToolResultBlockContent) UnmarshalJSON(data []byte) er
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[ResponseToolSearchToolResultError](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.ResponseToolSearchToolResultError = member
-			return nil
-		}
-		if member, err := decodeMember[ResponseToolSearchToolSearchResultBlock](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.ResponseToolSearchToolSearchResultBlock = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(ResponseToolSearchToolResultError); closest.offer(member) {
+		*u = ResponseToolSearchToolResultBlockContent{ResponseToolSearchToolResultError: member}
 	}
-	if member, err := decodeMember[ResponseToolSearchToolResultError](data); err == nil && hasContent(member) {
-		u.ResponseToolSearchToolResultError = member
+	if member := new(ResponseToolSearchToolSearchResultBlock); closest.offer(member) {
+		*u = ResponseToolSearchToolResultBlockContent{ResponseToolSearchToolSearchResultBlock: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[ResponseToolSearchToolSearchResultBlock](data); err == nil && hasContent(member) {
-		u.ResponseToolSearchToolSearchResultBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

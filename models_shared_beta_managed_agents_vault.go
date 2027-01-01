@@ -7,7 +7,6 @@ import "encoding/json"
 
 // BetaManagedAgentsVault A vault that stores credentials for use by agents during sessions.
 type BetaManagedAgentsVault struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsVaultTypeEnum `json:"type"`
 	// Id Unique identifier for the vault.
 	Id string `json:"id"`
@@ -82,9 +81,15 @@ func (value *BetaManagedAgentsVault) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// BetaManagedAgentsVaultTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsVaultTypeEnum string
 
 const (
 	BetaManagedAgentsVaultTypeEnumVault BetaManagedAgentsVaultTypeEnum = "vault"
 )
+
+func (value BetaManagedAgentsVaultTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsVaultTypeEnumVault,
+	)
+}

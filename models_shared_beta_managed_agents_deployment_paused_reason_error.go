@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaManagedAgentsDeploymentPausedReasonError represents a union type.
 type BetaManagedAgentsDeploymentPausedReasonError struct {
 	BetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonError            *BetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonError
 	BetaManagedAgentsAgentArchivedDeploymentPausedReasonError                  *BetaManagedAgentsAgentArchivedDeploymentPausedReasonError
@@ -28,7 +27,6 @@ type BetaManagedAgentsDeploymentPausedReasonError struct {
 
 func (u *BetaManagedAgentsDeploymentPausedReasonError) UnmarshalJSON(data []byte) error {
 	*u = BetaManagedAgentsDeploymentPausedReasonError{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -98,273 +96,82 @@ func (u *BetaManagedAgentsDeploymentPausedReasonError) UnmarshalJSON(data []byte
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonError](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsAgentArchivedDeploymentPausedReasonError](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsAgentArchivedDeploymentPausedReasonError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsVaultNotFoundDeploymentPausedReasonError](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsVaultNotFoundDeploymentPausedReasonError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsFileNotFoundDeploymentPausedReasonError](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsFileNotFoundDeploymentPausedReasonError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonError](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsWorkspaceArchivedDeploymentPausedReasonError](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsWorkspaceArchivedDeploymentPausedReasonError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonError](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsMemoryStoreArchivedDeploymentPausedReasonError](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsMemoryStoreArchivedDeploymentPausedReasonError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsSkillNotFoundDeploymentPausedReasonError](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsSkillNotFoundDeploymentPausedReasonError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsVaultArchivedDeploymentPausedReasonError](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsVaultArchivedDeploymentPausedReasonError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsUnknownDeploymentPausedReasonError](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsUnknownDeploymentPausedReasonError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonError](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonError = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonError](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonError = member
-			return nil
+	closest := newMemberChoice(data)
+	if member := new(BetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonError); closest.offer(member) {
+		*u = BetaManagedAgentsDeploymentPausedReasonError{
+			BetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonError: member,
 		}
 	}
-	if member, err := decodeMember[BetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonError](
-		data,
-	); err == nil && hasContent(
-		member,
-	) {
-		u.BetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
+	if member := new(BetaManagedAgentsAgentArchivedDeploymentPausedReasonError); closest.offer(member) {
+		*u = BetaManagedAgentsDeploymentPausedReasonError{
+			BetaManagedAgentsAgentArchivedDeploymentPausedReasonError: member,
+		}
 	}
-	if member, err := decodeMember[BetaManagedAgentsAgentArchivedDeploymentPausedReasonError](
-		data,
-	); err == nil && hasContent(
-		member,
-	) {
-		u.BetaManagedAgentsAgentArchivedDeploymentPausedReasonError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
+	if member := new(BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError); closest.offer(member) {
+		*u = BetaManagedAgentsDeploymentPausedReasonError{
+			BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError: member,
+		}
 	}
-	if member, err := decodeMember[BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError](
-		data,
-	); err == nil && hasContent(
-		member,
-	) {
-		u.BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
+	if member := new(BetaManagedAgentsVaultNotFoundDeploymentPausedReasonError); closest.offer(member) {
+		*u = BetaManagedAgentsDeploymentPausedReasonError{
+			BetaManagedAgentsVaultNotFoundDeploymentPausedReasonError: member,
+		}
 	}
-	if member, err := decodeMember[BetaManagedAgentsVaultNotFoundDeploymentPausedReasonError](
-		data,
-	); err == nil && hasContent(
-		member,
-	) {
-		u.BetaManagedAgentsVaultNotFoundDeploymentPausedReasonError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
+	if member := new(BetaManagedAgentsFileNotFoundDeploymentPausedReasonError); closest.offer(member) {
+		*u = BetaManagedAgentsDeploymentPausedReasonError{
+			BetaManagedAgentsFileNotFoundDeploymentPausedReasonError: member,
+		}
 	}
-	if member, err := decodeMember[BetaManagedAgentsFileNotFoundDeploymentPausedReasonError](
-		data,
-	); err == nil && hasContent(
-		member,
-	) {
-		u.BetaManagedAgentsFileNotFoundDeploymentPausedReasonError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
+	if member := new(BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonError); closest.offer(member) {
+		*u = BetaManagedAgentsDeploymentPausedReasonError{
+			BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonError: member,
+		}
 	}
-	if member, err := decodeMember[BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonError](
-		data,
-	); err == nil && hasContent(
-		member,
-	) {
-		u.BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
+	if member := new(BetaManagedAgentsWorkspaceArchivedDeploymentPausedReasonError); closest.offer(member) {
+		*u = BetaManagedAgentsDeploymentPausedReasonError{
+			BetaManagedAgentsWorkspaceArchivedDeploymentPausedReasonError: member,
+		}
 	}
-	if member, err := decodeMember[BetaManagedAgentsWorkspaceArchivedDeploymentPausedReasonError](
-		data,
-	); err == nil && hasContent(
-		member,
-	) {
-		u.BetaManagedAgentsWorkspaceArchivedDeploymentPausedReasonError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
+	if member := new(BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonError); closest.offer(member) {
+		*u = BetaManagedAgentsDeploymentPausedReasonError{
+			BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonError: member,
+		}
 	}
-	if member, err := decodeMember[BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonError](
-		data,
-	); err == nil && hasContent(
-		member,
-	) {
-		u.BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
+	if member := new(BetaManagedAgentsMemoryStoreArchivedDeploymentPausedReasonError); closest.offer(member) {
+		*u = BetaManagedAgentsDeploymentPausedReasonError{
+			BetaManagedAgentsMemoryStoreArchivedDeploymentPausedReasonError: member,
+		}
 	}
-	if member, err := decodeMember[BetaManagedAgentsMemoryStoreArchivedDeploymentPausedReasonError](
-		data,
-	); err == nil && hasContent(
-		member,
-	) {
-		u.BetaManagedAgentsMemoryStoreArchivedDeploymentPausedReasonError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
+	if member := new(BetaManagedAgentsSkillNotFoundDeploymentPausedReasonError); closest.offer(member) {
+		*u = BetaManagedAgentsDeploymentPausedReasonError{
+			BetaManagedAgentsSkillNotFoundDeploymentPausedReasonError: member,
+		}
 	}
-	if member, err := decodeMember[BetaManagedAgentsSkillNotFoundDeploymentPausedReasonError](
-		data,
-	); err == nil && hasContent(
-		member,
-	) {
-		u.BetaManagedAgentsSkillNotFoundDeploymentPausedReasonError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
+	if member := new(BetaManagedAgentsVaultArchivedDeploymentPausedReasonError); closest.offer(member) {
+		*u = BetaManagedAgentsDeploymentPausedReasonError{
+			BetaManagedAgentsVaultArchivedDeploymentPausedReasonError: member,
+		}
 	}
-	if member, err := decodeMember[BetaManagedAgentsVaultArchivedDeploymentPausedReasonError](
-		data,
-	); err == nil && hasContent(
-		member,
-	) {
-		u.BetaManagedAgentsVaultArchivedDeploymentPausedReasonError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
+	if member := new(BetaManagedAgentsUnknownDeploymentPausedReasonError); closest.offer(member) {
+		*u = BetaManagedAgentsDeploymentPausedReasonError{BetaManagedAgentsUnknownDeploymentPausedReasonError: member}
 	}
-	if member, err := decodeMember[BetaManagedAgentsUnknownDeploymentPausedReasonError](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsUnknownDeploymentPausedReasonError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
+	if member := new(
+		BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonError,
+	); closest.offer(member) {
+		*u = BetaManagedAgentsDeploymentPausedReasonError{
+			BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonError: member,
+		}
 	}
-	if member, err := decodeMember[BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonError](
-		data,
-	); err == nil && hasContent(
-		member,
-	) {
-		u.BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonError = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
+	if member := new(BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonError); closest.offer(member) {
+		*u = BetaManagedAgentsDeploymentPausedReasonError{
+			BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonError: member,
+		}
 	}
-	if member, err := decodeMember[BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonError](
-		data,
-	); err == nil && hasContent(
-		member,
-	) {
-		u.BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonError = member
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

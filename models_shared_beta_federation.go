@@ -45,8 +45,7 @@ type BetaFederationIssuer struct {
 	// inline-key issuers (no polling), or when poll status is temporarily unavailable or polling has
 	// not started yet.
 	PollStatus *BetaIssuerPollStatus `json:"poll_status"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type       string                `json:"type"`
 	// UpdatedAt When this issuer was last updated.
 	UpdatedAt string `json:"updated_at"`
 	// UpdatedByActorId Tagged ID (`user_`/`svac_`) of the actor that last updated this issuer.
@@ -159,9 +158,8 @@ type BetaFederationRule struct {
 	Target BetaServiceAccountTarget `json:"target"`
 	// TokenLifetimeSeconds Lifetime in seconds of access tokens minted via this rule. Minted tokens
 	// are capped at `max(60, min(this value, 2 × remaining assertion validity))` seconds.
-	TokenLifetimeSeconds int64 `json:"token_lifetime_seconds"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	TokenLifetimeSeconds int64  `json:"token_lifetime_seconds"`
+	Type                 string `json:"type"`
 	// UpdatedAt When this rule was last updated.
 	UpdatedAt string `json:"updated_at"`
 	// UpdatedByActorId Tagged ID (`user_`/`svac_`) of the actor that last updated this rule.
@@ -241,7 +239,6 @@ func (value *BetaFederationRule) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// BetaFederationIssuerJwks represents a union type.
 type BetaFederationIssuerJwks struct {
 	BetaJwksDiscovery   *BetaJwksDiscovery
 	BetaJwksExplicitUrl *BetaJwksExplicitUrl
@@ -253,7 +250,6 @@ type BetaFederationIssuerJwks struct {
 
 func (u *BetaFederationIssuerJwks) UnmarshalJSON(data []byte) error {
 	*u = BetaFederationIssuerJwks{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -279,41 +275,21 @@ func (u *BetaFederationIssuerJwks) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaJwksDiscovery](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaJwksDiscovery = member
-			return nil
-		}
-		if member, err := decodeMember[BetaJwksExplicitUrl](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaJwksExplicitUrl = member
-			return nil
-		}
-		if member, err := decodeMember[BetaJwksInline](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaJwksInline = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaJwksDiscovery); closest.offer(member) {
+		*u = BetaFederationIssuerJwks{BetaJwksDiscovery: member}
 	}
-	if member, err := decodeMember[BetaJwksDiscovery](data); err == nil && hasContent(member) {
-		u.BetaJwksDiscovery = member
+	if member := new(BetaJwksExplicitUrl); closest.offer(member) {
+		*u = BetaFederationIssuerJwks{BetaJwksExplicitUrl: member}
+	}
+	if member := new(BetaJwksInline); closest.offer(member) {
+		*u = BetaFederationIssuerJwks{BetaJwksInline: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaJwksExplicitUrl](data); err == nil && hasContent(member) {
-		u.BetaJwksExplicitUrl = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaJwksInline](data); err == nil && hasContent(member) {
-		u.BetaJwksInline = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

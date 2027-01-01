@@ -5,12 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// BetaRateLimitError Typed representation of the `BetaRateLimitError` API schema.
 type BetaRateLimitError struct {
-	// Message Required `string` value serialized in the `message` wire field.
 	Message string `json:"message"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type    string `json:"type"`
 }
 
 func (value *BetaRateLimitError) UnmarshalJSON(data []byte) error {

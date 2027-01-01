@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaRbacGroup Typed representation of the `BetaRbacGroup` API schema.
 type BetaRbacGroup struct {
 	// CreatedAt RFC 3339 timestamp of when the RBAC Group was created.
 	CreatedAt string `json:"created_at"`
@@ -97,12 +96,9 @@ const (
 	BetaRbacGroupSourceTypeEnumScim   BetaRbacGroupSourceTypeEnum = "scim"
 )
 
-// BetaRbacGroupScope Typed representation of the `BetaRbacGroupScope` API schema.
 type BetaRbacGroupScope struct {
-	// RbacGroupId Required `string` value serialized in the `rbac_group_id` wire field.
 	RbacGroupId string `json:"rbac_group_id"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type        string `json:"type"`
 }
 
 func (value *BetaRbacGroupScope) UnmarshalJSON(data []byte) error {
@@ -132,7 +128,6 @@ func NewBetaRbacGroupScope(fields BetaRbacGroupScope) (*BetaRbacGroupScope, erro
 	return ConstructModel(fields)
 }
 
-// BetaRbacRole Typed representation of the `BetaRbacRole` API schema.
 type BetaRbacRole struct {
 	// CreatedAt RFC 3339 datetime string indicating when the RBAC Role was created.
 	CreatedAt string `json:"created_at"`

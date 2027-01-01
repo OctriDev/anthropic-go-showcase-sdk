@@ -3,9 +3,7 @@
 
 package sdk
 
-// BetaDenySpendLimitIncreaseRequestParams Typed representation of the `BetaDenySpendLimitIncreaseRequestParams` API schema.
 type BetaDenySpendLimitIncreaseRequestParams struct {
-	// SuppressNotification Optional `boolean` value serialized in the `suppress_notification` wire field.
 	SuppressNotification *bool `json:"suppress_notification,omitempty"`
 }
 

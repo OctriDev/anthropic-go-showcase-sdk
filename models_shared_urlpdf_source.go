@@ -5,12 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// URLPDFSource Typed representation of the `URLPDFSource` API schema.
 type URLPDFSource struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
-	// Url Required `string` value serialized in the `url` wire field.
-	Url string `json:"url"`
+	Url  string `json:"url"`
 }
 
 func (value *URLPDFSource) UnmarshalJSON(data []byte) error {

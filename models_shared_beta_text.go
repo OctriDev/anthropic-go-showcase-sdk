@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaTextEditorCodeExecutionToolResultErrorCode Typed representation of the `BetaTextEditorCodeExecutionToolResultErrorCode` API schema.
 type BetaTextEditorCodeExecutionToolResultErrorCode string
 
 const (
@@ -16,24 +15,20 @@ const (
 	BetaTextEditorCodeExecutionToolResultErrorCodeFileNotFound          BetaTextEditorCodeExecutionToolResultErrorCode = "file_not_found"
 )
 
-// BetaTextEditor20241022 Typed representation of the `BetaTextEditor_20241022` API schema.
 type BetaTextEditor20241022 struct {
-	// AllowedCallers Optional array value serialized in the `allowed_callers` wire field.
 	AllowedCallers []BetaAllowedCaller `json:"allowed_callers,omitempty"`
 	// CacheControl Create a cache control breakpoint at this content block.
 	CacheControl *BetaCacheControlEphemeral `json:"cache_control,omitempty"`
 	// DeferLoading If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
-	DeferLoading *bool `json:"defer_loading,omitempty"`
-	// InputExamples Optional array value serialized in the `input_examples` wire field.
+	DeferLoading  *bool                      `json:"defer_loading,omitempty"`
 	InputExamples []map[string]BetaJsonValue `json:"input_examples,omitempty"`
 	// Name Name of the tool.
 	//
 	// This is how the tool will be called by the model and in `tool_use` blocks.
 	Name string `json:"name"`
 	// Strict When true, guarantees schema validation on tool names and inputs
-	Strict *bool `json:"strict,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Strict *bool  `json:"strict,omitempty"`
+	Type   string `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }
@@ -74,24 +69,20 @@ func NewBetaTextEditor20241022(fields BetaTextEditor20241022) (*BetaTextEditor20
 	return ConstructModel(fields)
 }
 
-// BetaTextEditor20250124 Typed representation of the `BetaTextEditor_20250124` API schema.
 type BetaTextEditor20250124 struct {
-	// AllowedCallers Optional array value serialized in the `allowed_callers` wire field.
 	AllowedCallers []BetaAllowedCaller `json:"allowed_callers,omitempty"`
 	// CacheControl Create a cache control breakpoint at this content block.
 	CacheControl *BetaCacheControlEphemeral `json:"cache_control,omitempty"`
 	// DeferLoading If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
-	DeferLoading *bool `json:"defer_loading,omitempty"`
-	// InputExamples Optional array value serialized in the `input_examples` wire field.
+	DeferLoading  *bool                      `json:"defer_loading,omitempty"`
 	InputExamples []map[string]BetaJsonValue `json:"input_examples,omitempty"`
 	// Name Name of the tool.
 	//
 	// This is how the tool will be called by the model and in `tool_use` blocks.
 	Name string `json:"name"`
 	// Strict When true, guarantees schema validation on tool names and inputs
-	Strict *bool `json:"strict,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Strict *bool  `json:"strict,omitempty"`
+	Type   string `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }
@@ -132,24 +123,20 @@ func NewBetaTextEditor20250124(fields BetaTextEditor20250124) (*BetaTextEditor20
 	return ConstructModel(fields)
 }
 
-// BetaTextEditor20250429 Typed representation of the `BetaTextEditor_20250429` API schema.
 type BetaTextEditor20250429 struct {
-	// AllowedCallers Optional array value serialized in the `allowed_callers` wire field.
 	AllowedCallers []BetaAllowedCaller `json:"allowed_callers,omitempty"`
 	// CacheControl Create a cache control breakpoint at this content block.
 	CacheControl *BetaCacheControlEphemeral `json:"cache_control,omitempty"`
 	// DeferLoading If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
-	DeferLoading *bool `json:"defer_loading,omitempty"`
-	// InputExamples Optional array value serialized in the `input_examples` wire field.
+	DeferLoading  *bool                      `json:"defer_loading,omitempty"`
 	InputExamples []map[string]BetaJsonValue `json:"input_examples,omitempty"`
 	// Name Name of the tool.
 	//
 	// This is how the tool will be called by the model and in `tool_use` blocks.
 	Name string `json:"name"`
 	// Strict When true, guarantees schema validation on tool names and inputs
-	Strict *bool `json:"strict,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Strict *bool  `json:"strict,omitempty"`
+	Type   string `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }
@@ -190,15 +177,12 @@ func NewBetaTextEditor20250429(fields BetaTextEditor20250429) (*BetaTextEditor20
 	return ConstructModel(fields)
 }
 
-// BetaTextEditor20250728 Typed representation of the `BetaTextEditor_20250728` API schema.
 type BetaTextEditor20250728 struct {
-	// AllowedCallers Optional array value serialized in the `allowed_callers` wire field.
 	AllowedCallers []BetaAllowedCaller `json:"allowed_callers,omitempty"`
 	// CacheControl Create a cache control breakpoint at this content block.
 	CacheControl *BetaCacheControlEphemeral `json:"cache_control,omitempty"`
 	// DeferLoading If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
-	DeferLoading *bool `json:"defer_loading,omitempty"`
-	// InputExamples Optional array value serialized in the `input_examples` wire field.
+	DeferLoading  *bool                      `json:"defer_loading,omitempty"`
 	InputExamples []map[string]BetaJsonValue `json:"input_examples,omitempty"`
 	// MaxCharacters Maximum number of characters to display when viewing a file. If not specified, defaults to displaying the full file.
 	MaxCharacters *int64 `json:"max_characters,omitempty"`
@@ -207,9 +191,8 @@ type BetaTextEditor20250728 struct {
 	// This is how the tool will be called by the model and in `tool_use` blocks.
 	Name string `json:"name"`
 	// Strict When true, guarantees schema validation on tool names and inputs
-	Strict *bool `json:"strict,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Strict *bool  `json:"strict,omitempty"`
+	Type   string `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }

@@ -91,7 +91,6 @@ func (value *BetaManagedAgentsListMemoriesResult) bindResource(state *resourceSt
 	value.resource = state
 }
 
-// BetaManagedAgentsMemoryListItem represents a union type.
 type BetaManagedAgentsMemoryListItem struct {
 	BetaManagedAgentsMemory       *BetaManagedAgentsMemory
 	BetaManagedAgentsMemoryPrefix *BetaManagedAgentsMemoryPrefix
@@ -102,7 +101,6 @@ type BetaManagedAgentsMemoryListItem struct {
 
 func (u *BetaManagedAgentsMemoryListItem) UnmarshalJSON(data []byte) error {
 	*u = BetaManagedAgentsMemoryListItem{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -124,31 +122,18 @@ func (u *BetaManagedAgentsMemoryListItem) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaManagedAgentsMemory](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsMemory = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsMemoryPrefix](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsMemoryPrefix = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaManagedAgentsMemory); closest.offer(member) {
+		*u = BetaManagedAgentsMemoryListItem{BetaManagedAgentsMemory: member}
 	}
-	if member, err := decodeMember[BetaManagedAgentsMemory](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsMemory = member
+	if member := new(BetaManagedAgentsMemoryPrefix); closest.offer(member) {
+		*u = BetaManagedAgentsMemoryListItem{BetaManagedAgentsMemoryPrefix: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaManagedAgentsMemoryPrefix](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsMemoryPrefix = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil
@@ -186,7 +171,6 @@ func UnmarshalBetaManagedAgentsMemoryListItem(v any) BetaManagedAgentsMemoryList
 // prefix. This is a list-time rollup, not a stored resource; it has no ID and no lifecycle. Each
 // prefix counts toward the page `limit` and interleaves with `memory` items in path order.
 type BetaManagedAgentsMemoryPrefix struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsMemoryPrefixTypeEnum `json:"type"`
 	// Path The rolled-up path prefix, including a trailing `/` (e.g. `/projects/foo/`). Pass this value as `path_prefix` on a subsequent list call to drill into the directory.
 	Path string `json:"path"`
@@ -222,12 +206,18 @@ func NewBetaManagedAgentsMemoryPrefix(fields BetaManagedAgentsMemoryPrefix) (*Be
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsMemoryPrefixTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsMemoryPrefixTypeEnum string
 
 const (
 	BetaManagedAgentsMemoryPrefixTypeEnumMemoryPrefix BetaManagedAgentsMemoryPrefixTypeEnum = "memory_prefix"
 )
+
+func (value BetaManagedAgentsMemoryPrefixTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsMemoryPrefixTypeEnumMemoryPrefix,
+	)
+}
 
 func (value *BetaManagedAgentsMemoryPrefixTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

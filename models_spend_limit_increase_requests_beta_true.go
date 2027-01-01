@@ -5,12 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// BetaSpendLimitIncreaseRequestListResponse Typed representation of the `BetaSpendLimitIncreaseRequestListResponse` API schema.
 type BetaSpendLimitIncreaseRequestListResponse struct {
-	// Data Required array value serialized in the `data` wire field.
-	Data []BetaSpendLimitIncreaseRequestSchema `json:"data"`
-	// NextPage Required `string` value serialized in the `next_page` wire field.
-	NextPage *string `json:"next_page"`
+	Data     []BetaSpendLimitIncreaseRequestSchema `json:"data"`
+	NextPage *string                               `json:"next_page"`
 
 	resource *resourceState
 }

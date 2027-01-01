@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsLimitedCredentialNetworkingResponse The secret is substituted only on requests to the listed hosts.
 type BetaManagedAgentsLimitedCredentialNetworkingResponse struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsLimitedCredentialNetworkingResponseTypeEnum `json:"type"`
 	// AllowedHosts Hostnames on which the secret will be substituted. An entry matches the request host
 	// exactly; a `*.`-prefixed entry matches any subdomain of the named domain but not the domain
@@ -50,12 +49,18 @@ func NewBetaManagedAgentsLimitedCredentialNetworkingResponse(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsLimitedCredentialNetworkingResponseTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsLimitedCredentialNetworkingResponseTypeEnum string
 
 const (
 	BetaManagedAgentsLimitedCredentialNetworkingResponseTypeEnumLimited BetaManagedAgentsLimitedCredentialNetworkingResponseTypeEnum = "limited"
 )
+
+func (value BetaManagedAgentsLimitedCredentialNetworkingResponseTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsLimitedCredentialNetworkingResponseTypeEnumLimited,
+	)
+}
 
 func (value *BetaManagedAgentsLimitedCredentialNetworkingResponseTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

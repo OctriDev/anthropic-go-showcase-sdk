@@ -5,12 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// InputMessage Typed representation of the `InputMessage` API schema.
 type InputMessage struct {
-	// Content Required API value serialized in the `content` wire field.
-	Content InputMessageContent `json:"content"`
-	// Role Required enumerated value serialized in the `role` wire field.
-	Role InputMessageRoleEnum `json:"role"`
+	Content InputMessageContent  `json:"content"`
+	Role    InputMessageRoleEnum `json:"role"`
 }
 
 func (value *InputMessage) UnmarshalJSON(data []byte) error {
@@ -40,7 +37,6 @@ func NewInputMessage(fields InputMessage) (*InputMessage, error) {
 	return ConstructModel(fields)
 }
 
-// InputMessageContent represents a union type.
 type InputMessageContent struct {
 	String                  *string
 	ListOfInputContentBlock *[]InputContentBlock
@@ -100,7 +96,6 @@ func UnmarshalInputMessageContent(v any) InputMessageContent {
 	return result
 }
 
-// InputMessageRoleEnum Required enumerated value serialized in the `role` wire field.
 type InputMessageRoleEnum string
 
 const (
@@ -109,13 +104,9 @@ const (
 	InputMessageRoleEnumSystem    InputMessageRoleEnum = "system"
 )
 
-// InputSchema Typed representation of the `InputSchema` API schema.
 type InputSchema struct {
-	// Properties Optional object value serialized in the `properties` wire field.
-	Properties map[string]any `json:"properties,omitempty"`
-	// Required Optional array value serialized in the `required` wire field.
-	Required []string `json:"required,omitempty"`
-	// Type Required `string` value serialized in the `type` wire field.
+	Properties           map[string]any `json:"properties,omitempty"`
+	Required             []string       `json:"required,omitempty"`
 	Type                 string         `json:"type"`
 	AdditionalProperties map[string]any `json:"-"`
 	// NullFields names the fields to send as null, such as "Properties".
@@ -167,7 +158,6 @@ func NewInputSchema(fields InputSchema) (*InputSchema, error) {
 	return ConstructModel(fields)
 }
 
-// InputContentBlock represents a union type.
 type InputContentBlock struct {
 	RequestTextBlock                              *RequestTextBlock
 	RequestImageBlock                             *RequestImageBlock
@@ -192,7 +182,6 @@ type InputContentBlock struct {
 
 func (u *InputContentBlock) UnmarshalJSON(data []byte) error {
 	*u = InputContentBlock{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -270,181 +259,60 @@ func (u *InputContentBlock) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[RequestTextBlock](data); err == nil && keepsEveryKey(raw, *member) {
-			u.RequestTextBlock = member
-			return nil
-		}
-		if member, err := decodeMember[RequestImageBlock](data); err == nil && keepsEveryKey(raw, *member) {
-			u.RequestImageBlock = member
-			return nil
-		}
-		if member, err := decodeMember[RequestDocumentBlock](data); err == nil && keepsEveryKey(raw, *member) {
-			u.RequestDocumentBlock = member
-			return nil
-		}
-		if member, err := decodeMember[RequestSearchResultBlock](data); err == nil && keepsEveryKey(raw, *member) {
-			u.RequestSearchResultBlock = member
-			return nil
-		}
-		if member, err := decodeMember[RequestThinkingBlock](data); err == nil && keepsEveryKey(raw, *member) {
-			u.RequestThinkingBlock = member
-			return nil
-		}
-		if member, err := decodeMember[RequestRedactedThinkingBlock](data); err == nil && keepsEveryKey(raw, *member) {
-			u.RequestRedactedThinkingBlock = member
-			return nil
-		}
-		if member, err := decodeMember[RequestToolUseBlock](data); err == nil && keepsEveryKey(raw, *member) {
-			u.RequestToolUseBlock = member
-			return nil
-		}
-		if member, err := decodeMember[RequestToolResultBlock](data); err == nil && keepsEveryKey(raw, *member) {
-			u.RequestToolResultBlock = member
-			return nil
-		}
-		if member, err := decodeMember[RequestServerToolUseBlock](data); err == nil && keepsEveryKey(raw, *member) {
-			u.RequestServerToolUseBlock = member
-			return nil
-		}
-		if member, err := decodeMember[RequestWebSearchToolResultBlock](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.RequestWebSearchToolResultBlock = member
-			return nil
-		}
-		if member, err := decodeMember[RequestWebFetchToolResultBlock](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.RequestWebFetchToolResultBlock = member
-			return nil
-		}
-		if member, err := decodeMember[RequestCodeExecutionToolResultBlock](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.RequestCodeExecutionToolResultBlock = member
-			return nil
-		}
-		if member, err := decodeMember[RequestBashCodeExecutionToolResultBlock](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.RequestBashCodeExecutionToolResultBlock = member
-			return nil
-		}
-		if member, err := decodeMember[RequestTextEditorCodeExecutionToolResultBlock](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.RequestTextEditorCodeExecutionToolResultBlock = member
-			return nil
-		}
-		if member, err := decodeMember[RequestToolSearchToolResultBlock](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.RequestToolSearchToolResultBlock = member
-			return nil
-		}
-		if member, err := decodeMember[RequestContainerUploadBlock](data); err == nil && keepsEveryKey(raw, *member) {
-			u.RequestContainerUploadBlock = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(RequestTextBlock); closest.offer(member) {
+		*u = InputContentBlock{RequestTextBlock: member}
 	}
-	if member, err := decodeMember[RequestTextBlock](data); err == nil && hasContent(member) {
-		u.RequestTextBlock = member
+	if member := new(RequestImageBlock); closest.offer(member) {
+		*u = InputContentBlock{RequestImageBlock: member}
+	}
+	if member := new(RequestDocumentBlock); closest.offer(member) {
+		*u = InputContentBlock{RequestDocumentBlock: member}
+	}
+	if member := new(RequestSearchResultBlock); closest.offer(member) {
+		*u = InputContentBlock{RequestSearchResultBlock: member}
+	}
+	if member := new(RequestThinkingBlock); closest.offer(member) {
+		*u = InputContentBlock{RequestThinkingBlock: member}
+	}
+	if member := new(RequestRedactedThinkingBlock); closest.offer(member) {
+		*u = InputContentBlock{RequestRedactedThinkingBlock: member}
+	}
+	if member := new(RequestToolUseBlock); closest.offer(member) {
+		*u = InputContentBlock{RequestToolUseBlock: member}
+	}
+	if member := new(RequestToolResultBlock); closest.offer(member) {
+		*u = InputContentBlock{RequestToolResultBlock: member}
+	}
+	if member := new(RequestServerToolUseBlock); closest.offer(member) {
+		*u = InputContentBlock{RequestServerToolUseBlock: member}
+	}
+	if member := new(RequestWebSearchToolResultBlock); closest.offer(member) {
+		*u = InputContentBlock{RequestWebSearchToolResultBlock: member}
+	}
+	if member := new(RequestWebFetchToolResultBlock); closest.offer(member) {
+		*u = InputContentBlock{RequestWebFetchToolResultBlock: member}
+	}
+	if member := new(RequestCodeExecutionToolResultBlock); closest.offer(member) {
+		*u = InputContentBlock{RequestCodeExecutionToolResultBlock: member}
+	}
+	if member := new(RequestBashCodeExecutionToolResultBlock); closest.offer(member) {
+		*u = InputContentBlock{RequestBashCodeExecutionToolResultBlock: member}
+	}
+	if member := new(RequestTextEditorCodeExecutionToolResultBlock); closest.offer(member) {
+		*u = InputContentBlock{RequestTextEditorCodeExecutionToolResultBlock: member}
+	}
+	if member := new(RequestToolSearchToolResultBlock); closest.offer(member) {
+		*u = InputContentBlock{RequestToolSearchToolResultBlock: member}
+	}
+	if member := new(RequestContainerUploadBlock); closest.offer(member) {
+		*u = InputContentBlock{RequestContainerUploadBlock: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[RequestImageBlock](data); err == nil && hasContent(member) {
-		u.RequestImageBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[RequestDocumentBlock](data); err == nil && hasContent(member) {
-		u.RequestDocumentBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[RequestSearchResultBlock](data); err == nil && hasContent(member) {
-		u.RequestSearchResultBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[RequestThinkingBlock](data); err == nil && hasContent(member) {
-		u.RequestThinkingBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[RequestRedactedThinkingBlock](data); err == nil && hasContent(member) {
-		u.RequestRedactedThinkingBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[RequestToolUseBlock](data); err == nil && hasContent(member) {
-		u.RequestToolUseBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[RequestToolResultBlock](data); err == nil && hasContent(member) {
-		u.RequestToolResultBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[RequestServerToolUseBlock](data); err == nil && hasContent(member) {
-		u.RequestServerToolUseBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[RequestWebSearchToolResultBlock](data); err == nil && hasContent(member) {
-		u.RequestWebSearchToolResultBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[RequestWebFetchToolResultBlock](data); err == nil && hasContent(member) {
-		u.RequestWebFetchToolResultBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[RequestCodeExecutionToolResultBlock](data); err == nil && hasContent(member) {
-		u.RequestCodeExecutionToolResultBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[RequestBashCodeExecutionToolResultBlock](data); err == nil && hasContent(member) {
-		u.RequestBashCodeExecutionToolResultBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[RequestTextEditorCodeExecutionToolResultBlock](data); err == nil && hasContent(member) {
-		u.RequestTextEditorCodeExecutionToolResultBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[RequestToolSearchToolResultBlock](data); err == nil && hasContent(member) {
-		u.RequestToolSearchToolResultBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[RequestContainerUploadBlock](data); err == nil && hasContent(member) {
-		u.RequestContainerUploadBlock = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

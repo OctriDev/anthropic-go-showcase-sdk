@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// ContentBlockDeltaEventDelta represents a union type.
 type ContentBlockDeltaEventDelta struct {
 	TextContentBlockDelta      *TextContentBlockDelta
 	InputJsonContentBlockDelta *InputJsonContentBlockDelta
@@ -19,7 +18,6 @@ type ContentBlockDeltaEventDelta struct {
 
 func (u *ContentBlockDeltaEventDelta) UnmarshalJSON(data []byte) error {
 	*u = ContentBlockDeltaEventDelta{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -53,61 +51,27 @@ func (u *ContentBlockDeltaEventDelta) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[TextContentBlockDelta](data); err == nil && keepsEveryKey(raw, *member) {
-			u.TextContentBlockDelta = member
-			return nil
-		}
-		if member, err := decodeMember[InputJsonContentBlockDelta](data); err == nil && keepsEveryKey(raw, *member) {
-			u.InputJsonContentBlockDelta = member
-			return nil
-		}
-		if member, err := decodeMember[CitationsDelta](data); err == nil && keepsEveryKey(raw, *member) {
-			u.CitationsDelta = member
-			return nil
-		}
-		if member, err := decodeMember[ThinkingContentBlockDelta](data); err == nil && keepsEveryKey(raw, *member) {
-			u.ThinkingContentBlockDelta = member
-			return nil
-		}
-		if member, err := decodeMember[SignatureContentBlockDelta](data); err == nil && keepsEveryKey(raw, *member) {
-			u.SignatureContentBlockDelta = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(TextContentBlockDelta); closest.offer(member) {
+		*u = ContentBlockDeltaEventDelta{TextContentBlockDelta: member}
 	}
-	if member, err := decodeMember[TextContentBlockDelta](data); err == nil && hasContent(member) {
-		u.TextContentBlockDelta = member
+	if member := new(InputJsonContentBlockDelta); closest.offer(member) {
+		*u = ContentBlockDeltaEventDelta{InputJsonContentBlockDelta: member}
+	}
+	if member := new(CitationsDelta); closest.offer(member) {
+		*u = ContentBlockDeltaEventDelta{CitationsDelta: member}
+	}
+	if member := new(ThinkingContentBlockDelta); closest.offer(member) {
+		*u = ContentBlockDeltaEventDelta{ThinkingContentBlockDelta: member}
+	}
+	if member := new(SignatureContentBlockDelta); closest.offer(member) {
+		*u = ContentBlockDeltaEventDelta{SignatureContentBlockDelta: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[InputJsonContentBlockDelta](data); err == nil && hasContent(member) {
-		u.InputJsonContentBlockDelta = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[CitationsDelta](data); err == nil && hasContent(member) {
-		u.CitationsDelta = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[ThinkingContentBlockDelta](data); err == nil && hasContent(member) {
-		u.ThinkingContentBlockDelta = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[SignatureContentBlockDelta](data); err == nil && hasContent(member) {
-		u.SignatureContentBlockDelta = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

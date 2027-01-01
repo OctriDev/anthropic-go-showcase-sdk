@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaUsage Typed representation of the `BetaUsage` API schema.
 type BetaUsage struct {
 	// CacheCreation Breakdown of cached tokens by TTL
 	CacheCreation *BetaCacheCreation `json:"cache_creation"`
@@ -92,7 +91,6 @@ func NewBetaUsage(fields BetaUsage) (*BetaUsage, error) {
 	return ConstructModel(fields)
 }
 
-// BetaUsageServiceTierPresetEnum Required enumerated value serialized in the `service_tier` wire field.
 type BetaUsageServiceTierPresetEnum string
 
 const (
@@ -101,7 +99,6 @@ const (
 	BetaUsageServiceTierPresetEnumBatch    BetaUsageServiceTierPresetEnum = "batch"
 )
 
-// BetaUsageIterationsItem represents a union type.
 type BetaUsageIterationsItem struct {
 	BetaMessageIterationUsage         *BetaMessageIterationUsage
 	BetaCompactionIterationUsage      *BetaCompactionIterationUsage
@@ -114,7 +111,6 @@ type BetaUsageIterationsItem struct {
 
 func (u *BetaUsageIterationsItem) UnmarshalJSON(data []byte) error {
 	*u = BetaUsageIterationsItem{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -144,53 +140,24 @@ func (u *BetaUsageIterationsItem) UnmarshalJSON(data []byte) error {
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaMessageIterationUsage](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaMessageIterationUsage = member
-			return nil
-		}
-		if member, err := decodeMember[BetaCompactionIterationUsage](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaCompactionIterationUsage = member
-			return nil
-		}
-		if member, err := decodeMember[BetaAdvisorMessageIterationUsage](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaAdvisorMessageIterationUsage = member
-			return nil
-		}
-		if member, err := decodeMember[BetaFallbackMessageIterationUsage](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaFallbackMessageIterationUsage = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaMessageIterationUsage); closest.offer(member) {
+		*u = BetaUsageIterationsItem{BetaMessageIterationUsage: member}
 	}
-	if member, err := decodeMember[BetaMessageIterationUsage](data); err == nil && hasContent(member) {
-		u.BetaMessageIterationUsage = member
+	if member := new(BetaCompactionIterationUsage); closest.offer(member) {
+		*u = BetaUsageIterationsItem{BetaCompactionIterationUsage: member}
+	}
+	if member := new(BetaAdvisorMessageIterationUsage); closest.offer(member) {
+		*u = BetaUsageIterationsItem{BetaAdvisorMessageIterationUsage: member}
+	}
+	if member := new(BetaFallbackMessageIterationUsage); closest.offer(member) {
+		*u = BetaUsageIterationsItem{BetaFallbackMessageIterationUsage: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaCompactionIterationUsage](data); err == nil && hasContent(member) {
-		u.BetaCompactionIterationUsage = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaAdvisorMessageIterationUsage](data); err == nil && hasContent(member) {
-		u.BetaAdvisorMessageIterationUsage = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if member, err := decodeMember[BetaFallbackMessageIterationUsage](data); err == nil && hasContent(member) {
-		u.BetaFallbackMessageIterationUsage = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

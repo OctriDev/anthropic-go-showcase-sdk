@@ -12,11 +12,9 @@ import "encoding/json"
 // conversation onward.
 type BetaRequestToolRemovalBlock struct {
 	// CacheControl Create a cache control breakpoint at this content block.
-	CacheControl *BetaCacheControlEphemeral `json:"cache_control,omitempty"`
-	// Tool Required API value serialized in the `tool` wire field.
-	Tool BetaRequestToolRemovalBlockTool `json:"tool"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	CacheControl *BetaCacheControlEphemeral      `json:"cache_control,omitempty"`
+	Tool         BetaRequestToolRemovalBlockTool `json:"tool"`
+	Type         string                          `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }

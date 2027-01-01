@@ -12,7 +12,6 @@ import (
 // overrides. Each provided field replaces the agent's value for the caller's use; the agent
 // resource is unchanged.
 type BetaManagedAgentsAgentWithOverridesParams struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsAgentWithOverridesParamsTypeEnum `json:"type"`
 	// Id The `agent` ID.
 	Id string `json:"id"`
@@ -76,12 +75,18 @@ func NewBetaManagedAgentsAgentWithOverridesParams(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsAgentWithOverridesParamsTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsAgentWithOverridesParamsTypeEnum string
 
 const (
 	BetaManagedAgentsAgentWithOverridesParamsTypeEnumAgentWithOverrides BetaManagedAgentsAgentWithOverridesParamsTypeEnum = "agent_with_overrides"
 )
+
+func (value BetaManagedAgentsAgentWithOverridesParamsTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsAgentWithOverridesParamsTypeEnumAgentWithOverrides,
+	)
+}
 
 func (value *BetaManagedAgentsAgentWithOverridesParamsTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string
@@ -101,7 +106,6 @@ func (value *BetaManagedAgentsAgentWithOverridesParamsTypeEnum) UnmarshalJSON(da
 	}
 }
 
-// BetaManagedAgentsCreateSessionAgentUnionParams represents a union type.
 type BetaManagedAgentsCreateSessionAgentUnionParams struct {
 	String                                    *string
 	BetaManagedAgentsAgentParams              *BetaManagedAgentsAgentParams
@@ -117,7 +121,6 @@ func (u *BetaManagedAgentsCreateSessionAgentUnionParams) UnmarshalJSON(data []by
 		u.Unknown = json.RawMessage("null")
 		return nil
 	}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -140,32 +143,18 @@ func (u *BetaManagedAgentsCreateSessionAgentUnionParams) UnmarshalJSON(data []by
 		u.String = member
 		return nil
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaManagedAgentsAgentParams](data); err == nil && keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsAgentParams = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsAgentWithOverridesParams](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsAgentWithOverridesParams = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaManagedAgentsAgentParams); closest.offer(member) {
+		*u = BetaManagedAgentsCreateSessionAgentUnionParams{BetaManagedAgentsAgentParams: member}
 	}
-	if member, err := decodeMember[BetaManagedAgentsAgentParams](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsAgentParams = member
+	if member := new(BetaManagedAgentsAgentWithOverridesParams); closest.offer(member) {
+		*u = BetaManagedAgentsCreateSessionAgentUnionParams{BetaManagedAgentsAgentWithOverridesParams: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaManagedAgentsAgentWithOverridesParams](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsAgentWithOverridesParams = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil
@@ -307,7 +296,6 @@ func (value *BetaManagedAgentsListSessions) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// BetaManagedAgentsSessionInitialEventParams represents a union type.
 type BetaManagedAgentsSessionInitialEventParams struct {
 	BetaManagedAgentsUserMessageEventParams       *BetaManagedAgentsUserMessageEventParams
 	BetaManagedAgentsUserDefineOutcomeEventParams *BetaManagedAgentsUserDefineOutcomeEventParams
@@ -318,7 +306,6 @@ type BetaManagedAgentsSessionInitialEventParams struct {
 
 func (u *BetaManagedAgentsSessionInitialEventParams) UnmarshalJSON(data []byte) error {
 	*u = BetaManagedAgentsSessionInitialEventParams{}
-	var refusal error
 	var object map[string]json.RawMessage
 	if err := json.Unmarshal(data, &object); err == nil {
 		if rawDiscriminator, ok := object["type"]; ok {
@@ -340,37 +327,18 @@ func (u *BetaManagedAgentsSessionInitialEventParams) UnmarshalJSON(data []byte) 
 			}
 		}
 	}
-	var raw map[string]json.RawMessage
-	if json.Unmarshal(data, &raw) == nil {
-		if member, err := decodeMember[BetaManagedAgentsUserMessageEventParams](data); err == nil &&
-			keepsEveryKey(raw, *member) {
-			u.BetaManagedAgentsUserMessageEventParams = member
-			return nil
-		}
-		if member, err := decodeMember[BetaManagedAgentsUserDefineOutcomeEventParams](
-			data,
-		); err == nil && keepsEveryKey(
-			raw,
-			*member,
-		) {
-			u.BetaManagedAgentsUserDefineOutcomeEventParams = member
-			return nil
-		}
+	closest := newMemberChoice(data)
+	if member := new(BetaManagedAgentsUserMessageEventParams); closest.offer(member) {
+		*u = BetaManagedAgentsSessionInitialEventParams{BetaManagedAgentsUserMessageEventParams: member}
 	}
-	if member, err := decodeMember[BetaManagedAgentsUserMessageEventParams](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsUserMessageEventParams = member
+	if member := new(BetaManagedAgentsUserDefineOutcomeEventParams); closest.offer(member) {
+		*u = BetaManagedAgentsSessionInitialEventParams{BetaManagedAgentsUserDefineOutcomeEventParams: member}
+	}
+	if closest.found {
 		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
 	}
-	if member, err := decodeMember[BetaManagedAgentsUserDefineOutcomeEventParams](data); err == nil && hasContent(member) {
-		u.BetaManagedAgentsUserDefineOutcomeEventParams = member
-		return nil
-	} else if _, refused := err.(*SdkValidationError); refused && refusal == nil {
-		refusal = err
-	}
-	if refusal != nil {
-		return refusal
+	if closest.refusal != nil {
+		return closest.refusal
 	}
 	u.Unknown = append(json.RawMessage(nil), data...)
 	return nil

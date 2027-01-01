@@ -5,12 +5,9 @@ package sdk
 
 import "encoding/json"
 
-// FileDocumentSource Typed representation of the `FileDocumentSource` API schema.
 type FileDocumentSource struct {
-	// FileId Required `string` value serialized in the `file_id` wire field.
 	FileId string `json:"file_id"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type   string `json:"type"`
 }
 
 func (value *FileDocumentSource) UnmarshalJSON(data []byte) error {
@@ -40,12 +37,9 @@ func NewFileDocumentSource(fields FileDocumentSource) (*FileDocumentSource, erro
 	return ConstructModel(fields)
 }
 
-// FileImageSource Typed representation of the `FileImageSource` API schema.
 type FileImageSource struct {
-	// FileId Required `string` value serialized in the `file_id` wire field.
 	FileId string `json:"file_id"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type   string `json:"type"`
 }
 
 func (value *FileImageSource) UnmarshalJSON(data []byte) error {

@@ -5,9 +5,7 @@ package sdk
 
 import "encoding/json"
 
-// BetaListResponseModelInfo Typed representation of the `BetaListResponse_ModelInfo_` API schema.
 type BetaListResponseModelInfo struct {
-	// Data Required array value serialized in the `data` wire field.
 	Data []BetaModelInfo `json:"data"`
 	// FirstId First ID in the `data` list. Can be used as the `before_id` for the previous page.
 	FirstId *string `json:"first_id"`

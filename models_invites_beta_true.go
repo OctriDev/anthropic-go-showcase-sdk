@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaCreateInviteParams Typed representation of the `BetaCreateInviteParams` API schema.
 type BetaCreateInviteParams struct {
 	// Email Email of the User.
 	Email string `json:"email"`
@@ -71,9 +70,7 @@ const (
 	BetaCreateInviteParamsRoleEnumUser           BetaCreateInviteParamsRoleEnum = "user"
 )
 
-// BetaListResponseInviteSchema Typed representation of the `BetaListResponse_InviteSchema_` API schema.
 type BetaListResponseInviteSchema struct {
-	// Data Required array value serialized in the `data` wire field.
 	Data []BetaInviteSchema `json:"data"`
 	// FirstId First ID in the `data` list. Can be used as the `before_id` for the previous page.
 	FirstId *string `json:"first_id"`

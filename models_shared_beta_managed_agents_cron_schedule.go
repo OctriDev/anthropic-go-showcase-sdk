@@ -10,7 +10,6 @@ import (
 
 // BetaManagedAgentsCronSchedule 5-field POSIX cron schedule with computed runtime timestamps.
 type BetaManagedAgentsCronSchedule struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsCronScheduleTypeEnum `json:"type"`
 	// Expression 5-field POSIX cron expression: minute hour day-of-month month day-of-week (e.g., "0
 	// 9 * * 1-5" for weekdays at 9am). Day-of-week is 0-7 where 0 and 7 both mean Sunday. Extended cron
@@ -68,12 +67,18 @@ func NewBetaManagedAgentsCronSchedule(fields BetaManagedAgentsCronSchedule) (*Be
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsCronScheduleTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsCronScheduleTypeEnum string
 
 const (
 	BetaManagedAgentsCronScheduleTypeEnumCron BetaManagedAgentsCronScheduleTypeEnum = "cron"
 )
+
+func (value BetaManagedAgentsCronScheduleTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsCronScheduleTypeEnumCron,
+	)
+}
 
 func (value *BetaManagedAgentsCronScheduleTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

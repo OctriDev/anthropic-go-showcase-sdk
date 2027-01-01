@@ -5,18 +5,13 @@ package sdk
 
 import "encoding/json"
 
-// BetaRequestMCPToolResultBlock Typed representation of the `BetaRequestMCPToolResultBlock` API schema.
 type BetaRequestMCPToolResultBlock struct {
 	// CacheControl Create a cache control breakpoint at this content block.
-	CacheControl *BetaCacheControlEphemeral `json:"cache_control,omitempty"`
-	// Content Optional API value serialized in the `content` wire field.
-	Content *BetaRequestMCPToolResultBlockContent `json:"content,omitempty"`
-	// IsError Optional `boolean` value serialized in the `is_error` wire field.
-	IsError *bool `json:"is_error,omitempty"`
-	// ToolUseId Required `string` value serialized in the `tool_use_id` wire field.
-	ToolUseId string `json:"tool_use_id"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	CacheControl *BetaCacheControlEphemeral            `json:"cache_control,omitempty"`
+	Content      *BetaRequestMCPToolResultBlockContent `json:"content,omitempty"`
+	IsError      *bool                                 `json:"is_error,omitempty"`
+	ToolUseId    string                                `json:"tool_use_id"`
+	Type         string                                `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }
@@ -60,7 +55,6 @@ func NewBetaRequestMCPToolResultBlock(fields BetaRequestMCPToolResultBlock) (*Be
 	return ConstructModel(fields)
 }
 
-// BetaRequestMCPToolResultBlockContent represents a union type.
 type BetaRequestMCPToolResultBlockContent struct {
 	String                     *string
 	ListOfBetaRequestTextBlock *[]BetaRequestTextBlock
@@ -120,20 +114,15 @@ func UnmarshalBetaRequestMCPToolResultBlockContent(v any) BetaRequestMCPToolResu
 	return result
 }
 
-// BetaRequestMCPToolUseBlock Typed representation of the `BetaRequestMCPToolUseBlock` API schema.
 type BetaRequestMCPToolUseBlock struct {
 	// CacheControl Create a cache control breakpoint at this content block.
 	CacheControl *BetaCacheControlEphemeral `json:"cache_control,omitempty"`
-	// Id Required `string` value serialized in the `id` wire field.
-	Id string `json:"id"`
-	// Input Required object value serialized in the `input` wire field.
-	Input map[string]any `json:"input"`
-	// Name Required `string` value serialized in the `name` wire field.
-	Name string `json:"name"`
+	Id           string                     `json:"id"`
+	Input        map[string]any             `json:"input"`
+	Name         string                     `json:"name"`
 	// ServerName The name of the MCP server
 	ServerName string `json:"server_name"`
-	// Type Required `string` value serialized in the `type` wire field.
-	Type string `json:"type"`
+	Type       string `json:"type"`
 	// NullFields names the fields to send as null, such as "CacheControl".
 	NullFields []string `json:"-"`
 }

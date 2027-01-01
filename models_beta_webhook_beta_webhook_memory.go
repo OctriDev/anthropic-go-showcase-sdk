@@ -5,16 +5,12 @@ package sdk
 
 import "encoding/json"
 
-// BetaWebhookMemoryStoreArchivedEventData Typed representation of the `BetaWebhookMemoryStoreArchivedEventData` API schema.
 type BetaWebhookMemoryStoreArchivedEventData struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 	// Id ID of the memory store that triggered the event.
-	Id string `json:"id"`
-	// OrganizationId Required `string` value serialized in the `organization_id` wire field.
+	Id             string `json:"id"`
 	OrganizationId string `json:"organization_id"`
-	// WorkspaceId Required `string` value serialized in the `workspace_id` wire field.
-	WorkspaceId string `json:"workspace_id"`
+	WorkspaceId    string `json:"workspace_id"`
 }
 
 func (value *BetaWebhookMemoryStoreArchivedEventData) UnmarshalJSON(data []byte) error {
@@ -46,16 +42,12 @@ func NewBetaWebhookMemoryStoreArchivedEventData(
 	return ConstructModel(fields)
 }
 
-// BetaWebhookMemoryStoreCreatedEventData Typed representation of the `BetaWebhookMemoryStoreCreatedEventData` API schema.
 type BetaWebhookMemoryStoreCreatedEventData struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 	// Id ID of the memory store that triggered the event.
-	Id string `json:"id"`
-	// OrganizationId Required `string` value serialized in the `organization_id` wire field.
+	Id             string `json:"id"`
 	OrganizationId string `json:"organization_id"`
-	// WorkspaceId Required `string` value serialized in the `workspace_id` wire field.
-	WorkspaceId string `json:"workspace_id"`
+	WorkspaceId    string `json:"workspace_id"`
 }
 
 func (value *BetaWebhookMemoryStoreCreatedEventData) UnmarshalJSON(data []byte) error {
@@ -87,16 +79,12 @@ func NewBetaWebhookMemoryStoreCreatedEventData(
 	return ConstructModel(fields)
 }
 
-// BetaWebhookMemoryStoreDeletedEventData Typed representation of the `BetaWebhookMemoryStoreDeletedEventData` API schema.
 type BetaWebhookMemoryStoreDeletedEventData struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 	// Id ID of the memory store that triggered the event.
-	Id string `json:"id"`
-	// OrganizationId Required `string` value serialized in the `organization_id` wire field.
+	Id             string `json:"id"`
 	OrganizationId string `json:"organization_id"`
-	// WorkspaceId Required `string` value serialized in the `workspace_id` wire field.
-	WorkspaceId string `json:"workspace_id"`
+	WorkspaceId    string `json:"workspace_id"`
 }
 
 func (value *BetaWebhookMemoryStoreDeletedEventData) UnmarshalJSON(data []byte) error {

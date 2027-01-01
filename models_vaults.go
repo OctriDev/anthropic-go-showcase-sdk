@@ -7,7 +7,6 @@ import "encoding/json"
 
 // BetaManagedAgentsDeletedVault Confirmation of a deleted vault.
 type BetaManagedAgentsDeletedVault struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsDeletedVaultTypeEnum `json:"type"`
 	// Id Unique identifier of the deleted vault.
 	Id string `json:"id"`
@@ -60,14 +59,19 @@ func (value *BetaManagedAgentsDeletedVault) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// BetaManagedAgentsDeletedVaultTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsDeletedVaultTypeEnum string
 
 const (
 	BetaManagedAgentsDeletedVaultTypeEnumVaultDeleted BetaManagedAgentsDeletedVaultTypeEnum = "vault_deleted"
 )
 
-// BetaManagedAgentsUpdateVaultRequestBody Typed representation of the `BetaManagedAgentsUpdateVaultRequestBody` API schema.
+func (value BetaManagedAgentsDeletedVaultTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsDeletedVaultTypeEnumVaultDeleted,
+	)
+}
+
 type BetaManagedAgentsUpdateVaultRequestBody struct {
 	// DisplayName Updated human-readable name for the vault. 1-255 characters.
 	DisplayName *string `json:"display_name,omitempty"`

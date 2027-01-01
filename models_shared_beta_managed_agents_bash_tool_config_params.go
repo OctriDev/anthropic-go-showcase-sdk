@@ -7,7 +7,6 @@ import "encoding/json"
 
 // BetaManagedAgentsBashToolConfigParams Configuration override for the bash tool.
 type BetaManagedAgentsBashToolConfigParams struct {
-	// Type Optional `string` value serialized in the `type` wire field.
 	Type *string `json:"type,omitempty"`
 	// Name Must be "bash".
 	Name string `json:"name"`

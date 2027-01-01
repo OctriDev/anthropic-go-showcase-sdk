@@ -8,18 +8,12 @@ import (
 	"fmt"
 )
 
-// BetaManagedAgentsGitHubRepositoryResource Typed representation of the `BetaManagedAgentsGitHubRepositoryResource` API schema.
 type BetaManagedAgentsGitHubRepositoryResource struct {
-	// Type Required enumerated value serialized in the `type` wire field.
-	Type BetaManagedAgentsGitHubRepositoryResourceTypeEnum `json:"type"`
-	// Id Required `string` value serialized in the `id` wire field.
-	Id string `json:"id"`
-	// Url Required `string` value serialized in the `url` wire field.
-	Url string `json:"url"`
-	// MountPath Required `string` value serialized in the `mount_path` wire field.
-	MountPath string `json:"mount_path"`
-	// Checkout Optional API value serialized in the `checkout` wire field.
-	Checkout *BetaManagedAgentsRepositoryCheckout `json:"checkout,omitempty"`
+	Type      BetaManagedAgentsGitHubRepositoryResourceTypeEnum `json:"type"`
+	Id        string                                            `json:"id"`
+	Url       string                                            `json:"url"`
+	MountPath string                                            `json:"mount_path"`
+	Checkout  *BetaManagedAgentsRepositoryCheckout              `json:"checkout,omitempty"`
 	// CreatedAt A timestamp in RFC 3339 format
 	CreatedAt string `json:"created_at"`
 	// UpdatedAt A timestamp in RFC 3339 format
@@ -70,12 +64,18 @@ func NewBetaManagedAgentsGitHubRepositoryResource(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsGitHubRepositoryResourceTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsGitHubRepositoryResourceTypeEnum string
 
 const (
 	BetaManagedAgentsGitHubRepositoryResourceTypeEnumGithubRepository BetaManagedAgentsGitHubRepositoryResourceTypeEnum = "github_repository"
 )
+
+func (value BetaManagedAgentsGitHubRepositoryResourceTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsGitHubRepositoryResourceTypeEnumGithubRepository,
+	)
+}
 
 func (value *BetaManagedAgentsGitHubRepositoryResourceTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

@@ -5,16 +5,12 @@ package sdk
 
 import "encoding/json"
 
-// BetaWebhookAgentArchivedEventData Typed representation of the `BetaWebhookAgentArchivedEventData` API schema.
 type BetaWebhookAgentArchivedEventData struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 	// Id ID of the agent that triggered the event.
-	Id string `json:"id"`
-	// OrganizationId Required `string` value serialized in the `organization_id` wire field.
+	Id             string `json:"id"`
 	OrganizationId string `json:"organization_id"`
-	// WorkspaceId Required `string` value serialized in the `workspace_id` wire field.
-	WorkspaceId string `json:"workspace_id"`
+	WorkspaceId    string `json:"workspace_id"`
 }
 
 func (value *BetaWebhookAgentArchivedEventData) UnmarshalJSON(data []byte) error {
@@ -46,16 +42,12 @@ func NewBetaWebhookAgentArchivedEventData(
 	return ConstructModel(fields)
 }
 
-// BetaWebhookAgentCreatedEventData Typed representation of the `BetaWebhookAgentCreatedEventData` API schema.
 type BetaWebhookAgentCreatedEventData struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 	// Id ID of the agent that triggered the event.
-	Id string `json:"id"`
-	// OrganizationId Required `string` value serialized in the `organization_id` wire field.
+	Id             string `json:"id"`
 	OrganizationId string `json:"organization_id"`
-	// WorkspaceId Required `string` value serialized in the `workspace_id` wire field.
-	WorkspaceId string `json:"workspace_id"`
+	WorkspaceId    string `json:"workspace_id"`
 }
 
 func (value *BetaWebhookAgentCreatedEventData) UnmarshalJSON(data []byte) error {
@@ -87,16 +79,12 @@ func NewBetaWebhookAgentCreatedEventData(
 	return ConstructModel(fields)
 }
 
-// BetaWebhookAgentDeletedEventData Typed representation of the `BetaWebhookAgentDeletedEventData` API schema.
 type BetaWebhookAgentDeletedEventData struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 	// Id ID of the agent that triggered the event.
-	Id string `json:"id"`
-	// OrganizationId Required `string` value serialized in the `organization_id` wire field.
+	Id             string `json:"id"`
 	OrganizationId string `json:"organization_id"`
-	// WorkspaceId Required `string` value serialized in the `workspace_id` wire field.
-	WorkspaceId string `json:"workspace_id"`
+	WorkspaceId    string `json:"workspace_id"`
 }
 
 func (value *BetaWebhookAgentDeletedEventData) UnmarshalJSON(data []byte) error {
@@ -128,16 +116,12 @@ func NewBetaWebhookAgentDeletedEventData(
 	return ConstructModel(fields)
 }
 
-// BetaWebhookAgentUpdatedEventData Typed representation of the `BetaWebhookAgentUpdatedEventData` API schema.
 type BetaWebhookAgentUpdatedEventData struct {
-	// Type Required `string` value serialized in the `type` wire field.
 	Type string `json:"type"`
 	// Id ID of the agent that triggered the event.
-	Id string `json:"id"`
-	// OrganizationId Required `string` value serialized in the `organization_id` wire field.
+	Id             string `json:"id"`
 	OrganizationId string `json:"organization_id"`
-	// WorkspaceId Required `string` value serialized in the `workspace_id` wire field.
-	WorkspaceId string `json:"workspace_id"`
+	WorkspaceId    string `json:"workspace_id"`
 }
 
 func (value *BetaWebhookAgentUpdatedEventData) UnmarshalJSON(data []byte) error {

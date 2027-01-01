@@ -13,7 +13,6 @@ import (
 // another evaluation cycle follows; `satisfied`, `max_iterations_reached`, `failed`, or
 // `interrupted` are terminal — no further evaluation cycles follow.
 type BetaManagedAgentsSpanOutcomeEvaluationEndEvent struct {
-	// Type Required enumerated value serialized in the `type` wire field.
 	Type BetaManagedAgentsSpanOutcomeEvaluationEndEventTypeEnum `json:"type"`
 	// Id Unique identifier for this event.
 	Id string `json:"id"`
@@ -81,12 +80,18 @@ func NewBetaManagedAgentsSpanOutcomeEvaluationEndEvent(
 	return ConstructModel(fields)
 }
 
-// BetaManagedAgentsSpanOutcomeEvaluationEndEventTypeEnum Required enumerated value serialized in the `type` wire field.
 type BetaManagedAgentsSpanOutcomeEvaluationEndEventTypeEnum string
 
 const (
 	BetaManagedAgentsSpanOutcomeEvaluationEndEventTypeEnumSpanOutcomeEvaluationEnd BetaManagedAgentsSpanOutcomeEvaluationEndEventTypeEnum = "span.outcome_evaluation_end"
 )
+
+func (value BetaManagedAgentsSpanOutcomeEvaluationEndEventTypeEnum) MarshalJSON() ([]byte, error) {
+	return onlyValue(
+		value,
+		BetaManagedAgentsSpanOutcomeEvaluationEndEventTypeEnumSpanOutcomeEvaluationEnd,
+	)
+}
 
 func (value *BetaManagedAgentsSpanOutcomeEvaluationEndEventTypeEnum) UnmarshalJSON(data []byte) error {
 	var raw string

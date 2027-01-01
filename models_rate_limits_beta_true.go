@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaRateLimit Typed representation of the `BetaRateLimit` API schema.
 type BetaRateLimit struct {
 	// GroupType The kind of rate-limit group this entry represents. `model_group` entries apply to a
 	// family of models (listed in `models`); other values apply to an API-surface category and have
@@ -62,7 +61,6 @@ const (
 	BetaRateLimitGroupTypeEnumWebSearch  BetaRateLimitGroupTypeEnum = "web_search"
 )
 
-// BetaRateLimitListResponse Typed representation of the `BetaRateLimitListResponse` API schema.
 type BetaRateLimitListResponse struct {
 	// Data Rate-limit entries for the organization, one per group.
 	Data []BetaRateLimit `json:"data"`
@@ -117,7 +115,6 @@ func (value *BetaRateLimitListResponse) bindResource(state *resourceState) {
 	value.resource = state
 }
 
-// BetaRateLimitValue Typed representation of the `BetaRateLimitValue` API schema.
 type BetaRateLimitValue struct {
 	// Type The limiter type (for example, `requests_per_minute` or `input_tokens_per_minute`).
 	Type string `json:"type"`
@@ -152,7 +149,6 @@ func NewBetaRateLimitValue(fields BetaRateLimitValue) (*BetaRateLimitValue, erro
 	return ConstructModel(fields)
 }
 
-// BetaWorkspaceRateLimit Typed representation of the `BetaWorkspaceRateLimit` API schema.
 type BetaWorkspaceRateLimit struct {
 	// GroupType The kind of rate-limit group this entry represents. `model_group` entries apply to a
 	// family of models (listed in `models`); other values apply to an API-surface category and have
@@ -217,7 +213,6 @@ const (
 	BetaWorkspaceRateLimitGroupTypeEnumWebSearch  BetaWorkspaceRateLimitGroupTypeEnum = "web_search"
 )
 
-// BetaWorkspaceRateLimitListResponse Typed representation of the `BetaWorkspaceRateLimitListResponse` API schema.
 type BetaWorkspaceRateLimitListResponse struct {
 	// Data Rate-limit entries for the workspace, one per group that has at least one override.
 	Data []BetaWorkspaceRateLimit `json:"data"`
@@ -274,7 +269,6 @@ func (value *BetaWorkspaceRateLimitListResponse) bindResource(state *resourceSta
 	value.resource = state
 }
 
-// BetaWorkspaceRateLimitValue Typed representation of the `BetaWorkspaceRateLimitValue` API schema.
 type BetaWorkspaceRateLimitValue struct {
 	// OrgLimit The organization-level value for the same limiter type, for reference. `null` when the organization has no limit configured for this limiter type.
 	OrgLimit *int64 `json:"org_limit"`

@@ -5,7 +5,6 @@ package sdk
 
 import "encoding/json"
 
-// BetaOrganizationSchema Typed representation of the `BetaOrganizationSchema` API schema.
 type BetaOrganizationSchema struct {
 	// Id ID of the Organization.
 	Id string `json:"id"`
